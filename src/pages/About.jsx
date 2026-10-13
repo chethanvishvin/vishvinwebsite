@@ -5,16 +5,16 @@ import cfoImg from '../assets/cfo.avif';
 
 export default function About() {
   const ethos = [
-    { icon: <Target size={32} />, title: 'Anchored by Goal',  desc: 'We target outcomes that continue to add utility long after project delivery.' },
-    { icon: <Heart size={32} />, title: 'Care & Synergy',     desc: 'We collaborate across fields, keeping systems transparent, symmetrical, and sincere.' },
-    { icon: <Award size={32} />, title: 'Accountability',     desc: 'We address technical challenges head-on and remain dedicated until genuine resolution.' },
-    { icon: <Zap size={32} />,   title: 'Agile Execution',    desc: 'Adapting system integrations quickly to support regulatory shifts and hardware expansions.' },
+    { icon: <Target size={32} />, title: 'Anchored by Goal', desc: 'We target outcomes that continue to add utility long after project delivery.' },
+    { icon: <Heart size={32} />, title: 'Care & Synergy', desc: 'We collaborate across fields, keeping systems transparent, symmetrical, and sincere.' },
+    { icon: <Award size={32} />, title: 'Accountability', desc: 'We address technical challenges head-on and remain dedicated until genuine resolution.' },
+    { icon: <Zap size={32} />, title: 'Agile Execution', desc: 'Adapting system integrations quickly to support regulatory shifts and hardware expansions.' },
   ];
 
   const leaders = [
     {
-      role: "CEO's Message", 
-      title: 'K.S. Nithin — Managing Director & CEO',
+      role: "CEO's Message",
+      title: 'Lokesh M — Managing Director & CEO',
       bg: ceoImg,
       paragraphs: [
         'Establishing a business that would cater to new frontier technologies of Information age and build it to last has been my dream for Vishvin. Progress for me has been a constant motivation and hence once one milestone is achieved, there is always another one waiting to be crossed to accomplish our Goals & Mission. It is with this belief , that Vishvin is in the business of ITeS that has now diversified into IT Infra Services , smart metering & drone technology.',
@@ -23,7 +23,7 @@ export default function About() {
       ]
     },
     {
-      role: "CFO's Message", 
+      role: "CFO's Message",
       title: 'Ashok M — Director & CFO',
       bg: cfoImg,
       paragraphs: [
@@ -50,7 +50,7 @@ export default function About() {
                 OUR STORY
               </div>
               <h1 style={{ fontSize: 'clamp(40px, 5vw, 64px)', fontWeight: 200, lineHeight: 1.2, marginBottom: '24px', letterSpacing: '0.05em', color: 'var(--text-main)' }}>
-                75 Years of Achieving <br/><span style={{ color: 'var(--text-main)', fontWeight: 400 }}>Excellence.</span>
+                75 Years of Achieving <br /><span style={{ color: 'var(--text-main)', fontWeight: 400 }}>Excellence.</span>
               </h1>
               <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '40px', fontWeight: 300, maxWidth: '500px' }}>
                 Our team of experienced technical leads, systems analysts, and engineers offers enterprise clients a unified partner for modernizing their critical information infrastructure.
@@ -74,14 +74,14 @@ export default function About() {
               MISSION & VALUES
             </div>
             <h2 style={{ fontSize: 'clamp(32px, 4vw, 48px)', fontWeight: 200, letterSpacing: '0.05em', color: 'var(--text-main)', lineHeight: 1.2 }}>
-              Corporate <br/><span style={{ fontWeight: 400 }}>Objectives</span>
+              Corporate <br /><span style={{ fontWeight: 400 }}>Objectives</span>
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px' }}>
             {[
               { tag: 'Mission', title: 'Premier Integration', desc: 'To deliver sustainable technology solutions with proven products, precise execution, and dependable support across government and private utilities.' },
-              { tag: 'Vision',  title: 'Customer Delight',  desc: 'To satisfy customers and key stakeholders by providing top-tier support that aids them in attaining business and operational excellence.' },
+              { tag: 'Vision', title: 'Customer Delight', desc: 'To satisfy customers and key stakeholders by providing top-tier support that aids them in attaining business and operational excellence.' },
               { tag: 'Foundation', title: 'Since 2017', desc: 'Established as a preferred IT partner to bolster India\'s digital growth, pairing capital allocation with dedicated technology execution.' },
             ].map((card, i) => (
               <div key={i} className="reveal-stagger" style={{ background: 'var(--bg-primary)', padding: '56px 48px 48px 48px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', transition: 'transform 0.4s ease' }} onMouseOver={e => e.currentTarget.style.transform = 'translateY(-8px)'} onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}>
@@ -145,7 +145,7 @@ export default function About() {
                   <img src={l.bg} alt={l.title} style={{ width: '64px', height: '64px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--border-medium)' }} />
                   <div>
                     <h3 style={{ fontSize: '18px', fontWeight: 400, color: '#fff', margin: 0 }}>{l.title}</h3>
-                    <div style={{ fontSize: '13px', color: 'var(--accent-blue)', fontWeight: 600, letterSpacing: '0.05em', marginTop: '6px', cursor: 'pointer', display: 'inline-block' }}>{l.role} <ArrowRight size={12} style={{ display: 'inline', verticalAlign: 'middle' }}/></div>
+                    <div style={{ fontSize: '13px', color: 'var(--accent-blue)', fontWeight: 600, letterSpacing: '0.05em', marginTop: '6px', cursor: 'pointer', display: 'inline-block' }}>{l.role} <ArrowRight size={12} style={{ display: 'inline', verticalAlign: 'middle' }} /></div>
                   </div>
                 </div>
                 <Quote size={24} style={{ color: '#333', marginBottom: '20px', flexShrink: 0 }} />

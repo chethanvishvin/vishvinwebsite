@@ -70,7 +70,7 @@ export default function Navbar() {
 
                 {/* Desktop CTA */}
                 <div className="nav-cta">
-                  <Link to="/contact" className="btn btn-primary btn-sm">
+                  <Link to="/contact" className="btn btn-outline btn-sm">
                     Contact Us
                   </Link>
                 </div>

@@ -36,7 +36,7 @@ export default function Career() {
         <div className="wrap">
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
             <div className="reveal">
-              <div style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '40px', borderLeft: '1px solid var(--border-medium)', paddingLeft: '20px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '40px', borderLeft: '1px solid var(--border-medium)', paddingLeft: '20px' }}>
                 CAREERS
               </div>
               <h1 style={{ fontSize: 'clamp(40px, 5vw, 64px)', fontWeight: 200, lineHeight: 1.2, marginBottom: '24px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)' }}>
@@ -49,13 +49,13 @@ export default function Career() {
                 <a href="#vacancies" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid var(--text-main)', padding: '12px 24px', borderRadius: '40px', color: 'var(--bg-primary)', background: 'var(--text-main)', transition: 'all 0.3s' }}>
                   View Open Roles <ArrowRight size={14} />
                 </a>
-                <Link to="/apply" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid var(--border-medium)', padding: '12px 24px', borderRadius: '40px', color: 'var(--text-main)', transition: 'all 0.3s' }} onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-medium)'}>
-                  Submit Application
+                <Link to="/apply" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', letterSpacing: '0.1em', border: '1px solid var(--border-medium)', padding: '12px 24px', borderRadius: '40px', color: 'var(--text-main)', transition: 'all 0.3s' }} onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-medium)'}>
+                  Submit Application <ArrowRight size={14} />
                 </Link>
               </div>
             </div>
             <div className="reveal-stagger">
-              <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80" alt="Tech Workplace" style={{ borderRadius: '8px', width: '100%', height: 'auto' }} />
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Tech Workplace" style={{ borderRadius: '8px', width: '100%', height: 'auto' }} />
             </div>
           </div>
         </div>
@@ -81,11 +81,11 @@ export default function Career() {
                   <img src={p.bg} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div style={{ padding: '40px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '24px' }}>{p.tag}</div>
-                  <div style={{ color: 'var(--text-main)', marginBottom: '24px' }}>{React.cloneElement(p.icon, { strokeWidth: 1.5 })}</div>
+                  <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>{p.tag}</div>
+                  <div style={{ color: 'var(--text-main)', marginBottom: '12px' }}>{React.cloneElement(p.icon, { strokeWidth: 2, size: 36 })}</div>
                   <h3 style={{ fontSize: '24px', fontWeight: 300, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{p.title}</h3>
-                  <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '32px', flex: 1 }}>{p.desc}</p>
-                  <Link to={`/apply?type=${p.type}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: 'var(--text-main)', fontWeight: 300, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '24px', flex: 1 }}>{p.desc}</p>
+                  <Link to={`/apply?type=${p.type}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: 'var(--bg-primary)', background: 'var(--text-main)', fontWeight: 300, fontSize: '13px', border: '1px solid var(--text-main)', padding: '10px 20px', borderRadius: '40px' }}>
                     View Roles <ArrowRight size={14} />
                   </Link>
                 </div>
@@ -135,11 +135,11 @@ export default function Career() {
                           </div>
                           <h3 style={{ fontSize: '24px', fontWeight: 300, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '0.05em' }}>{job.title}</h3>
                           <p style={{ fontSize: '15px', color: 'var(--text-secondary)', marginBottom: '24px', lineHeight: 1.8 }}>{job.description}</p>
-                          <div style={{ fontSize: '14px', padding: '24px', background: 'var(--bg-primary)', borderRadius: '4px', border: '1px solid var(--border-light)', lineHeight: 1.6 }}>
+                          <div style={{ fontSize: '14px', paddingTop: '16px', marginTop: '16px', borderTop: '1px solid var(--border-medium)', lineHeight: 1.6 }}>
                             <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Requirements: </strong><span style={{ color: 'var(--text-secondary)' }}>{job.requirements}</span>
                           </div>
                         </div>
-                        <div style={{ display: 'flex', alignSelf: 'center' }}>
+                        <div style={{ display: 'flex', alignSelf: 'flex-start' }}>
                           <Link to={`/apply?type=${job.pathway}&jobTitle=${encodeURIComponent(job.title)}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid var(--text-main)', padding: '12px 24px', borderRadius: '40px', color: 'var(--bg-primary)', background: 'var(--text-main)', transition: 'all 0.3s' }}>
                             Apply Now <ArrowRight size={14} />
                           </Link>
@@ -151,7 +151,7 @@ export default function Career() {
                         <button
                           onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                           disabled={currentPage === 1}
-                          style={{ padding: '12px 24px', border: '1px solid var(--border-medium)', borderRadius: '40px', background: 'transparent', color: 'var(--text-main)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: currentPage === 1 ? 0.3 : 1, pointerEvents: currentPage === 1 ? 'none' : 'auto', cursor: 'pointer', transition: 'all 0.3s' }}
+                          style={{ padding: '12px 24px', border: '1px solid var(--border-medium)', borderRadius: '40px', background: 'transparent', color: 'var(--text-main)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: currentPage === 1 ? 0.5 : 1, pointerEvents: currentPage === 1 ? 'none' : 'auto', cursor: 'pointer', transition: 'all 0.3s' }}
                           onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-medium)'}
                         >
                           Previous
@@ -162,7 +162,7 @@ export default function Career() {
                         <button
                           onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                           disabled={currentPage === totalPages}
-                          style={{ padding: '12px 24px', border: '1px solid var(--border-medium)', borderRadius: '40px', background: 'transparent', color: 'var(--text-main)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: currentPage === totalPages ? 0.3 : 1, pointerEvents: currentPage === totalPages ? 'none' : 'auto', cursor: 'pointer', transition: 'all 0.3s' }}
+                          style={{ padding: '12px 24px', border: '1px solid var(--border-medium)', borderRadius: '40px', background: 'transparent', color: 'var(--text-main)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: currentPage === totalPages ? 0.5 : 1, pointerEvents: currentPage === totalPages ? 'none' : 'auto', cursor: 'pointer', transition: 'all 0.3s' }}
                           onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-medium)'}
                         >
                           Next
@@ -184,7 +184,7 @@ export default function Career() {
             <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#666', marginBottom: '12px', display: 'inline-block', borderLeft: '1px solid #333', paddingLeft: '12px' }}>
               WHY JOIN US
             </div>
-            <h2 style={{ fontSize: '32px', fontWeight: 300, letterSpacing: '0.1em', color: '#fff', textTransform: 'uppercase' }}>
+            <h2 style={{ fontSize: '32px', fontWeight: 300, letterSpacing: '0.1em', color: '#fff' }}>
               Perks & Benefits
             </h2>
           </div>
@@ -208,7 +208,7 @@ export default function Career() {
                 key={i} 
                 className="reveal-stagger" 
                 style={{ 
-                  padding: '36px 20px', 
+                  padding: '36px 32px', 
                   background: 'transparent', 
                   borderRight: '1px solid #222', 
                   display: 'flex',
@@ -220,10 +220,10 @@ export default function Career() {
               >
                 <div style={{ color: '#fff', marginBottom: '24px', display: 'inline-flex' }}>
                   <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #333' }}>
-                    {React.cloneElement(b.icon, { strokeWidth: 1.5 })}
+                    {React.cloneElement(b.icon, { strokeWidth: 1.5, size: 24 })}
                   </div>
                 </div>
-                <h3 style={{ fontSize: '13px', fontWeight: 600, marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#fff', lineHeight: 1.4 }}>{b.title}</h3>
+                <h3 style={{ fontSize: '13px', fontWeight: 600, marginBottom: '12px', letterSpacing: '0.05em', color: '#fff', lineHeight: 1.4 }}>{b.title}</h3>
                 <p style={{ fontSize: '12px', color: '#777', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>{b.desc}</p>
               </div>
             ))}
@@ -237,7 +237,7 @@ export default function Career() {
               Don't see the right fit?
             </h3>
             <p style={{ fontSize: '13px', color: '#888', marginBottom: '28px', fontWeight: 300, maxWidth: '420px', margin: '0 auto 28px', lineHeight: 1.6 }}>We're always looking for talented engineers, developers, and drone specialists.</p>
-            <Link to="/apply" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', border: '1px solid #fff', padding: '12px 28px', borderRadius: '40px', color: '#050505', background: '#fff', transition: 'all 0.3s' }}>
+            <Link to="/apply" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.15em', border: '1px solid #fff', padding: '12px 28px', borderRadius: '40px', color: '#050505', background: '#fff', transition: 'all 0.3s' }}>
               Submit Open Application <ArrowRight size={14} />
             </Link>
           </div>
