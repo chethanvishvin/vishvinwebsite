@@ -1,0 +1,635 @@
+/* ============================================================
+   VISHVIN TECHNOLOGIES — BESPOKE CORPORATE ABOUT SYSTEM
+   Editorial, restrained, and authentic engineering design
+   ============================================================ */
+
+.about-page {
+  background: #ffffff;
+  color: #0f172a;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ════ 1. HERO SECTION (Editorial, Authoritative) ════ */
+.about-hero {
+  padding: 100px 0 80px 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.about-hero-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.about-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 24px;
+}
+
+.about-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: #2563eb;
+}
+
+.about-hero-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(38px, 4.2vw, 56px);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 24px 0;
+}
+
+.about-hero-lead {
+  font-size: 18px;
+  line-height: 1.75;
+  color: #475569;
+  font-weight: 400;
+  margin: 0 0 36px 0;
+  max-width: 640px;
+}
+
+.about-hero-meta {
+  display: flex;
+  gap: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.about-meta-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-meta-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.about-meta-lbl {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Hero Image Composition */
+.about-hero-img-wrap {
+  position: relative;
+}
+
+.about-hero-img-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.1);
+  background: #0f172a;
+}
+
+.about-hero-img-frame img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  display: block;
+}
+
+.about-hero-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.9) 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.about-hero-caption span {
+  color: #94a3b8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+/* ════ 2. STRATEGIC NARRATIVE & PILLARS ════ */
+.about-narrative-section {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.about-narrative-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-narrative-left {
+  position: sticky;
+  top: 100px;
+}
+
+.narrative-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.narrative-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(32px, 3.4vw, 44px);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px 0;
+}
+
+.narrative-summary {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #475569;
+  margin: 0 0 32px 0;
+}
+
+.narrative-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+  transition: gap 0.2s ease;
+}
+
+.narrative-cta-link:hover {
+  gap: 12px;
+  color: #1d4ed8;
+}
+
+/* Right Column: Capabilities Index */
+.about-capabilities-index {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e2e8f0;
+}
+
+.capability-row {
+  padding: 32px 0;
+  border-bottom: 1px solid #e2e8f0;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  transition: background-color 0.2s ease;
+}
+
+.capability-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2563eb;
+  padding-top: 2px;
+}
+
+.capability-info h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+.capability-info p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0;
+}
+
+/* ════ 3. MISSION & CORE VALUES (Architectural 3-Col) ════ */
+.about-values-section {
+  padding: 90px 0;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.about-values-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.about-values-header {
+  margin-bottom: 48px;
+}
+
+.about-values-header h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px 0;
+}
+
+.about-values-header p {
+  font-size: 16px;
+  color: #64748b;
+  margin: 0;
+  max-width: 620px;
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.about-value-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-value-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.05);
+}
+
+.value-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.value-card-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+.value-card-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.about-value-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 14px 0;
+}
+
+.about-value-card p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0;
+}
+
+/* ════ 4. LEADERSHIP SECTION ════ */
+.about-exec-section {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.about-exec-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.about-exec-header {
+  margin-bottom: 56px;
+}
+
+.about-exec-header h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px 0;
+}
+
+.about-exec-header p {
+  font-size: 16px;
+  color: #64748b;
+  margin: 0;
+}
+
+.about-exec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.about-exec-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 40px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.exec-top-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.exec-portrait {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.exec-info h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+}
+
+.exec-role-badge {
+  font-size: 13px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.exec-quote-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #475569;
+  flex: 1;
+}
+
+.exec-quote-body p {
+  margin: 0;
+}
+
+.exec-points-list {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+  list-style-type: square;
+}
+
+.exec-points-list li {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ════ 5. REAL OEM & UTILITY ECOSYSTEM ════ */
+.about-partners-section {
+  padding: 80px 0;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.about-partners-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-partners-desc h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px 0;
+}
+
+.about-partners-desc p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #64748b;
+  margin: 0;
+}
+
+.about-partners-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.partner-chip {
+  padding: 10px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* ════ 6. EXECUTIVE CTA SECTION ════ */
+.about-cta-banner {
+  padding: 90px 0;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.about-cta-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.about-cta-copy h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px 0;
+}
+
+.about-cta-copy p {
+  font-size: 16px;
+  color: #94a3b8;
+  margin: 0;
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+.about-cta-actions {
+  display: flex;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.btn-primary-corp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: #2563eb;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary-corp:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary-corp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #334155;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary-corp:hover {
+  border-color: #64748b;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ════ RESPONSIVE BREAKPOINTS ════ */
+@media (max-width: 1024px) {
+  .about-hero-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .about-narrative-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .about-narrative-left {
+    position: static;
+  }
+  .about-values-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .about-exec-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .about-partners-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .about-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 60px 0;
+  }
+  .about-hero-container,
+  .about-narrative-container,
+  .about-values-container,
+  .about-exec-container,
+  .about-partners-container,
+  .about-cta-inner {
+    padding: 0 24px;
+  }
+  .about-hero-meta {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .about-hero-img-frame img {
+    height: 300px;
+  }
+  .about-cta-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btn-primary-corp,
+  .btn-secondary-corp {
+    width: 100%;
+    justify-content: center;
+  }
+}
