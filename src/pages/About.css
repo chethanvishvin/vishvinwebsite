@@ -1,4 +1,4 @@
-/* ============================================================
+ /* ============================================================
    VISHVIN TECHNOLOGIES — BESPOKE CORPORATE ABOUT SYSTEM
    Editorial, restrained, and authentic engineering design
    ============================================================ */
@@ -60,12 +60,16 @@
 }
 
 .about-hero-lead {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.75;
   color: #475569;
   font-weight: 400;
-  margin: 0 0 36px 0;
-  max-width: 640px;
+  margin: 0 0 16px 0;
+  max-width: 660px;
+}
+
+.about-hero-lead:last-of-type {
+  margin-bottom: 36px;
 }
 
 .about-hero-meta {

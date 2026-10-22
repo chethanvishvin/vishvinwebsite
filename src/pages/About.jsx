@@ -98,19 +98,18 @@ export default function About() {
           <div>
             <div className="about-kicker">Company Overview</div>
             <h1 className="about-hero-heading">
-              Engineering Critical Digital Systems for India’s Public & Enterprise Utilities.
+              IT Infrastructure, Software Solutions & Cybersecurity for Power Utilities & Critical Infrastructure.
             </h1>
             <p className="about-hero-lead">
-              Vishvin Technologies delivers turnkey systems integration, advanced smart metering (AMI/AMR), optical fiber networking, and autonomous drone intelligence — providing public authorities and industrial enterprises with a dependable partner for infrastructure modernization.
+              Vishvin Technologies Pvt. Ltd. is a leading IT Infrastructure, IT-Enabled Services (ITeS), Software Solutions, and Cybersecurity Solutions provider, specializing in serving the Power Utilities and Critical Infrastructure sectors. We deliver integrated IT and OT solutions encompassing Cybersecurity, Security Operations Centre (SOC), Network Operations Centre (NOC), resilient network architecture, and managed IT services.
+            </p>
+            <p className="about-hero-lead">
+              With a strong focus on innovation, operational excellence, and security, we help organizations protect critical assets, strengthen cyber resilience, enhance network reliability, and ensure the secure and uninterrupted operation of mission-critical infrastructure. Through our technology expertise and industry-focused approach, we empower utilities and critical infrastructure organizations to navigate evolving cybersecurity challenges and accelerate their digital transformation.
             </p>
             <div className="about-hero-meta">
               <div className="about-meta-col">
                 <span className="about-meta-val">2017</span>
                 <span className="about-meta-lbl">Established Foundation</span>
-              </div>
-              <div className="about-meta-col">
-                <span className="about-meta-val">75+ Yrs</span>
-                <span className="about-meta-lbl">Combined Technical Leadership</span>
               </div>
               <div className="about-meta-col">
                 <span className="about-meta-val">Bengaluru</span>
