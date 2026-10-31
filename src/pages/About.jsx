@@ -27,6 +27,42 @@ export default function About() {
       num: '04',
       title: 'Cloud IoT & SCADA Monitoring',
       desc: 'Integrating field telemetry, street pole environmental sensing, and distributed substation equipment with centralized cloud telemetry dashboards for real-time asset visibility and predictive maintenance.'
+    },
+    {
+      num: '05',
+      title: 'IT-OT SOC & NOC / Grid Cyber-Resilience',
+      desc: 'Deploying unified indigenous Security & Network Operations Centres for SLDCs under CEA Guidelines 2021 & Regulations 2026. Delivering 24x7 Information Security Divisions (ISD), Purdue-model boundary isolation, automated 6-hour CSIRT-Power reporting, and Class-I Make in India OT security.'
+    }
+  ];
+
+  const utilityProjects = [
+    {
+      badge: 'COMPLETED & INAUGURATED',
+      title: 'Zero Trust Network Architecture for KPTCL',
+      client: 'Karnataka Power Transmission Corporation Limited (KPTCL)',
+      desc: 'Turnkey work award and successful implementation of Zero Trust Network Architecture for securing the internet users of KPTCL across Karnataka. The landmark cybersecurity deployment was officially inaugurated by the Hon\'ble Minister of Energy, Government of Karnataka.',
+      highlights: ['Zero Trust Identity & Access', 'Perimeter & Internet Security', 'Ministerial Inauguration']
+    },
+    {
+      badge: 'ACTIVE CONTRACT / IN PROGRESS',
+      title: 'Resilient Network Architecture Across 1,474 Substations',
+      client: 'KPTCL, Government of Karnataka',
+      desc: 'Awarded state-wide contract for the implementation of Resilient Network Architecture across 1,474 electrical substations of KPTCL. The project is actively in progress to secure and harden the entire Operational Technology (OT) infrastructure of KPTCL.',
+      highlights: ['1,474 Electrical Substations', 'OT Infrastructure Defense', 'Secured Industrial Cabling']
+    },
+    {
+      badge: 'CEA 2026 COMPLIANCE FRAMEWORK',
+      title: 'Next-Gen Indigenous IT-OT SOC & NOC for SLDCs',
+      client: 'State Load Dispatch Centres (SLDCs) / Power Utilities',
+      desc: 'Proposing converged 24x7 Security & Network Operations Centres (SOC-NOC) aligning with CEA Cyber Security in Power Sector Regulations 2026 and NLDC Model BoQ (Annexure-II) under PSDF grants. Delivers Class-I Make in India cyber defense (≥50% indigenous content) with domestic OEM Shieldworkz.',
+      highlights: ['CEA 2026 Mandate Alignment', '24x7 ISD & 6-Hour CSIRT Reporting', 'NLDC Model BoQ & PSDF Grants']
+    },
+    {
+      badge: 'STATEWIDE INFRASTRUCTURE',
+      title: 'Customer Care Centres & Multi-Town FMS',
+      client: 'BESCOM, GESCOM, CESCOM, MESCOM',
+      desc: 'Deployment and commissioning of mission-critical Customer Care Centre IT infrastructure for BESCOM and GESCOM, backed by continuous Facility Management Services (FMS) across RAPDRP, Non-RAPDRP, and IPDS towns for Karnataka electricity distribution companies.',
+      highlights: ['Call Centre IT Integration', 'Multi-District FMS Operations', 'SLA-Driven Field Support']
     }
   ];
 
@@ -60,6 +96,7 @@ export default function About() {
     'Vertiv',
     'Sophos',
     'Zscaler',
+    'Shieldworkz (OT Security)',
     'EnGenius',
     'D-Link'
   ];
@@ -157,6 +194,52 @@ export default function About() {
                 <div className="capability-info">
                   <h3>{item.title}</h3>
                   <p>{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ════ 2.5 FLAGSHIP UTILITY PROJECTS & TRACK RECORD ════ */}
+      <section style={{ padding: '90px 0', background: '#090d16', color: '#fff', borderTop: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+        <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '0 48px' }}>
+          <div style={{ marginBottom: '48px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#38bdf8', marginBottom: '16px' }}>
+              KEY PROJECTS & TRACK RECORD
+            </div>
+            <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 800, color: '#fff', margin: '0 0 12px', letterSpacing: '-0.02em' }}>
+              Field-Tested Power Utility & Cybersecurity Deployments
+            </h2>
+            <p style={{ fontSize: '16px', color: '#94a3b8', margin: 0, maxWidth: '720px', lineHeight: 1.7 }}>
+              Proven engineering delivery across mission-critical power utilities, electrical substations, and state grid infrastructure.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px' }}>
+            {utilityProjects.map((proj, idx) => (
+              <div key={idx} style={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '10px', padding: '36px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', transition: 'all 0.3s ease' }}>
+                <div>
+                  <div style={{ display: 'inline-block', fontSize: '11px', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#38bdf8', background: 'rgba(56,189,248,0.12)', padding: '6px 14px', borderRadius: '4px', marginBottom: '20px' }}>
+                    {proj.badge}
+                  </div>
+                  <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '20px', fontWeight: 700, color: '#f8fafc', margin: '0 0 8px', lineHeight: 1.3 }}>
+                    {proj.title}
+                  </h3>
+                  <div style={{ fontSize: '13px', color: '#60a5fa', fontWeight: 500, marginBottom: '16px' }}>
+                    {proj.client}
+                  </div>
+                  <p style={{ fontSize: '14px', color: '#94a3b8', lineHeight: 1.75, margin: '0 0 24px', fontWeight: 300, textAlign: 'justify' }}>
+                    {proj.desc}
+                  </p>
+                </div>
+
+                <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '18px', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                  {proj.highlights.map((h, hIdx) => (
+                    <span key={hIdx} style={{ fontSize: '11px', color: '#cbd5e1', background: 'rgba(255,255,255,0.06)', padding: '4px 10px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                      • {h}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}

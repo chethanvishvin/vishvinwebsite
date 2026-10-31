@@ -3,6 +3,31 @@ import { Calendar, Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 const DEFAULT_GALLERY = [
   {
+    id: 'g-ztna',
+    title: 'Zero Trust Network Architecture Inauguration (KPTCL)',
+    category: 'Project',
+    date: 'Aug 2024',
+    img: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
+    desc: 'Implementation of Zero Trust Network Architecture for KPTCL internet users, officially inaugurated by the Hon\'ble Minister of Energy, Government of Karnataka.',
+    images: [
+      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80'
+    ]
+  },
+  {
+    id: 'g-substations',
+    title: 'Resilient Network Architecture Across 1,474 Substations',
+    category: 'Project',
+    date: 'Jul 2026',
+    img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+    desc: 'Contract awarded for the implementation of Resilient Network Architecture across 1,474 substations of KPTCL to secure the entire OT infrastructure.',
+    images: [
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80'
+    ]
+  },
+  {
     id: 'g1',
     title: 'ISO 27001 Certification Achieved',
     category: 'Achievement',

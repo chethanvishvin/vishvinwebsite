@@ -14,6 +14,7 @@ export default function Footer() {
   ];
 
   const serviceLinks = [
+    'Next-Gen IT-OT SOC & NOC',
     'Smart Metering (AMI/AMR)',
     'Smart Street Poles',
     'Drone Inspection',

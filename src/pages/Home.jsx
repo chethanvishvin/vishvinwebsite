@@ -31,6 +31,16 @@ export default function Home() {
 
   const services = [
     {
+      id: 'soc-noc',
+      title: 'Next-Gen IT-OT SOC & NOC for SLDCs',
+      desc: (
+        <>
+          Establishing unified, indigenous <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Security Operations Centres (SOC) and Network Operations Centres (NOC) for State Load Dispatch Centres (SLDCs)</strong> and power utilities. Engineered in accordance with <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>CEA Cyber Security Guidelines 2021 & Regulations 2026</strong>, our architecture provides 24x7 Information Security Division (ISD) oversight, Purdue-model OT/IT boundary isolation via hardware Data Diodes, automated 6-hour incident escalation to CSIRT-Power/CERT-In, and full alignment with the <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>NLDC Model BoQ (Annexure-II)</strong> under Make in India.
+        </>
+      ),
+      bg: datacenterImg
+    },
+    {
       id: 'it-infra',
       title: 'Systems & Network Integration',
       desc: (

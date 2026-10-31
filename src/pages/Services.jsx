@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Signal, Gauge, Radio, Radar, Network, Library, ShieldAlert, Wrench, Receipt } from 'lucide-react';
+import { ArrowRight, Signal, Gauge, Radio, Radar, Network, Library, ShieldAlert, Wrench, Receipt, ShieldCheck } from 'lucide-react';
 import droneGeospatialImg from '../assets/services/drone-geospatial.png';
 
 // Import local partner logos
@@ -26,6 +26,13 @@ import logoXaasio from '../assets/partners/XAASIO.png';
 import logoCheckPoint from '../assets/partners/CheckPoint.png';
 
 const services = [
+  { 
+    id: 'soc-noc',
+    icon: <ShieldCheck />, 
+    title: 'Next-Gen IT-OT SOC & NOC for SLDCs',          
+    desc: 'Indigenous converged Security & Network Operations Centre for power utilities and SLDCs, aligned with CEA Guidelines 2021 & Regulations 2026.',        
+    tag: 'Cybersecurity / OT-IT',
+  },
   { 
     id: 'smart-poles',
     icon: <Signal />, 
@@ -159,9 +166,13 @@ const timeline = [
   },
   { 
     year: '2024', 
-    event: 'Web-Enabled Software & Network Security', 
+    event: 'Zero Trust Network & Application Security', 
     image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
-    bulletPoints: ['Implemented scalable web software for power requirements decision-making at KPTCL.', 'Deployed Application Access Control Systems and Secured Structured Cabling for KPTCL networks.', 'Expanded GIS digitization operators and technical manpower services.']
+    bulletPoints: [
+      'Awarded & successfully implemented Zero Trust Network Architecture for securing internet users of KPTCL, inaugurated by the Hon\'ble Minister of Energy, Government of Karnataka.',
+      'Deployed Application Access Control Systems and Secured Structured Cabling for KPTCL networks.',
+      'Implemented scalable web software for power requirements decision-making at KPTCL.'
+    ]
   },
   { 
     year: '2025', 
@@ -171,9 +182,23 @@ const timeline = [
   },
   { 
     year: '2026', 
-    event: 'Resilient Architectures & Advanced UAS Inspections', 
+    event: '1,474 Substations Resilient Network Architecture & UAS', 
     image: droneGeospatialImg,
-    bulletPoints: ['Implementing Resilient Network Architecture with secure cabling for KPTCL Substations.', 'Conducting comprehensive UAS/Drone-based inspections and data modeling for the Bhadra Dam (KNNL).', 'Executing long-term hardware and network maintenance contracts.']
+    bulletPoints: [
+      'Awarded contract for implementing Resilient Network Architecture across 1,474 substations of KPTCL to secure the entire OT infrastructure of KPTCL.',
+      'Conducting comprehensive UAS/Drone-based inspections and data modeling for the Bhadra Dam (KNNL).',
+      'Executing long-term hardware and network maintenance contracts.'
+    ]
+  },
+  { 
+    year: '2027', 
+    event: 'Next-Gen IT-OT SOC & NOC for Grid Cyber-Resilience', 
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+    bulletPoints: [
+      'Proposing unified indigenous IT-OT SOC & NOC for State Load Dispatch Centres (SLDCs) aligning with CEA Guidelines 2021 & Regulations 2026.',
+      'Deploying NG-SIEM, SOAR, NBAD, UEBA, Data Diodes, and 24x7 Information Security Division (ISD) aligned with NLDC Model BoQ (Annexure-II) under PSDF funding.',
+      'Delivering Class-I Make in India cybersecurity solutions (≥50% indigenous content) in partnership with domestic OT-security leaders such as Shieldworkz.'
+    ]
   },
 ];
 
@@ -242,7 +267,7 @@ export default function Services() {
       e.stopPropagation();
 
       const now = Date.now();
-      if (now - lastWheelTimeLeft.current < 220) return;
+      if (now - lastWheelTimeLeft.current < 200) return;
       lastWheelTimeLeft.current = now;
 
       setLeftOverrideIdx((prev) => {
@@ -250,7 +275,7 @@ export default function Services() {
           prev !== null
             ? prev
             : Math.min(
-                Math.floor(scrollProgressRef.current * services.length),
+                Math.floor((scrollProgressRef.current / 0.82) * services.length),
                 services.length - 1
               );
         if (e.deltaY > 0) {
@@ -267,7 +292,7 @@ export default function Services() {
       e.stopPropagation();
 
       const now = Date.now();
-      if (now - lastWheelTimeRight.current < 220) return;
+      if (now - lastWheelTimeRight.current < 200) return;
       lastWheelTimeRight.current = now;
 
       setRightOverrideIdx((prev) => {
@@ -275,7 +300,7 @@ export default function Services() {
           prev !== null
             ? prev
             : Math.min(
-                Math.floor(scrollProgressRef.current * timeline.length),
+                Math.floor((scrollProgressRef.current / 0.82) * timeline.length),
                 timeline.length - 1
               );
         if (e.deltaY > 0) {
@@ -296,13 +321,17 @@ export default function Services() {
     };
   }, []);
 
+  // Map progress with an end buffer so both cards reach their last slide comfortably
+  // well before the sticky section unpins.
+  const mappedProgress = Math.min(Math.max(scrollProgress / 0.82, 0), 1);
+
   const globalSvcIdx = Math.min(
-    Math.floor(scrollProgress * services.length),
+    Math.floor(mappedProgress * services.length),
     services.length - 1
   );
 
   const globalTimelineIdx = Math.min(
-    Math.floor(scrollProgress * timeline.length),
+    Math.floor(mappedProgress * timeline.length),
     timeline.length - 1
   );
 
@@ -348,7 +377,7 @@ export default function Services() {
         ref={containerRef}
         className="showcase-sticky-outer"
         style={{
-          height: '450vh',
+          height: '520vh',
           position: 'relative',
           background: 'var(--bg-secondary)',
         }}

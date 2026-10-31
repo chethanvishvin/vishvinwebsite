@@ -1,7 +1,10 @@
 import React, { useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Activity, Shield, Zap, Server, Database, Layers, Target, CheckCircle2, Cpu, Globe, Check, Radio, Signal, Radar, Library, ShieldAlert, Wrench } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Activity, Shield, Zap, Server, Database, Layers, Target, CheckCircle2, Cpu, Globe, Check, Radio, Signal, Radar, Library, ShieldAlert, Wrench, ShieldCheck, Lock, AlertTriangle, Eye, Clock, Award, FileText } from 'lucide-react';
 
+import commandCenterVideo from '../assets/command-center.mp4';
+import datacenterImg from '../assets/datacenter-server.jpg';
+import shieldworkzLogo from '../assets/partners/ShieldWorkz.png';
 import smartPolesNew1Img from '../assets/services/smart-poles-new-1.jpg';
 import amiBlueImg from '../assets/services/ami-blue.jpg';
 import amiNewImg from '../assets/services/ami-new.jpg';
@@ -17,7 +20,10 @@ import vmsImg from '../assets/services/vms.jpg';
 import meterInstallationImg from '../assets/services/meter-installation.jpg';
 import amiDiagramImg from '../assets/services/ami-diagram.jpg';
 
+const socNocHeroImg = 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=2000&q=85';
+
 const serviceOrder = [
+  { id: 'soc-noc', name: 'Next-Gen IT-OT SOC & NOC', tag: 'Cybersecurity & Grid Resilience' },
   { id: 'smart-poles', name: 'Smart Street Poles', tag: 'Smart City / IoT' },
   { id: 'ami', name: 'AMI (Advanced Metering)', tag: 'Metering Systems' },
   { id: 'amr', name: 'AMR (Automatic Meter Read)', tag: 'Automation' },
@@ -176,6 +182,288 @@ const SpecGrid = ({ title, items }) => (
       ))}
     </div>
   </div>
+);
+
+// 0. Next-Gen IT-OT SOC & NOC for SLDCs
+const SOCNOC = () => (
+  <DashboardLayout 
+    currentId="soc-noc"
+    title="Next-Generation IT-OT SOC & NOC for SLDCs" 
+    tag="CYBERSECURITY & GRID RESILIENCE" 
+    image={socNocHeroImg}
+    rightTitle="Unified Indigenous IT-OT Cyber-Defense for Power Utilities"
+    rightSubtitle="A single pane of glass protecting, monitoring, and sustaining 24x7 operational availability across sensors, SCADA, RTUs, and enterprise IT — strictly aligned with CEA Guidelines 2021 & Regulations 2026, NLDC Model BoQ, and Make in India OT security framework."
+    specs={[
+      { label: 'Regulatory Mandate', value: 'CEA Guidelines 2021 & Regulations 2026' },
+      { label: 'Incident Escalation', value: 'Mandatory 6-Hour reporting to CSIRT-Power & CERT-In' },
+      { label: 'Statutory Body', value: '24x7 Information Security Division (ISD) & CISO' },
+      { label: 'OT/IT Boundary', value: 'Purdue Model, Data Diodes & Zoned Firewalls' },
+      { label: 'Benchmark Standard', value: 'NLDC Model BoQ (Annexure-II) under PSDF Funding' },
+      { label: 'Indigenous Sourcing', value: 'Class-I Local Supplier (≥50% Indigenous Content)' },
+      { label: 'OEM Partnership', value: 'Shieldworkz (Make in India Critical OT Security)' },
+      { label: 'Compliance & Audits', value: 'ISO/IEC 27001 ISMS & MITRE ATT&CK for ICS' }
+    ]}
+  >
+    {/* 1. Regulatory Context Card */}
+    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '32px' }}>
+      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '12px', fontWeight: 600 }}>
+        STATUTORY MANDATE & REGULATORY CONTEXT
+      </div>
+      <h3 style={{ fontSize: '22px', fontWeight: 300, marginBottom: '16px', color: 'var(--text-main)', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+        Why Now: CEA Regulations 2026 & Power Sector Cyber-Resilience
+      </h3>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.85, fontWeight: 300, marginBottom: '16px', textAlign: 'justify' }}>
+        State Load Dispatch Centres (SLDCs) sit at the operational heart of India's power grid, responsible for real-time scheduling, frequency control, and inter-state power flow. As SLDCs digitize substations, control centres, SCADA, and RTU infrastructure, the attack surface widens exponentially. A single unprotected endpoint can expose trusted Operational Technology (OT) networks; a denial-of-service event can stall grid operations; malware can propagate silently across control systems if left unchecked.
+      </p>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.85, fontWeight: 300, margin: 0, textAlign: 'justify' }}>
+        The Central Electricity Authority (CEA) issued the <strong>Cyber Security in Power Sector Guidelines, 2021</strong>, now reinforced by the binding <strong>CEA (Cyber Security in Power Sector) Regulations, 2026</strong>, notified in the Gazette of India on 31 July 2026 (mandatory compliance enforceable from 1 April 2027). Vishvin Technologies proposes a unified, indigenous IT-OT Security Operations Centre (SOC) integrated with a Network Operations Centre (NOC) for SLDCs — transforming compliance into continuous operational resilience, eligible for grant funding through the <strong>Power System Development Fund (PSDF)</strong> under CERC Regulations, 2019.
+      </p>
+    </div>
+
+    {/* 2. 4-Stage SOC Functional Architecture */}
+    <div style={{ marginBottom: '32px' }}>
+      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>
+        CONTINUOUS DEFENSE LIFECYCLE
+      </div>
+      <h4 style={{ fontSize: '20px', fontWeight: 300, marginBottom: '20px', color: 'var(--text-main)', textTransform: 'uppercase' }}>
+        SOC Functional Architecture
+      </h4>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}>
+        
+        {/* Stage 1: Detection */}
+        <div style={{ background: 'var(--bg-primary)', padding: '32px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '50%', border: '1px solid var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-blue)' }}>
+              <Eye size={20} strokeWidth={1.5} />
+            </div>
+            <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', fontWeight: 600 }}>Stage 01</span>
+          </div>
+          <h5 style={{ fontSize: '17px', fontWeight: 500, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>Detection</h5>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 300 }}>
+            Real-time telemetry and log ingestion from RTUs, substations, and control centers into an indigenously tuned NG-SIEM. Includes behavioral anomaly detection, signature scanning, passive OT discovery, and live synchronization with the Cyber Asset Register.
+          </p>
+          <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 500, borderTop: '1px solid var(--border-light)', paddingTop: '10px' }}>
+            CEA Hook: Cyber Asset Register & Passive OT Discovery
+          </div>
+        </div>
+
+        {/* Stage 2: Analysis */}
+        <div style={{ background: 'var(--bg-primary)', padding: '32px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '50%', border: '1px solid var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-blue)' }}>
+              <Activity size={20} strokeWidth={1.5} />
+            </div>
+            <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', fontWeight: 600 }}>Stage 02</span>
+          </div>
+          <h5 style={{ fontSize: '17px', fontWeight: 500, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>Analysis</h5>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 300 }}>
+            Triaging, alert validation, and dynamic impact assessment mapped against grid-stability and load-shedding risks. Direct correlation with MITRE ATT&CK for ICS matrix, combined with continuous threat-intelligence feeds from CSIRT-Power and CERT-In.
+          </p>
+          <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 500, borderTop: '1px solid var(--border-light)', paddingTop: '10px' }}>
+            CEA Hook: MITRE ATT&CK/ICS & CSIRT-Power Feeds
+          </div>
+        </div>
+
+        {/* Stage 3: Remediation */}
+        <div style={{ background: 'var(--bg-primary)', padding: '32px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '50%', border: '1px solid var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-blue)' }}>
+              <ShieldCheck size={20} strokeWidth={1.5} />
+            </div>
+            <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', fontWeight: 600 }}>Stage 03</span>
+          </div>
+          <h5 style={{ fontSize: '17px', fontWeight: 500, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>Remediation</h5>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 300 }}>
+            Rapid containment and protocol isolation, air-gapped backup restoration, hot patching, and emergency operational handover. Automated SOAR incident playbooks ensure mandatory notification to CSIRT-Power/CERT-In within the statutory 6-hour window.
+          </p>
+          <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 500, borderTop: '1px solid var(--border-light)', paddingTop: '10px' }}>
+            CEA Hook: 6-Hour Mandatory CSIRT-Power Reporting
+          </div>
+        </div>
+
+        {/* Stage 4: Monitoring */}
+        <div style={{ background: 'var(--bg-primary)', padding: '32px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '50%', border: '1px solid var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-blue)' }}>
+              <Clock size={20} strokeWidth={1.5} />
+            </div>
+            <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', fontWeight: 600 }}>Stage 04</span>
+          </div>
+          <h5 style={{ fontSize: '17px', fontWeight: 500, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>Monitoring</h5>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 300 }}>
+            Round-the-clock tracking operated by a dedicated 24x7 Information Security Division (ISD) staffed with L1/L2 security analysts, continuous threat hunting, post-incident forensic reviews, shift logs, and continuous playbook recalibration.
+          </p>
+          <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 500, borderTop: '1px solid var(--border-light)', paddingTop: '10px' }}>
+            CEA Hook: Statutory 24x7 Information Security Division (ISD)
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    {/* 3. Underpinning Converged NOC Function */}
+    <div style={{ background: 'var(--bg-primary)', padding: '36px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '32px', display: 'flex', gap: '24px', alignItems: 'center' }}>
+      <div style={{ width: '56px', height: '56px', borderRadius: '50%', border: '1px solid var(--border-medium)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-main)', flexShrink: 0 }}>
+        <Server size={26} strokeWidth={1.5} />
+      </div>
+      <div>
+        <h4 style={{ fontSize: '18px', fontWeight: 400, margin: '0 0 8px', color: 'var(--text-main)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          Underpinning Converged NOC Function (Availability as Priority)
+        </h4>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>
+          Underpinning all four SOC stages is a converged Network Operations Centre (NOC) function that continuously monitors uptime, packet latency, jitter, and link health across the OT & IT network fabric — from substation LANs and WAN links connecting to RLDCs/NLDC, to servers, routers, and industrial Ethernet switches — ensuring that availability, not just security, is treated as a first-class operational priority.
+        </p>
+      </div>
+    </div>
+
+    {/* 4. CEA Obligations Mapping Matrix */}
+    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '32px' }}>
+      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '12px', fontWeight: 600 }}>
+        COMPLIANCE ARCHITECTURE MATRIX
+      </div>
+      <h4 style={{ fontSize: '20px', fontWeight: 300, marginBottom: '20px', color: 'var(--text-main)', textTransform: 'uppercase' }}>
+        Mapping the SLDC SOC/NOC to CEA Obligations
+      </h4>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        {[
+          {
+            req: '24x7 Information Security Division (Reg. 5(9))',
+            solution: 'Dedicated on-site SOC/NOC shift with qualified L1/L2 analysts, formal shift handover logs, and designated CISO / Alternate CISO oversight.'
+          },
+          {
+            req: '6-Hour Incident Reporting to CSIRT-Power & CERT-In',
+            solution: 'SOAR-driven automated incident playbooks with pre-built CSIRT-Power/CERT-In notification templates, payload scrubbers, and strict escalation timers.'
+          },
+          {
+            req: 'Mandatory Cyber-Security Audits & ISO/IEC 27001 Alignment',
+            solution: 'Standardized ISMS documentation, tamper-evident audit-ready log retention, and full technical facilitation during third-party CEA-empanelled audits.'
+          },
+          {
+            req: 'Network Segregation & Purdue-Model OT/IT Boundary',
+            solution: 'Zoned architecture utilizing hardware Data Diodes, high-availability next-generation firewalls, and unidirectional gateways between corporate IT and control OT networks.'
+          },
+          {
+            req: 'Live Cyber Asset Register & Data Localisation',
+            solution: 'Continuous passive network discovery for an accurate, live OT/IT asset inventory, with 100% of telemetry and logs hosted strictly on-premises within India.'
+          },
+          {
+            req: 'Make in India / Indigenous Content Mandate',
+            solution: 'Class-I local supplier status with ≥50% indigenous content, domestic supply-chain sovereignty, and domestically supported software/hardware via Vishvin’s partnerships.'
+          }
+        ].map((row, idx) => (
+          <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1.2fr 2fr', gap: '20px', padding: '16px', background: 'var(--bg-secondary)', borderRadius: '6px', border: '1px solid var(--border-light)', alignItems: 'center' }}>
+            <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-main)' }}>
+              • {row.req}
+            </div>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, fontWeight: 300 }}>
+              {row.solution}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* 5. NLDC Model BoQ (Annexure-II) Alignment */}
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '32px' }}>
+      <div style={{ background: 'var(--bg-primary)', padding: '36px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+        <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>
+          NLDC MODEL BOQ: ANNEXURE-II
+        </div>
+        <h4 style={{ fontSize: '18px', fontWeight: 400, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--text-main)' }}>
+          A. SOC Software & Hardware Scope
+        </h4>
+        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> Next-Generation SIEM & SOAR Automation Platform</li>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> Network Behaviour Anomaly Detection (NBAD) & UEBA</li>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> Database Activity Monitoring (DAM) & Video Wall Systems</li>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> Hyper-Converged Infrastructure (HCI) & HA Enterprise Firewalls</li>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> 60 Months Comprehensive O&M + 24x7 Dedicated L1/L2 Manpower</li>
+        </ul>
+      </div>
+
+      <div style={{ background: 'var(--bg-primary)', padding: '36px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+        <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>
+          NLDC MODEL BOQ: ANNEXURE-II
+        </div>
+        <h4 style={{ fontSize: '18px', fontWeight: 400, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--text-main)' }}>
+          B. NOC Software & Hardware Scope
+        </h4>
+        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> Enterprise Network Management System (NMS) & Topology Mapping</li>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> IT Service Management (ITSM) Helpdesk & Escalation Engine</li>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> High-Throughput Hardware Data Diode for Unidirectional Isolation</li>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> HCI Nodes, Analyst Workstations & Industrial Server Racks</li>
+          <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> 60 Months Comprehensive O&M + Dedicated L1 Manpower Support</li>
+        </ul>
+      </div>
+    </div>
+
+    {/* 6. Proven Project Track Record & Make in India Partnership */}
+    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '32px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px', marginBottom: '24px' }}>
+        <div>
+          <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '6px', fontWeight: 600 }}>
+            FIELD-TESTED UTILITY EXECUTION
+          </div>
+          <h4 style={{ fontSize: '20px', fontWeight: 300, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>
+            Proven Track Record & Make in India OT Security Partnership
+          </h4>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', background: 'var(--bg-secondary)', padding: '8px 18px', borderRadius: '40px', border: '1px solid var(--border-light)' }}>
+          <img src={shieldworkzLogo} alt="Shieldworkz OEM" style={{ height: '24px', objectFit: 'contain' }} />
+          <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-main)' }}>Class-I Make in India Partner</span>
+        </div>
+      </div>
+      
+      <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.8, fontWeight: 300, marginBottom: '24px' }}>
+        Vishvin Technologies has an established record delivering high-stakes cybersecurity and infrastructure projects for the power utility sector:
+      </p>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+        <div style={{ background: 'var(--bg-secondary)', padding: '24px', borderRadius: '6px', border: '1px solid var(--border-light)' }}>
+          <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
+            KPTCL Zero Trust Architecture
+          </div>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>
+            Work award and successful turnkey deployment of Zero Trust Network Architecture securing internet users of KPTCL, inaugurated by the Hon'ble Minister of Energy, Government of Karnataka.
+          </p>
+        </div>
+
+        <div style={{ background: 'var(--bg-secondary)', padding: '24px', borderRadius: '6px', border: '1px solid var(--border-light)' }}>
+          <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
+            1,474 KPTCL Substations OT Security
+          </div>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>
+            Awarded contract for implementing Resilient Network Architecture across 1,474 substations of KPTCL, currently in progress to fortify the complete OT grid infrastructure.
+          </p>
+        </div>
+
+        <div style={{ background: 'var(--bg-secondary)', padding: '24px', borderRadius: '6px', border: '1px solid var(--border-light)' }}>
+          <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
+            BESCOM / GESCOM Customer Care & FMS
+          </div>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>
+            Mission-critical Customer Care Centre implementations and multi-town Facility Management Services across RAPDRP, Non-RAPDRP, and IPDS utility sectors in Karnataka.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    {/* 7. Deliverables SpecGrid */}
+    <SpecGrid 
+      title="Key Deliverables & Core Capabilities" 
+      items={[
+        "Turnkey SLDC IT-OT SOC & NOC Design & Commissioning",
+        "Statutory 24x7 Information Security Division (ISD) Deployment",
+        "Mandatory 6-Hour CSIRT-Power & CERT-In Incident Reporting",
+        "Purdue-Model OT/IT Boundary Isolation & Hardware Data Diodes",
+        "Passive OT Discovery & Live Cyber Asset Register (CAR)",
+        "NG-SIEM, SOAR, NBAD, UEBA & Industrial Video Wall Integration",
+        "Class-I Make in India Local Sourcing (≥50% Indigenous Content)",
+        "5-Year Comprehensive O&M with Dedicated L1/L2 Technical Analysts"
+      ]} 
+    />
+  </DashboardLayout>
 );
 
 // 1. Smart Poles
@@ -591,6 +879,7 @@ const ServiceDetail = () => {
   }, [serviceId]);
 
   switch (serviceId) {
+    case 'soc-noc': return <SOCNOC />;
     case 'smart-poles': return <SmartPoles />;
     case 'ami': return <AMI />;
     case 'amr': return <AMR />;
