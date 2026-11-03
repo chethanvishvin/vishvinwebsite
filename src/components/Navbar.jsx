@@ -7,6 +7,7 @@ import textWhiteImg from '../assets/logo-slices/navbar-text-white.png';
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [servicesAccordion, setServicesAccordion] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -14,13 +15,32 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Prevent body scroll when mobile menu open
+  // Auto-close menu when resizing to desktop/large screens
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    const onResize = () => {
+      if (window.innerWidth > 1024) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  // Prevent body scroll when menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+      setServicesAccordion(false);
+    }
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
-  const close = () => setMobileOpen(false);
+  const close = () => {
+    setMobileOpen(false);
+    setServicesAccordion(false);
+  };
 
   const handleLogoClick = (e) => {
     e.preventDefault();
@@ -32,12 +52,25 @@ export default function Navbar() {
     }
   };
 
-  const links = [
+  const navLinks = [
     { to: '/', label: 'Home', end: true },
     { to: '/about', label: 'About' },
     { to: '/services', label: 'Services' },
     { to: '/career', label: 'Career' },
     { to: '/gallery', label: 'Gallery' },
+  ];
+
+  // 9 Canonical Products & Services of Vishvin Technologies
+  const servicesList = [
+    { slug: 'soc-energy-department', title: 'IT & OT Security Operations Center (SOC) for Energy Department' },
+    { slug: 'zero-trust-cyber-security', title: 'Zero Trust Cyber Security System (Zscaler)' },
+    { slug: 'ai-ml-software', title: 'Web Enabled Software Development & Deployment by using AI & ML' },
+    { slug: 'drone-aerial-inspection', title: 'Drone Based Services – Aerial Inspection & Analysis' },
+    { slug: 'digital-library', title: 'Digital Library' },
+    { slug: 'em-meters-replacement', title: 'Supply & Replacement of EM Meters to ES Meters' },
+    { slug: 'work-force-management-system', title: 'Work Force Management System (WFMS)' },
+    { slug: 'cyber-crime-police-station', title: 'Cyber Crime Police Station (CCPS)' },
+    { slug: 'rna-software', title: 'RNA software' },
   ];
 
   return (
@@ -53,10 +86,10 @@ export default function Navbar() {
                 <img src={textDarkImg} className="nav-logo-text" alt="Vishvin Technologies" />
               </a>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                 {/* Desktop Links */}
                 <div className="nav-links">
-                  {links.map(l => (
+                  {navLinks.map(l => (
                     <NavLink
                       key={l.to}
                       to={l.to}
@@ -74,67 +107,111 @@ export default function Navbar() {
                     Contact Us
                   </Link>
                 </div>
-              </div>
 
-              {/* Mobile Hamburger */}
-              <button
-                className="nav-mobile-btn"
-                onClick={() => setMobileOpen(true)}
-                aria-label="Open navigation menu"
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="3" y1="12" x2="21" y2="12"></line>
-                  <line x1="3" y1="6" x2="21" y2="6"></line>
-                  <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-              </button>
+                {/* Mobile Hamburger Button */}
+                <button
+                  className="nav-mobile-btn"
+                  onClick={() => setMobileOpen(true)}
+                  aria-label="Open navigation menu"
+                  title="Menu"
+                >
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
 
             </div>
           </div>
         </div>
       </nav>
 
-      {/* Mobile Full-Screen Overlay */}
-      <div className={`mobile-overlay${mobileOpen ? ' open' : ''}`} role="dialog" aria-modal="true">
+      {/* Clean, Simple Mobile Menu Drawer */}
+      <div className={`dark-drawer-overlay${mobileOpen ? ' open' : ''}`} role="dialog" aria-modal="true">
+        <div className="drawer-shell">
+          
+          {/* Top Bar: Brand Logo (Left) | Close (Right) */}
+          <div className="drawer-top-bar">
+            {/* Vishvin Brand */}
+            <a href="/" onClick={handleLogoClick} className="drawer-brand">
+              <img src={emblemImg} className="drawer-brand-icon" alt="Vishvin Emblem" />
+              <img src={textWhiteImg} className="drawer-brand-logo" alt="Vishvin Technologies" />
+            </a>
 
-        {/* Close button */}
-        <button className="mobile-overlay-close" onClick={close} aria-label="Close navigation">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+            {/* Clean Close Button */}
+            <button className="drawer-close-btn" onClick={close} aria-label="Close menu">
+              <span>Close</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
 
-        {/* Logo inside overlay */}
-        <a href="/" onClick={handleLogoClick} className="nav-logo-wrap" style={{ marginBottom: '40px', gap: '16px' }}>
-          <img src={emblemImg} className="nav-logo-icon" alt="Vishvin Emblem" style={{ height: '56px' }} />
-          <img src={textWhiteImg} className="nav-logo-text" alt="Vishvin Technologies" style={{ height: '52px' }} />
-        </a>
+          {/* Simple Navigation Links (Small, Sleek, Refined Typography) */}
+          <div className="drawer-simple-nav">
+            
+            {/* 1. Home */}
+            <Link to="/" onClick={close} className="drawer-nav-item">
+              <span>Home</span>
+            </Link>
 
-        {/* Nav Links */}
-        {links.map((l, i) => (
-          <NavLink
-            key={l.to}
-            to={l.to}
-            end={l.end}
-            onClick={close}
-            style={{ transitionDelay: `${i * 40}ms` }}
-            className={({ isActive }) => `mobile-nav-link${isActive ? ' active' : ''}`}
-          >
-            {l.label}
-          </NavLink>
-        ))}
+            {/* 2. Services & Products (Expandable) */}
+            <div className="drawer-nav-group">
+              <div 
+                className={`drawer-nav-item has-arrow${servicesAccordion ? ' active' : ''}`}
+                onClick={() => setServicesAccordion(!servicesAccordion)}
+              >
+                <span>Services & Products</span>
+                <svg className={`drawer-arrow${servicesAccordion ? ' open' : ''}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
 
-        {/* Mobile CTA */}
-        <Link
-          to="/contact"
-          onClick={close}
-          className="btn btn-primary btn-lg"
-          style={{ marginTop: '32px', transitionDelay: '160ms' }}
-        >
-          Contact Us
-        </Link>
+              {servicesAccordion && (
+                <div className="drawer-subnav">
+                  <Link to="/services" onClick={close} className="drawer-subnav-highlight">
+                    View All Services Portfolio →
+                  </Link>
+                  {servicesList.map((srv) => (
+                    <Link 
+                      key={srv.slug} 
+                      to={`/services/${srv.slug}`} 
+                      onClick={close} 
+                      className="drawer-subnav-item"
+                    >
+                      <span>{srv.title}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
+            {/* 3. About Us (Direct Link) */}
+            <Link to="/about" onClick={close} className="drawer-nav-item">
+              <span>About Us</span>
+            </Link>
+
+            {/* 4. Gallery & Insights */}
+            <Link to="/gallery" onClick={close} className="drawer-nav-item">
+              <span>Gallery & Insights</span>
+            </Link>
+
+            {/* 5. Careers */}
+            <Link to="/career" onClick={close} className="drawer-nav-item">
+              <span>Careers</span>
+            </Link>
+
+            {/* 6. Contact Us */}
+            <Link to="/contact" onClick={close} className="drawer-nav-item">
+              <span>Contact Us</span>
+            </Link>
+
+          </div>
+
+        </div>
       </div>
     </>
   );

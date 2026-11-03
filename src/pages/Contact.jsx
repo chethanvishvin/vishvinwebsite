@@ -59,18 +59,18 @@ export default function Contact() {
             <h1 className="page-hero-title" style={{ marginBottom: '16px' }}>
               Let's Start a <span style={{ color: 'var(--accent-blue)' }}>Conversation.</span>
             </h1>
-            <p className="page-hero-desc" style={{ maxWidth: '640px', margin: '0 auto' }}>
+            <p className="page-hero-desc" style={{ maxWidth: '640px', margin: '0 auto', textAlign: 'center', hyphens: 'none' }}>
               Have a project, institutional partnership, or technical inquiry? Reach out to our systems engineering and technical consulting office.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '36px', alignItems: 'start' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '36px', alignItems: 'stretch' }}>
 
             {/* ── FORM ── */}
-            <div className="reveal corp-card" style={{ padding: '40px 36px' }}>
+            <div className="reveal corp-card" style={{ padding: '40px 36px', display: 'flex', flexDirection: 'column', height: '100%' }}>
               <div style={{ marginBottom: '28px' }}>
                 <h2 style={{ fontSize: '24px', fontWeight: 800, marginBottom: '6px', color: 'var(--text-main)', letterSpacing: '-0.02em' }}>Send Us a Message</h2>
-                <p style={{ fontSize: '14px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>Our technical team will respond within one business day.</p>
+                <p style={{ fontSize: '14px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5, textAlign: 'left' }}>Our technical team will respond within one business day.</p>
               </div>
 
               {submitted ? (
@@ -101,7 +101,7 @@ export default function Contact() {
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       <label style={labelStyle}>Subject</label>
-                      <input type="text" name="subject" value={formData.subject} onChange={handleChange} onFocus={() => setFocused('subject')} onBlur={() => setFocused('')} placeholder="e.g. Smart Grid / OT SOC" style={inputStyle('subject')} />
+                      <input type="text" name="subject" value={formData.subject} onChange={handleChange} onFocus={() => setFocused('subject')} onBlur={() => setFocused('')} placeholder="e.g. Smart Grid / SOC" style={inputStyle('subject')} />
                     </div>
                   </div>
 
@@ -118,24 +118,24 @@ export default function Contact() {
             </div>
 
             {/* ── INFO CARDS PANEL ── */}
-            <div className="reveal-stagger corp-card" style={{ overflow: 'hidden' }}>
-              <a href="https://maps.google.com/?q=Vishvin+Technologies+Pvt" target="_blank" rel="noopener noreferrer" style={{ display: 'block', height: '220px', position: 'relative' }}>
+            <div className="reveal-stagger corp-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
+              <a href="https://maps.google.com/?q=Vishvin+Technologies+Pvt" target="_blank" rel="noopener noreferrer" style={{ display: 'block', height: '220px', position: 'relative', flexShrink: 0 }}>
                 <img src={mapImg} alt="Vishvin Technologies Map Location" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </a>
-              <div style={{ padding: '36px', display: 'flex', flexDirection: 'column', gap: '28px' }}>
+              <div style={{ padding: '36px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, gap: '24px' }}>
                 {infoCards.map((card, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '18px' }}>
-                    <div style={{ color: 'var(--accent-blue)', marginTop: '2px' }}>
+                    <div style={{ color: 'var(--accent-blue)', marginTop: '2px', flexShrink: 0 }}>
                       {React.cloneElement(card.icon, { strokeWidth: 1.5, size: 22 })}
                     </div>
                     <div>
                       <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '6px', letterSpacing: '0.12em', fontFamily: "'JetBrains Mono', monospace" }}>{card.label}</div>
                       {card.href ? (
-                        <a href={card.href} target={card.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" style={{ fontSize: '15px', color: 'var(--text-main)', fontWeight: 500, transition: 'color 0.2s', textDecoration: 'none' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-blue)'} onMouseOut={e => e.currentTarget.style.color = 'var(--text-main)'}>
+                        <a href={card.href} target={card.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" style={{ fontSize: '15px', color: 'var(--text-main)', fontWeight: 500, transition: 'color 0.2s', textDecoration: 'none', textAlign: 'left', display: 'inline-block' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-blue)'} onMouseOut={e => e.currentTarget.style.color = 'var(--text-main)'}>
                           {card.content}
                         </a>
                       ) : (
-                        <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>{card.content}</p>
+                        <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, fontWeight: 400, textAlign: 'left', textJustify: 'none', hyphens: 'none' }}>{card.content}</p>
                       )}
                     </div>
                   </div>
