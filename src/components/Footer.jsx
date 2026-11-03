@@ -34,17 +34,17 @@ export default function Footer() {
             <Link to="/" style={{ display: 'inline-block', marginBottom: '24px' }}>
               <img src={logoImg} alt="Vishvin Technologies" style={{ height: '48px' }} />
             </Link>
-            <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '24px', maxWidth: '360px', textAlign: 'left' }}>
+            <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '24px', maxWidth: '360px', textAlign: 'justify', textJustify: 'inter-word' }}>
               Empowering India's digital future with resilient utility networks, state-of-the-art smart infrastructure, and unparalleled enterprise modernization solutions.
             </p>
           </div>
 
           {/* Col 2: Navigation */}
           <div>
-            <h3 style={{ fontSize: '14px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '24px' }}>Company</h3>
+            <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '20px', fontFamily: "'JetBrains Mono', monospace" }}>Company</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {navLinks.map(l => (
-                <Link key={l.to} to={l.to} style={{ fontSize: '14px', color: 'var(--text-secondary)', transition: 'color 0.2s ease' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-blue)'} onMouseOut={e => e.currentTarget.style.color = 'var(--text-secondary)'}>
+                <Link key={l.to} to={l.to} className="footer-link" style={{ fontSize: '14px', color: 'var(--text-secondary)', transition: 'color 0.2s ease' }}>
                   {l.label}
                 </Link>
               ))}
@@ -53,10 +53,10 @@ export default function Footer() {
 
           {/* Col 3: Services */}
           <div>
-            <h3 style={{ fontSize: '14px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '24px' }}>Core Solutions</h3>
+            <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '20px', fontFamily: "'JetBrains Mono', monospace" }}>Core Solutions</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {serviceLinks.map(s => (
-                <Link key={s} to="/services" style={{ fontSize: '14px', color: 'var(--text-secondary)', transition: 'color 0.2s ease' }} onMouseOver={e => e.currentTarget.style.color = 'var(--accent-blue)'} onMouseOut={e => e.currentTarget.style.color = 'var(--text-secondary)'}>
+                <Link key={s} to="/services" className="footer-link" style={{ fontSize: '14px', color: 'var(--text-secondary)', transition: 'color 0.2s ease' }}>
                   {s}
                 </Link>
               ))}
@@ -65,7 +65,7 @@ export default function Footer() {
 
           {/* Col 4: Contact */}
           <div>
-            <h3 style={{ fontSize: '14px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '24px' }}>Headquarters</h3>
+            <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '20px', fontFamily: "'JetBrains Mono', monospace" }}>Headquarters</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', marginTop: '16px' }}>Global Office</span>
@@ -96,8 +96,7 @@ export default function Footer() {
             © {year} Vishvin Technologies Pvt. Ltd. All rights reserved.
           </span>
           <div style={{ display: 'flex', gap: '24px' }}>
-            <Link to="/contact" style={{ fontSize: '13px', color: 'var(--text-muted)' }} onMouseOver={e => e.currentTarget.style.color = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.color = 'var(--text-muted)'}>Privacy Policy</Link>
-            <Link to="/contact" style={{ fontSize: '13px', color: 'var(--text-muted)' }} onMouseOver={e => e.currentTarget.style.color = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.color = 'var(--text-muted)'}>Terms of Service</Link>
+            <Link to="/privacy-policy" className="footer-link" style={{ fontSize: '13px', color: 'var(--text-muted)', transition: 'color 0.2s ease' }}>Privacy Policy</Link>
           </div>
         </div>
 

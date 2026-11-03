@@ -107,8 +107,8 @@ export default function Navbar() {
 
         {/* Logo inside overlay */}
         <a href="/" onClick={handleLogoClick} className="nav-logo-wrap" style={{ marginBottom: '40px', gap: '16px' }}>
-          <img src={emblemImg} className="nav-logo-icon" alt="Vishvin Emblem" style={{ height: '52px' }} />
-          <img src={textWhiteImg} className="nav-logo-text" alt="Vishvin Technologies" style={{ height: '56px' }} />
+          <img src={emblemImg} className="nav-logo-icon" alt="Vishvin Emblem" style={{ height: '56px' }} />
+          <img src={textWhiteImg} className="nav-logo-text" alt="Vishvin Technologies" style={{ height: '52px' }} />
         </a>
 
         {/* Nav Links */}

@@ -32,62 +32,94 @@ export default function Career() {
     <div style={{ background: 'var(--bg-primary)' }}>
 
       {/* ════ HERO ════ */}
-      <section className="section-padding" style={{ background: 'var(--bg-primary)', overflow: 'hidden', padding: '160px 0' }}>
-        <div className="wrap">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
+      <section style={{ 
+        background: 'var(--bg-primary)', 
+        overflow: 'hidden', 
+        minHeight: 'calc(100vh - 82px)',
+        height: 'calc(100vh - 82px)',
+        maxHeight: '940px',
+        display: 'flex',
+        alignItems: 'center',
+        padding: 'clamp(20px, 3vh, 40px) 0',
+        boxSizing: 'border-box'
+      }}>
+        <div className="wrap" style={{ width: '100%' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '48px', alignItems: 'center' }}>
             <div className="reveal">
-              <div style={{ fontSize: '14px', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '40px', borderLeft: '1px solid var(--border-medium)', paddingLeft: '20px' }}>
-                CAREERS
+              <div className="kicker" style={{ marginBottom: '14px' }}>
+                CAREERS AT VISHVIN
               </div>
-              <h1 style={{ fontSize: 'clamp(40px, 5vw, 64px)', fontWeight: 200, lineHeight: 1.2, marginBottom: '24px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)' }}>
-                Build Your <br/><span style={{ color: 'var(--text-main)', fontWeight: 400 }}>Future With Us.</span>
+              <h1 className="page-hero-title">
+                Build Your Future <br/><span style={{ color: 'var(--accent-blue)' }}>With Us.</span>
               </h1>
-              <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '40px', fontWeight: 300, maxWidth: '500px' }}>
-                Bring your talent to collaborative utility projects, cloud systems integrations, and precision flight controller engineering.
+              <p className="page-hero-desc" style={{ maxWidth: '520px', marginBottom: '32px' }}>
+                Bring your talent to collaborative utility projects, cloud systems integrations, mission-critical OT cybersecurity, and precision flight controller engineering.
               </p>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <a href="#vacancies" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid var(--text-main)', padding: '12px 24px', borderRadius: '40px', color: 'var(--bg-primary)', background: 'var(--text-main)', transition: 'all 0.3s' }}>
+                <a href="#vacancies" className="btn-corp-primary">
                   View Open Roles <ArrowRight size={14} />
                 </a>
-                <Link to="/apply" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', letterSpacing: '0.1em', border: '1px solid var(--border-medium)', padding: '12px 24px', borderRadius: '40px', color: 'var(--text-main)', transition: 'all 0.3s' }} onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-medium)'}>
+                <Link to="/apply" className="btn-corp-outline">
                   Submit Application <ArrowRight size={14} />
                 </Link>
               </div>
             </div>
-            <div className="reveal-stagger">
-              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Tech Workplace" style={{ borderRadius: '8px', width: '100%', height: 'auto' }} />
+            <div className="reveal-stagger" style={{ display: 'flex', justifyContent: 'center' }}>
+              <img 
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" 
+                alt="Tech Workplace" 
+                style={{ 
+                  borderRadius: '16px', 
+                  width: '100%', 
+                  maxHeight: 'min(380px, 44vh)', 
+                  objectFit: 'cover', 
+                  boxShadow: 'var(--shadow-lg)' 
+                }} 
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* ════ PATHWAY CARDS ════ */}
-      <section style={{ padding: '120px 0', background: 'var(--bg-secondary)' }}>
-        <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '80px' }}>
-            <div style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px', display: 'inline-block', borderLeft: '1px solid var(--border-medium)', paddingLeft: '16px' }}>
+      <section style={{ 
+        minHeight: 'calc(100vh - 82px)',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        padding: '80px 0', 
+        background: 'var(--bg-secondary)',
+        boxSizing: 'border-box'
+      }}>
+        <div className="wrap" style={{ width: '100%' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               CAREER TRACKS
             </div>
-            <h2 style={{ fontSize: '32px', fontWeight: 300, letterSpacing: '0.05em', color: 'var(--text-main)' }}>
+            <h2 className="sec-title">
               Choose Your Track
             </h2>
-            <p style={{ fontSize: '16px', color: 'var(--text-secondary)', fontWeight: 300, maxWidth: '600px', margin: '16px auto 0' }}>Select a path that fits your current operational skill level.</p>
+            <p className="sec-desc" style={{ margin: '0 auto' }}>
+              Select a specialized pathway tailored to your expertise and professional aspirations.
+            </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px' }}>
             {pathwayTracks.map((p, i) => (
-              <div key={i} className="reveal-stagger" style={{ background: 'var(--bg-primary)', borderRadius: '8px', border: '1px solid var(--border-light)', overflow: 'hidden', display: 'flex', flexDirection: 'column', transition: 'all 0.3s' }} onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-light)'}>
-                <div style={{ height: '240px', overflow: 'hidden' }}>
+              <div key={i} className="reveal-stagger corp-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                <div style={{ height: '200px', overflow: 'hidden' }}>
                   <img src={p.bg} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
-                <div style={{ padding: '40px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>{p.tag}</div>
-                  <div style={{ color: 'var(--text-main)', marginBottom: '12px' }}>{React.cloneElement(p.icon, { strokeWidth: 2, size: 36 })}</div>
-                  <h3 style={{ fontSize: '24px', fontWeight: 300, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{p.title}</h3>
-                  <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '24px', flex: 1 }}>{p.desc}</p>
-                  <Link to={`/apply?type=${p.type}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: 'var(--bg-primary)', background: 'var(--text-main)', fontWeight: 300, fontSize: '13px', border: '1px solid var(--text-main)', padding: '10px 20px', borderRadius: '40px' }}>
-                    View Roles <ArrowRight size={14} />
-                  </Link>
+                <div style={{ padding: '32px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                  <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '12px', fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>{p.tag}</div>
+                  <div style={{ color: 'var(--accent-blue)', marginBottom: '12px' }}>{React.cloneElement(p.icon, { strokeWidth: 1.5, size: 30 })}</div>
+                  <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>{p.title}</h3>
+                  <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '20px', flex: 1 }}>{p.desc}</p>
+                  <div>
+                    <Link to={`/apply?type=${p.type}`} className="btn-corp-outline" style={{ display: 'inline-flex' }}>
+                      Explore Roles <ArrowRight size={14} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}
@@ -96,22 +128,24 @@ export default function Career() {
       </section>
 
       {/* ════ VACANCIES ════ */}
-      <section id="vacancies" style={{ padding: '120px 0', background: 'var(--bg-primary)' }}>
+      <section id="vacancies" style={{ padding: '80px 0', background: 'var(--bg-primary)' }}>
         <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '80px' }}>
-            <div style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px', display: 'inline-block', borderLeft: '1px solid var(--border-medium)', paddingLeft: '16px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '60px' }}>
+            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               ACTIVE VACANCIES
             </div>
-            <h2 style={{ fontSize: '32px', fontWeight: 300, letterSpacing: '0.05em', color: 'var(--text-main)' }}>
+            <h2 className="sec-title">
               Current Opportunities
             </h2>
-            <p style={{ fontSize: '16px', color: 'var(--text-secondary)', fontWeight: 300, maxWidth: '600px', margin: '16px auto 0' }}>Join our active technical squads based in Bengaluru.</p>
+            <p className="sec-desc" style={{ margin: '0 auto' }}>
+              Join our active technical squads advancing state-wide infrastructure in Bengaluru.
+            </p>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {jobs.length === 0 ? (
-              <div style={{ padding: '64px', textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
-                <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '16px', fontWeight: 300 }}>No current vacancies. Submit a pathway application above for future openings.</p>
+              <div className="corp-card" style={{ padding: '64px', textAlign: 'center' }}>
+                <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '16px' }}>No current vacancies. Submit a pathway application above for future openings.</p>
               </div>
             ) : (
               (() => {
@@ -120,50 +154,50 @@ export default function Career() {
                 return (
                   <>
                     {currentJobs.map((job) => (
-                      <div key={job.id} className="reveal-stagger" style={{ background: 'var(--bg-secondary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
+                      <div key={job.id} className="reveal-stagger corp-card" style={{ padding: '36px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
                         <div style={{ flex: 1, minWidth: '300px' }}>
-                          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
-                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '18px' }}>
+                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: "'JetBrains Mono', monospace" }}>
                               <Folder size={12} /> {job.department}
                             </span>
-                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: "'JetBrains Mono', monospace" }}>
                               <MapPin size={12} /> {job.location}
                             </span>
-                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--accent-blue)', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>
                               <Zap size={12} /> {PATHWAY_LABEL[job.pathway]}
                             </span>
                           </div>
-                          <h3 style={{ fontSize: '24px', fontWeight: 300, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '0.05em' }}>{job.title}</h3>
-                          <p style={{ fontSize: '15px', color: 'var(--text-secondary)', marginBottom: '24px', lineHeight: 1.8 }}>{job.description}</p>
-                          <div style={{ fontSize: '14px', paddingTop: '16px', marginTop: '16px', borderTop: '1px solid var(--border-medium)', lineHeight: 1.6 }}>
+                          <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>{job.title}</h3>
+                          <p style={{ fontSize: '15px', color: 'var(--text-secondary)', marginBottom: '20px', lineHeight: 1.7, textAlign: 'justify', textJustify: 'inter-word' }}>{job.description}</p>
+                          <div style={{ fontSize: '14px', paddingTop: '16px', borderTop: '1px solid var(--border-light)', lineHeight: 1.6, textAlign: 'justify', textJustify: 'inter-word' }}>
                             <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Requirements: </strong><span style={{ color: 'var(--text-secondary)' }}>{job.requirements}</span>
                           </div>
                         </div>
-                        <div style={{ display: 'flex', alignSelf: 'flex-start' }}>
-                          <Link to={`/apply?type=${job.pathway}&jobTitle=${encodeURIComponent(job.title)}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid var(--text-main)', padding: '12px 24px', borderRadius: '40px', color: 'var(--bg-primary)', background: 'var(--text-main)', transition: 'all 0.3s' }}>
+                        <div style={{ display: 'flex', alignSelf: 'center' }}>
+                          <Link to={`/apply?type=${job.pathway}&jobTitle=${encodeURIComponent(job.title)}`} className="btn-corp-primary" style={{ display: 'inline-flex' }}>
                             Apply Now <ArrowRight size={14} />
                           </Link>
                         </div>
                       </div>
                     ))}
                     {totalPages > 1 && (
-                      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '24px', marginTop: '48px', width: '100%' }}>
+                      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', marginTop: '40px', width: '100%' }}>
                         <button
                           onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                           disabled={currentPage === 1}
-                          style={{ padding: '12px 24px', border: '1px solid var(--border-medium)', borderRadius: '40px', background: 'transparent', color: 'var(--text-main)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: currentPage === 1 ? 0.5 : 1, pointerEvents: currentPage === 1 ? 'none' : 'auto', cursor: 'pointer', transition: 'all 0.3s' }}
-                          onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-medium)'}
+                          className="btn-corp-outline"
+                          style={{ opacity: currentPage === 1 ? 0.4 : 1, pointerEvents: currentPage === 1 ? 'none' : 'auto', cursor: 'pointer' }}
                         >
                           Previous
                         </button>
-                        <div style={{ fontSize: '13px', fontWeight: 300, color: 'var(--text-muted)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                        <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.05em', fontFamily: "'JetBrains Mono', monospace" }}>
                           Page {currentPage} of {totalPages}
                         </div>
                         <button
                           onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                           disabled={currentPage === totalPages}
-                          style={{ padding: '12px 24px', border: '1px solid var(--border-medium)', borderRadius: '40px', background: 'transparent', color: 'var(--text-main)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: currentPage === totalPages ? 0.5 : 1, pointerEvents: currentPage === totalPages ? 'none' : 'auto', cursor: 'pointer', transition: 'all 0.3s' }}
-                          onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-medium)'}
+                          className="btn-corp-outline"
+                          style={{ opacity: currentPage === totalPages ? 0.4 : 1, pointerEvents: currentPage === totalPages ? 'none' : 'auto', cursor: 'pointer' }}
                         >
                           Next
                         </button>
@@ -178,66 +212,77 @@ export default function Career() {
       </section>
 
       {/* ════ WHY JOIN US ════ */}
-      <section style={{ padding: '100px 0', background: '#050505', color: '#fff' }}>
+      <section style={{ padding: '80px 0', background: 'var(--bg-dark)', color: 'var(--text-inverse)' }}>
         <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#666', marginBottom: '12px', display: 'inline-block', borderLeft: '1px solid #333', paddingLeft: '12px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <div className="kicker kicker-dark" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               WHY JOIN US
             </div>
-            <h2 style={{ fontSize: '32px', fontWeight: 300, letterSpacing: '0.1em', color: '#fff' }}>
+            <h2 style={{ fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-inverse)', marginBottom: '12px' }}>
               Perks & Benefits
             </h2>
+            <p style={{ fontSize: '16px', color: 'var(--text-muted-dark)', fontWeight: 400, maxWidth: '640px', margin: '0 auto', lineHeight: 1.7 }}>
+              Engineering excellence backed by stable enterprise contracts and industry recognition.
+            </p>
           </div>
 
           <div style={{ 
             display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', 
-            borderTop: '1px solid #222', 
-            borderLeft: '1px solid #222',
-            borderBottom: '1px solid #222'
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
+            gap: '20px',
+            marginBottom: '60px'
           }}>
             {[
-              { icon: <Rocket size={18} />, title: 'Cutting-Edge Projects', desc: 'Work on state-wide smart grid deployments, drone systems, and Azure IoT platforms.' },
-              { icon: <Globe size={18} />, title: 'Real Impact', desc: 'Your work directly modernizes Karnataka\'s critical utility infrastructure for millions.' },
-              { icon: <TrendingUp size={18} />, title: 'Career Growth', desc: 'Structured pathways from intern to lead engineer with certified training programs.' },
-              { icon: <Handshake size={18} />, title: 'Collaborative Culture', desc: '500+ professionals working across IoT, cloud, cybersecurity, and drone divisions.' },
-              { icon: <ShieldCheck size={18} />, title: 'Job Security', desc: 'Government and enterprise contracts providing stable, long-term engagements.' },
-              { icon: <Trophy size={18} />, title: 'Recognition', desc: 'CMMI Level 3 and ISO-certified environment with industry-recognized engineering practices.' },
+              { icon: <Rocket size={22} />, title: 'Cutting-Edge Projects', desc: 'Work on state-wide smart grid deployments, autonomous drone systems, and Azure IoT platforms.' },
+              { icon: <Globe size={22} />, title: 'Real Impact', desc: 'Your work directly modernizes Karnataka\'s critical utility infrastructure for millions of citizens.' },
+              { icon: <TrendingUp size={22} />, title: 'Career Growth', desc: 'Structured pathways from graduate engineer to systems architect with certified technical training.' },
+              { icon: <Handshake size={22} />, title: 'Collaborative Culture', desc: '500+ professionals working across IoT, cloud, cybersecurity, and drone divisions.' },
+              { icon: <ShieldCheck size={22} />, title: 'Job Security', desc: 'Government and enterprise long-term contracts providing stable, mission-critical engagements.' },
+              { icon: <Trophy size={22} />, title: 'Institutional Recognition', desc: 'CMMI Level 3 and ISO-certified environment with industry-recognized engineering practices.' },
             ].map((b, i) => (
               <div 
                 key={i} 
                 className="reveal-stagger" 
                 style={{ 
-                  padding: '36px 32px', 
-                  background: 'transparent', 
-                  borderRight: '1px solid #222', 
+                  padding: '32px 28px', 
+                  background: 'rgba(255, 255, 255, 0.03)', 
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderRadius: '12px',
                   display: 'flex',
                   flexDirection: 'column',
-                  transition: 'background 0.3s ease'
+                  transition: 'all 0.3s ease'
                 }}
-                onMouseOver={e => e.currentTarget.style.background = '#0d0d0d'}
-                onMouseOut={e => e.currentTarget.style.background = 'transparent'}
+                onMouseOver={e => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                  e.currentTarget.style.borderColor = 'var(--accent-blue)';
+                }}
+                onMouseOut={e => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
+                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                }}
               >
-                <div style={{ color: '#fff', marginBottom: '24px', display: 'inline-flex' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #333' }}>
-                    {React.cloneElement(b.icon, { strokeWidth: 1.5, size: 24 })}
+                <div style={{ color: 'var(--accent-blue)', marginBottom: '18px', display: 'inline-flex' }}>
+                  <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: 'var(--accent-blue-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(37, 99, 235, 0.25)' }}>
+                    {React.cloneElement(b.icon, { strokeWidth: 1.5, size: 22 })}
                   </div>
                 </div>
-                <h3 style={{ fontSize: '13px', fontWeight: 600, marginBottom: '12px', letterSpacing: '0.05em', color: '#fff', lineHeight: 1.4 }}>{b.title}</h3>
-                <p style={{ fontSize: '12px', color: '#777', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>{b.desc}</p>
+                <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '10px', letterSpacing: '-0.01em', color: '#fff', lineHeight: 1.35 }}>{b.title}</h3>
+                <p style={{ fontSize: '14px', color: 'var(--text-muted-dark)', lineHeight: 1.65, margin: 0, fontWeight: 400 }}>{b.desc}</p>
               </div>
             ))}
           </div>
 
-          <div style={{ textAlign: 'center', marginTop: '60px', padding: '50px 30px', border: '1px solid #222', borderRadius: '8px', background: '#0a0a0a', maxWidth: '560px', margin: '60px auto 0' }} className="reveal">
-            <div style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#666', marginBottom: '12px' }}>
+          <div style={{ textAlign: 'center', padding: '48px 36px', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', background: '#0a0a0a', maxWidth: '640px', margin: '0 auto' }} className="reveal">
+            <div className="kicker kicker-dark" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               OPEN APPLICATION
             </div>
-            <h3 style={{ fontSize: '24px', fontWeight: 300, letterSpacing: '0.05em', marginBottom: '12px', textTransform: 'uppercase', color: '#fff' }}>
-              Don't see the right fit?
+            <h3 style={{ fontSize: 'clamp(22px, 2.4vw, 28px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '12px', color: '#fff' }}>
+              Don't See the Right Fit?
             </h3>
-            <p style={{ fontSize: '13px', color: '#888', marginBottom: '28px', fontWeight: 300, maxWidth: '420px', margin: '0 auto 28px', lineHeight: 1.6 }}>We're always looking for talented engineers, developers, and drone specialists.</p>
-            <Link to="/apply" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.15em', border: '1px solid #fff', padding: '12px 28px', borderRadius: '40px', color: '#050505', background: '#fff', transition: 'all 0.3s' }}>
+            <p style={{ fontSize: '15px', color: '#aaa', marginBottom: '28px', fontWeight: 400, maxWidth: '480px', margin: '0 auto 28px', lineHeight: 1.7 }}>
+              We're always looking for ambitious engineers, cloud developers, and drone systems specialists.
+            </p>
+            <Link to="/apply" className="btn-corp-primary" style={{ display: 'inline-flex', padding: '13px 32px' }}>
               Submit Open Application <ArrowRight size={14} />
             </Link>
           </div>

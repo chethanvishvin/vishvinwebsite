@@ -20,7 +20,7 @@ import vmsImg from '../assets/services/vms.jpg';
 import meterInstallationImg from '../assets/services/meter-installation.jpg';
 import amiDiagramImg from '../assets/services/ami-diagram.jpg';
 
-const socNocHeroImg = 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=2000&q=85';
+const socNocHeroImg = datacenterImg;
 
 const serviceOrder = [
   { id: 'soc-noc', name: 'Next-Gen IT-OT SOC & NOC', tag: 'Cybersecurity & Grid Resilience' },
@@ -59,17 +59,12 @@ const DashboardLayout = ({ title, tag, image, video, children, rightTitle, right
           <div className="wrap">
             <button 
               onClick={() => navigate('/services')} 
+              className="btn-corp-outline-light"
               style={{ 
-                display: 'inline-flex', alignItems: 'center', gap: '10px', 
-                background: 'rgba(0,0,0,0.6)', color: '#fff', 
-                border: '1px solid rgba(255,255,255,0.25)', padding: '10px 20px', 
-                borderRadius: '40px', cursor: 'pointer', transition: 'all 0.3s',
-                fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em',
                 backdropFilter: 'blur(10px)',
-                boxShadow: '0 4px 20px rgba(0,0,0,0.4)'
+                boxShadow: '0 4px 20px rgba(0,0,0,0.4)',
+                fontSize: '12px'
               }}
-              onMouseOver={e => { e.currentTarget.style.borderColor = '#fff'; e.currentTarget.style.background = '#fff'; e.currentTarget.style.color = '#000'; }}
-              onMouseOut={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)'; e.currentTarget.style.background = 'rgba(0,0,0,0.6)'; e.currentTarget.style.color = '#fff'; }}
             >
               <ArrowLeft size={14} /> Back to Services
             </button>
@@ -78,58 +73,58 @@ const DashboardLayout = ({ title, tag, image, video, children, rightTitle, right
 
         {/* Hero Title */}
         <div className="wrap" style={{ position: 'relative', zIndex: 5, paddingBottom: '70px', width: '100%' }}>
-          <div className="reveal" style={{ fontSize: '11px', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.8)', marginBottom: '16px', borderLeft: '1px solid rgba(255,255,255,0.5)', paddingLeft: '16px', textShadow: '0 2px 10px rgba(0,0,0,0.8)' }}>
+          <div className="reveal kicker kicker-dark" style={{ marginBottom: '16px' }}>
             {tag}
           </div>
-          <h1 className="reveal" style={{ fontSize: 'clamp(36px, 5vw, 64px)', fontWeight: 200, color: '#fff', lineHeight: 1.15, letterSpacing: '0.05em', textTransform: 'uppercase', maxWidth: '900px', textShadow: '0 4px 24px rgba(0,0,0,0.8)' }}>
+          <h1 className="reveal" style={{ fontSize: 'clamp(32px, 4.5vw, 56px)', fontWeight: 800, color: '#fff', lineHeight: 1.15, letterSpacing: '-0.02em', maxWidth: '920px', textShadow: '0 4px 24px rgba(0,0,0,0.8)' }}>
             {title}
           </h1>
         </div>
       </section>
 
       {/* ── MAIN CONTENT (Split Layout) ── */}
-      <section style={{ flex: 1, padding: '120px 0', background: 'var(--bg-secondary)' }}>
+      <section style={{ flex: 1, padding: '80px 0', background: 'var(--bg-secondary)' }}>
         <div className="wrap">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2.5fr', gap: '80px', alignItems: 'start' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '60px', alignItems: 'start' }}>
             
             {/* LEFT SIDEBAR: Specs & Quick Action */}
-            <div style={{ position: 'sticky', top: '120px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
-              <div style={{ background: 'var(--bg-primary)', padding: '36px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
-                <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '24px', borderLeft: '1px solid var(--border-medium)', paddingLeft: '12px' }}>
+            <div style={{ position: 'sticky', top: '100px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              <div className="corp-card" style={{ padding: '32px' }}>
+                <div className="kicker" style={{ marginBottom: '20px' }}>
                   SPECIFICATIONS
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   {[
                     { label: 'Category', value: tag },
                     { label: 'Standards', value: 'ISO 9001 / 27001 / CMMI' },
                     { label: 'Deployment', value: 'Enterprise & State Grids' },
                     ...specs
                   ].map((s, idx) => (
-                    <div key={idx} style={{ borderBottom: '1px solid var(--border-light)', paddingBottom: '14px' }}>
-                      <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', marginBottom: '4px' }}>{s.label}</div>
-                      <div style={{ fontSize: '13px', color: 'var(--text-main)', fontWeight: 400 }}>{s.value}</div>
+                    <div key={idx} style={{ borderBottom: '1px solid var(--border-light)', paddingBottom: '12px' }}>
+                      <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-muted)', marginBottom: '4px', fontFamily: "'JetBrains Mono', monospace" }}>{s.label}</div>
+                      <div style={{ fontSize: '13px', color: 'var(--text-main)', fontWeight: 500 }}>{s.value}</div>
                     </div>
                   ))}
                 </div>
 
-                <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px', width: '100%', marginTop: '32px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', border: '1px solid var(--text-main)', padding: '14px 20px', borderRadius: '40px', color: 'var(--bg-primary)', background: 'var(--text-main)', transition: 'all 0.3s' }}>
+                <Link to="/contact" className="btn-corp-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '28px' }}>
                   Request Consultation <ArrowRight size={14} />
                 </Link>
               </div>
 
-              <div style={{ padding: '24px 32px', border: '1px solid var(--border-light)', borderRadius: '8px', background: 'var(--bg-primary)' }}>
-                <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>SUPPORT SLA</div>
-                <div style={{ fontSize: '20px', fontWeight: 300, color: 'var(--text-main)' }}>24 / 7 Monitoring</div>
+              <div className="corp-card" style={{ padding: '24px 28px' }}>
+                <div className="kicker" style={{ marginBottom: '8px' }}>SUPPORT SLA</div>
+                <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '-0.01em' }}>24 / 7 Monitoring & Dispatch</div>
               </div>
             </div>
 
             {/* RIGHT SIDE: Main Content */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
               <div className="reveal">
-                <h2 style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', fontWeight: 200, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase', lineHeight: 1.25 }}>
+                <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 38px)', fontWeight: 800, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
                   {rightTitle}
                 </h2>
-                <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 300, maxWidth: '800px', margin: 0 }}>
+                <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: '820px', margin: 0, fontWeight: 400 }}>
                   {rightSubtitle}
                 </p>
               </div>
@@ -144,21 +139,21 @@ const DashboardLayout = ({ title, tag, image, video, children, rightTitle, right
       </section>
 
       {/* ── BOTTOM NEXT SERVICE FOOTER ── */}
-      <section style={{ padding: '80px 0', background: '#050505', color: '#fff', borderTop: '1px solid #1a1a1a' }}>
+      <section style={{ padding: '70px 0', background: '#050505', color: '#fff', borderTop: '1px solid #1a1a1a' }}>
         <div className="wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
             <div>
-              <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#666', marginBottom: '8px' }}>
+              <div className="kicker kicker-dark" style={{ marginBottom: '10px' }}>
                 NEXT SERVICE VERTICAL
               </div>
-              <h3 style={{ fontSize: '24px', fontWeight: 300, letterSpacing: '0.05em', textTransform: 'uppercase', margin: 0 }}>
+              <h3 style={{ fontSize: '24px', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
                 {nextService.name}
               </h3>
             </div>
             
             <Link 
               to={`/services/${nextService.id}`} 
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', border: '1px solid #fff', padding: '14px 32px', borderRadius: '40px', color: '#050505', background: '#fff', transition: 'all 0.3s' }}
+              className="btn-corp-primary"
             >
               Explore Next <ArrowRight size={14} />
             </Link>
@@ -171,13 +166,13 @@ const DashboardLayout = ({ title, tag, image, video, children, rightTitle, right
 };
 
 const SpecGrid = ({ title, items }) => (
-  <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-light)', borderRadius: '8px', padding: '40px' }}>
-    <h4 style={{ margin: '0 0 24px', fontSize: '14px', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 600, color: 'var(--text-main)' }}>{title}</h4>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
+  <div className="corp-card" style={{ padding: '36px' }}>
+    <h4 style={{ margin: '0 0 20px', fontSize: '13px', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--text-main)', fontFamily: "'JetBrains Mono', monospace" }}>{title}</h4>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
       {items.map((item, i) => (
-        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', padding: '16px', border: '1px solid var(--border-light)', borderRadius: '6px' }}>
-          <div style={{ color: 'var(--text-main)', marginTop: '2px' }}><Check size={16} strokeWidth={2} /></div>
-          <span style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.5, fontWeight: 300 }}>{item}</span>
+        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', padding: '14px', border: '1px solid var(--border-light)', borderRadius: '8px', background: 'var(--bg-secondary)' }}>
+          <div style={{ color: 'var(--accent-blue)', marginTop: '2px' }}><Check size={16} strokeWidth={2.5} /></div>
+          <span style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.5, fontWeight: 400 }}>{item}</span>
         </div>
       ))}
     </div>
@@ -205,27 +200,27 @@ const SOCNOC = () => (
     ]}
   >
     {/* 1. Regulatory Context Card */}
-    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '32px' }}>
-      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '12px', fontWeight: 600 }}>
+    <div className="corp-card" style={{ padding: '36px', marginBottom: '32px' }}>
+      <div className="kicker" style={{ marginBottom: '12px' }}>
         STATUTORY MANDATE & REGULATORY CONTEXT
       </div>
-      <h3 style={{ fontSize: '22px', fontWeight: 300, marginBottom: '16px', color: 'var(--text-main)', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+      <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '14px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
         Why Now: CEA Regulations 2026 & Power Sector Cyber-Resilience
       </h3>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.85, fontWeight: 300, marginBottom: '16px', textAlign: 'justify' }}>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, marginBottom: '16px' }}>
         State Load Dispatch Centres (SLDCs) sit at the operational heart of India's power grid, responsible for real-time scheduling, frequency control, and inter-state power flow. As SLDCs digitize substations, control centres, SCADA, and RTU infrastructure, the attack surface widens exponentially. A single unprotected endpoint can expose trusted Operational Technology (OT) networks; a denial-of-service event can stall grid operations; malware can propagate silently across control systems if left unchecked.
       </p>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.85, fontWeight: 300, margin: 0, textAlign: 'justify' }}>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, margin: 0 }}>
         The Central Electricity Authority (CEA) issued the <strong>Cyber Security in Power Sector Guidelines, 2021</strong>, now reinforced by the binding <strong>CEA (Cyber Security in Power Sector) Regulations, 2026</strong>, notified in the Gazette of India on 31 July 2026 (mandatory compliance enforceable from 1 April 2027). Vishvin Technologies proposes a unified, indigenous IT-OT Security Operations Centre (SOC) integrated with a Network Operations Centre (NOC) for SLDCs — transforming compliance into continuous operational resilience, eligible for grant funding through the <strong>Power System Development Fund (PSDF)</strong> under CERC Regulations, 2019.
       </p>
     </div>
 
     {/* 2. 4-Stage SOC Functional Architecture */}
     <div style={{ marginBottom: '32px' }}>
-      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>
+      <div className="kicker" style={{ marginBottom: '8px' }}>
         CONTINUOUS DEFENSE LIFECYCLE
       </div>
-      <h4 style={{ fontSize: '20px', fontWeight: 300, marginBottom: '20px', color: 'var(--text-main)', textTransform: 'uppercase' }}>
+      <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
         SOC Functional Architecture
       </h4>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}>
@@ -239,7 +234,7 @@ const SOCNOC = () => (
             <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', fontWeight: 600 }}>Stage 01</span>
           </div>
           <h5 style={{ fontSize: '17px', fontWeight: 500, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>Detection</h5>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 300 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 400 }}>
             Real-time telemetry and log ingestion from RTUs, substations, and control centers into an indigenously tuned NG-SIEM. Includes behavioral anomaly detection, signature scanning, passive OT discovery, and live synchronization with the Cyber Asset Register.
           </p>
           <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 500, borderTop: '1px solid var(--border-light)', paddingTop: '10px' }}>
@@ -256,7 +251,7 @@ const SOCNOC = () => (
             <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', fontWeight: 600 }}>Stage 02</span>
           </div>
           <h5 style={{ fontSize: '17px', fontWeight: 500, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>Analysis</h5>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 300 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 400 }}>
             Triaging, alert validation, and dynamic impact assessment mapped against grid-stability and load-shedding risks. Direct correlation with MITRE ATT&CK for ICS matrix, combined with continuous threat-intelligence feeds from CSIRT-Power and CERT-In.
           </p>
           <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 500, borderTop: '1px solid var(--border-light)', paddingTop: '10px' }}>
@@ -273,7 +268,7 @@ const SOCNOC = () => (
             <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', fontWeight: 600 }}>Stage 03</span>
           </div>
           <h5 style={{ fontSize: '17px', fontWeight: 500, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>Remediation</h5>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 300 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 400 }}>
             Rapid containment and protocol isolation, air-gapped backup restoration, hot patching, and emergency operational handover. Automated SOAR incident playbooks ensure mandatory notification to CSIRT-Power/CERT-In within the statutory 6-hour window.
           </p>
           <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 500, borderTop: '1px solid var(--border-light)', paddingTop: '10px' }}>
@@ -290,7 +285,7 @@ const SOCNOC = () => (
             <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--text-muted)', fontWeight: 600 }}>Stage 04</span>
           </div>
           <h5 style={{ fontSize: '17px', fontWeight: 500, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>Monitoring</h5>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 300 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 400 }}>
             Round-the-clock tracking operated by a dedicated 24x7 Information Security Division (ISD) staffed with L1/L2 security analysts, continuous threat hunting, post-incident forensic reviews, shift logs, and continuous playbook recalibration.
           </p>
           <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 500, borderTop: '1px solid var(--border-light)', paddingTop: '10px' }}>
@@ -310,7 +305,7 @@ const SOCNOC = () => (
         <h4 style={{ fontSize: '18px', fontWeight: 400, margin: '0 0 8px', color: 'var(--text-main)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
           Underpinning Converged NOC Function (Availability as Priority)
         </h4>
-        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>
           Underpinning all four SOC stages is a converged Network Operations Centre (NOC) function that continuously monitors uptime, packet latency, jitter, and link health across the OT & IT network fabric — from substation LANs and WAN links connecting to RLDCs/NLDC, to servers, routers, and industrial Ethernet switches — ensuring that availability, not just security, is treated as a first-class operational priority.
         </p>
       </div>
@@ -321,7 +316,7 @@ const SOCNOC = () => (
       <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '12px', fontWeight: 600 }}>
         COMPLIANCE ARCHITECTURE MATRIX
       </div>
-      <h4 style={{ fontSize: '20px', fontWeight: 300, marginBottom: '20px', color: 'var(--text-main)', textTransform: 'uppercase' }}>
+      <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
         Mapping the SLDC SOC/NOC to CEA Obligations
       </h4>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -355,7 +350,7 @@ const SOCNOC = () => (
             <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-main)' }}>
               • {row.req}
             </div>
-            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, fontWeight: 300 }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, fontWeight: 400 }}>
               {row.solution}
             </div>
           </div>
@@ -372,7 +367,7 @@ const SOCNOC = () => (
         <h4 style={{ fontSize: '18px', fontWeight: 400, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--text-main)' }}>
           A. SOC Software & Hardware Scope
         </h4>
-        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
+        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 400 }}>
           <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> Next-Generation SIEM & SOAR Automation Platform</li>
           <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> Network Behaviour Anomaly Detection (NBAD) & UEBA</li>
           <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> Database Activity Monitoring (DAM) & Video Wall Systems</li>
@@ -388,7 +383,7 @@ const SOCNOC = () => (
         <h4 style={{ fontSize: '18px', fontWeight: 400, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--text-main)' }}>
           B. NOC Software & Hardware Scope
         </h4>
-        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
+        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 400 }}>
           <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> Enterprise Network Management System (NMS) & Topology Mapping</li>
           <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> IT Service Management (ITSM) Helpdesk & Escalation Engine</li>
           <li style={{ display: 'flex', gap: '10px' }}><Check size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '2px' }} /> High-Throughput Hardware Data Diode for Unidirectional Isolation</li>
@@ -405,7 +400,7 @@ const SOCNOC = () => (
           <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '6px', fontWeight: 600 }}>
             FIELD-TESTED UTILITY EXECUTION
           </div>
-          <h4 style={{ fontSize: '20px', fontWeight: 300, margin: 0, color: 'var(--text-main)', textTransform: 'uppercase' }}>
+          <h4 style={{ fontSize: '20px', fontWeight: 700, margin: 0, color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
             Proven Track Record & Make in India OT Security Partnership
           </h4>
         </div>
@@ -415,7 +410,7 @@ const SOCNOC = () => (
         </div>
       </div>
       
-      <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.8, fontWeight: 300, marginBottom: '24px' }}>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.8, fontWeight: 400, marginBottom: '24px' }}>
         Vishvin Technologies has an established record delivering high-stakes cybersecurity and infrastructure projects for the power utility sector:
       </p>
 
@@ -424,7 +419,7 @@ const SOCNOC = () => (
           <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
             KPTCL Zero Trust Architecture
           </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>
             Work award and successful turnkey deployment of Zero Trust Network Architecture securing internet users of KPTCL, inaugurated by the Hon'ble Minister of Energy, Government of Karnataka.
           </p>
         </div>
@@ -433,7 +428,7 @@ const SOCNOC = () => (
           <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
             1,474 KPTCL Substations OT Security
           </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>
             Awarded contract for implementing Resilient Network Architecture across 1,474 substations of KPTCL, currently in progress to fortify the complete OT grid infrastructure.
           </p>
         </div>
@@ -442,7 +437,7 @@ const SOCNOC = () => (
           <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
             BESCOM / GESCOM Customer Care & FMS
           </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>
             Mission-critical Customer Care Centre implementations and multi-town Facility Management Services across RAPDRP, Non-RAPDRP, and IPDS utility sectors in Karnataka.
           </p>
         </div>
@@ -484,7 +479,7 @@ const SmartPoles = () => (
       <div style={{ background: 'var(--bg-primary)', padding: '36px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
         <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px' }}>ARRAY 01</div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--text-main)' }}>Sensory Array</h4>
-        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
+        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 400 }}>
           <li>• Environmental Noise Sensor</li>
           <li>• Particulate Air Pollution Detector</li>
           <li>• Ambient Temp & Humidity Sensor</li>
@@ -494,7 +489,7 @@ const SmartPoles = () => (
       <div style={{ background: 'var(--bg-primary)', padding: '36px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
         <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px' }}>ARRAY 02</div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--text-main)' }}>Surveillance & Security</h4>
-        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
+        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 400 }}>
           <li>• 360° Panoramic Security Monitoring</li>
           <li>• High-definition Vehicle ANPR</li>
           <li>• Pedestrian Flow Density Analytics</li>
@@ -504,7 +499,7 @@ const SmartPoles = () => (
       <div style={{ background: 'var(--bg-primary)', padding: '36px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
         <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px' }}>ARRAY 03</div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, textTransform: 'uppercase', marginBottom: '16px', color: 'var(--text-main)' }}>Connectivity & EV</h4>
-        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
+        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 400 }}>
           <li>• 5G Micro-Cell Base Station Ready</li>
           <li>• Public Dual-band WiFi Access Point</li>
           <li>• Programmable Digital LED Displays</li>
@@ -520,7 +515,7 @@ const SmartPoles = () => (
         </div>
         <div>
           <h4 style={{ fontSize: '18px', fontWeight: 400, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Adaptive Illumination</h4>
-          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>Intelligent dimming profiles adjust lighting in real-time based on pedestrian presence, reducing municipal grid power consumption by up to 60%.</p>
+          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>Intelligent dimming profiles adjust lighting in real-time based on pedestrian presence, reducing municipal grid power consumption by up to 60%.</p>
         </div>
       </div>
       <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
@@ -529,7 +524,7 @@ const SmartPoles = () => (
         </div>
         <div>
           <h4 style={{ fontSize: '18px', fontWeight: 400, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Tamper-Proof & Resilient</h4>
-          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>Constructed with anti-corrosive aerospace alloys requiring minimal physical maintenance, backed by centralized remote diagnostics.</p>
+          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>Constructed with anti-corrosive aerospace alloys requiring minimal physical maintenance, backed by centralized remote diagnostics.</p>
         </div>
       </div>
     </div>
@@ -554,8 +549,8 @@ const AMI = () => (
       <img src={amiNewImg} alt="Smart Meters" style={{ width: '100%', height: '360px', objectFit: 'cover' }} />
       <div style={{ padding: '40px' }}>
         <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>CORE PLATFORM</div>
-        <h4 style={{ fontSize: '20px', fontWeight: 300, marginBottom: '16px', color: 'var(--text-main)', textTransform: 'uppercase' }}>Head End System (HES) Automation</h4>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 300 }}>Our Head End System acquires meter telemetries automatically without human dispatch. It enforces data authenticity via CRC checksums, time-synchronization checks, and pulse overflow validations.</p>
+        <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Head End System (HES) Automation</h4>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>Our Head End System acquires meter telemetries automatically without human dispatch. It enforces data authenticity via CRC checksums, time-synchronization checks, and pulse overflow validations.</p>
       </div>
     </div>
 
@@ -565,14 +560,14 @@ const AMI = () => (
           <Activity size={22} strokeWidth={1.5} />
         </div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, margin: 0, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Real-Time Data Harvest</h4>
-        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>Periodically acquires telemetry from all consumer endpoints, processing instant tamper alarms and execution of remote connect/disconnect commands.</p>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>Periodically acquires telemetry from all consumer endpoints, processing instant tamper alarms and execution of remote connect/disconnect commands.</p>
       </div>
       <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <div style={{ width: '48px', height: '48px', borderRadius: '50%', border: '1px solid var(--border-medium)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-main)' }}>
           <Database size={22} strokeWidth={1.5} />
         </div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, margin: 0, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Meter Data Management</h4>
-        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>Enterprise central repository supporting high-throughput storage, historical archiving, and automated bill-determinant validation algorithms.</p>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>Enterprise central repository supporting high-throughput storage, historical archiving, and automated bill-determinant validation algorithms.</p>
       </div>
     </div>
   </DashboardLayout>
@@ -592,7 +587,7 @@ const AMR = () => (
       <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
         <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px' }}>MANAGEMENT BENEFITS</div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, textTransform: 'uppercase', marginBottom: '24px', color: 'var(--text-main)' }}>Operational Value</h4>
-        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
+        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 400 }}>
           <li style={{ display: 'flex', gap: '12px' }}><Check size={16} color="var(--text-main)" style={{ flexShrink: 0, marginTop: '3px' }} /> Minimizes physical field dispatches, ensuring staff safety in hazardous environments.</li>
           <li style={{ display: 'flex', gap: '12px' }}><Check size={16} color="var(--text-main)" style={{ flexShrink: 0, marginTop: '3px' }} /> Actively monitors for line bypasses, magnetic tampering, and energy theft.</li>
           <li style={{ display: 'flex', gap: '12px' }}><Check size={16} color="var(--text-main)" style={{ flexShrink: 0, marginTop: '3px' }} /> Lowers recurring operational overhead and eliminates manual transcription errors.</li>
@@ -603,7 +598,7 @@ const AMR = () => (
       <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
         <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px' }}>CONSUMER BENEFITS</div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, textTransform: 'uppercase', marginBottom: '24px', color: 'var(--text-main)' }}>Consumer Experience</h4>
-        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>
+        <ul style={{ padding: 0, margin: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 400 }}>
           <li style={{ display: 'flex', gap: '12px' }}><Check size={16} color="var(--text-main)" style={{ flexShrink: 0, marginTop: '3px' }} /> Eliminates estimated bills and subsequent billing dispute delays.</li>
           <li style={{ display: 'flex', gap: '12px' }}><Check size={16} color="var(--text-main)" style={{ flexShrink: 0, marginTop: '3px' }} /> Fosters confidence through transparent, timestamped consumption logs.</li>
           <li style={{ display: 'flex', gap: '12px' }}><Check size={16} color="var(--text-main)" style={{ flexShrink: 0, marginTop: '3px' }} /> Empowers consumers with historical analytics to plan power efficiency.</li>
@@ -633,14 +628,14 @@ const Drone = () => (
           <Target size={22} strokeWidth={1.5} />
         </div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, margin: 0, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Aerial Survey & Inspection</h4>
-        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>High-resolution diagnostic flights over EHV lines, hydro dams, wind turbines, and bridges without shutting down live power conduits.</p>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>High-resolution diagnostic flights over EHV lines, hydro dams, wind turbines, and bridges without shutting down live power conduits.</p>
       </div>
       <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <div style={{ width: '48px', height: '48px', borderRadius: '50%', border: '1px solid var(--border-medium)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-main)' }}>
           <Cpu size={22} strokeWidth={1.5} />
         </div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, margin: 0, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>AI Thermal & Defect Detection</h4>
-        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>Neural network processing models detect insulator hot-spots, micro-fractures, vegetation encroachment, and compute 3D volumetric earthworks.</p>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>Neural network processing models detect insulator hot-spots, micro-fractures, vegetation encroachment, and compute 3D volumetric earthworks.</p>
       </div>
     </div>
 
@@ -677,7 +672,7 @@ const ITInfra = () => (
         </div>
         <div>
           <h4 style={{ fontSize: '18px', fontWeight: 400, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Enterprise Network Architecture</h4>
-          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>Structured cabling, core switching, optical fiber backbones, and software-defined WAN rollouts ensuring low latency.</p>
+          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>Structured cabling, core switching, optical fiber backbones, and software-defined WAN rollouts ensuring low latency.</p>
         </div>
       </div>
       
@@ -687,7 +682,7 @@ const ITInfra = () => (
         </div>
         <div>
           <h4 style={{ fontSize: '18px', fontWeight: 400, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Virtualization & Cloud Clusters</h4>
-          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>Deployment of hyper-converged compute nodes, cloud migrations, and automated enterprise storage replication for maximum uptime.</p>
+          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>Deployment of hyper-converged compute nodes, cloud migrations, and automated enterprise storage replication for maximum uptime.</p>
         </div>
       </div>
 
@@ -697,7 +692,7 @@ const ITInfra = () => (
         </div>
         <div>
           <h4 style={{ fontSize: '18px', fontWeight: 400, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Facility Management Services (FMS)</h4>
-          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>Dedicated engineering personnel on-premise managing ticketing queues, preventative hardware cycles, and round-the-clock uptime SLAs.</p>
+          <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>Dedicated engineering personnel on-premise managing ticketing queues, preventative hardware cycles, and round-the-clock uptime SLAs.</p>
         </div>
       </div>
     </div>
@@ -739,12 +734,12 @@ const VMS = () => (
     rightSubtitle="Web portal deployment and field inspection management guaranteeing spot verification, photographic audit records, and leak elimination in distribution zones."
   >
     <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '32px' }}>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 300 }}>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
         Electricity distribution companies require strict vigilance checks to safeguard revenue. By pairing trained field inspectors with automated image-verification mobile software, utilities achieve verified spot audits and eliminate legacy billing loopholes.
       </p>
       <div style={{ padding: '24px 32px', background: 'var(--bg-secondary)', borderLeft: '1px solid var(--text-main)', borderRadius: '4px' }}>
         <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>REVENUE INTEGRATION</div>
-        <p style={{ color: 'var(--text-main)', fontSize: '14px', margin: 0, lineHeight: 1.8, fontWeight: 300 }}>
+        <p style={{ color: 'var(--text-main)', fontSize: '14px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
           Direct native reconciliation with Revenue Management Systems (RMS) ensuring that inspection discrepancies are corrected before next bill cycles.
         </p>
       </div>
@@ -763,7 +758,7 @@ const MeterInstallation = () => (
     rightSubtitle="State-wide deployment of certified engineers executing mass replacements of electromechanical meters with advanced electronic and static smart meters."
   >
     <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '40px' }}>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 300 }}>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
         Our field workforce handles turnkey physical migrations—from initial site survey and safe decommissioning of older induction meters to precision mounting, live testing, and digital provisioning.
       </p>
     </div>
@@ -779,7 +774,7 @@ const MeterInstallation = () => (
           <div key={idx} style={{ padding: '32px 24px', background: 'var(--bg-primary)', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column' }}>
             <div style={{ fontSize: '24px', fontWeight: 100, color: 'var(--border-medium)', marginBottom: '16px' }}>{s.step}</div>
             <h4 style={{ fontSize: '16px', fontWeight: 400, textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '12px' }}>{s.title}</h4>
-            <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>{s.desc}</p>
+            <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>{s.desc}</p>
           </div>
         ))}
       </div>
@@ -805,8 +800,8 @@ const MeteringBilling = () => (
   >
     <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '40px' }}>
       <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>SERVICE OVERVIEW</div>
-      <h4 style={{ fontSize: '20px', fontWeight: 300, marginBottom: '16px', color: 'var(--text-main)', textTransform: 'uppercase' }}>Integrated Energy Metering & Revenue Cycle Architecture</h4>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 300 }}>
+      <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Integrated Energy Metering & Revenue Cycle Architecture</h4>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
         Implementing end-to-end IT-enabled metering solutions for efficient and accurate energy management. Our services include the replacement of existing Electromagnetic, DC and MNR energy meters (1-Phase & 3-Phase) with new-generation Static Energy Meters, followed by systematic meter reading, data capture, validation, and processing. We enable accurate and timely energy bill generation and distribution, supported by digital workflows and centralized data management. This integrated approach improves metering accuracy, minimizes billing discrepancies, enhances revenue assurance, and provides utilities with reliable consumption data for effective energy management and customer service.
       </p>
     </div>
@@ -818,7 +813,7 @@ const MeteringBilling = () => (
           <Zap size={22} strokeWidth={1.5} />
         </div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, margin: 0, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Static Meter Retrofitting</h4>
-        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>
           Systematic replacement of legacy Electromagnetic, DC, and MNR meters with high-precision 1-Phase and 3-Phase Static Energy Meters.
         </p>
       </div>
@@ -828,7 +823,7 @@ const MeteringBilling = () => (
           <Database size={22} strokeWidth={1.5} />
         </div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, margin: 0, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Data Capture & Validation</h4>
-        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>
           Standardized optical and digital reading, rigorous algorithmic validation checks, and consumption anomaly detection to ensure 100% data integrity.
         </p>
       </div>
@@ -838,7 +833,7 @@ const MeteringBilling = () => (
           <Server size={22} strokeWidth={1.5} />
         </div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, margin: 0, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Automated Billing Engines</h4>
-        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>
           Centralized tariff calculation, digital bill generation, and automated omnichannel dispatch with real-time delivery tracking.
         </p>
       </div>
@@ -848,7 +843,7 @@ const MeteringBilling = () => (
           <Shield size={22} strokeWidth={1.5} />
         </div>
         <h4 style={{ fontSize: '18px', fontWeight: 400, margin: 0, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Revenue Assurance & Analytics</h4>
-        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 300 }}>
+        <p style={{ color: 'var(--text-secondary)', margin: 0, lineHeight: 1.8, fontSize: '14px', fontWeight: 400 }}>
           Minimizing billing discrepancies, plug revenue leaks, and provide utility leaders with granular consumption intelligence and audit trails.
         </p>
       </div>
@@ -891,7 +886,7 @@ const ServiceDetail = () => {
     case 'meter-installation': return <MeterInstallation />;
     default:
       return (
-        <DashboardLayout title="Coming Soon" tag="TBD" image="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80">
+        <DashboardLayout title="Coming Soon" tag="TBD" image={datacenterImg}>
           <p style={{ color: 'var(--text-secondary)' }}>The detailed page for this service is currently being updated.</p>
         </DashboardLayout>
       );

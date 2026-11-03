@@ -120,7 +120,7 @@ export default function Home() {
 
       {/* 1. HERO SECTION */}
       <section style={{
-        position: 'relative', height: '90vh', minHeight: '620px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+        position: 'relative', height: 'calc(100vh - 82px)', minHeight: '640px', display: 'flex', alignItems: 'center', justifyContent: 'center',
         color: '#fff', overflow: 'hidden', background: '#020617'
       }}>
         {/* Hero Video */}
@@ -153,16 +153,16 @@ export default function Home() {
           {/* Formal Executive Status Badge */}
           <div style={{
             display: 'inline-flex', alignItems: 'center',
-            background: 'rgba(255, 255, 255, 0.07)',
-            border: '1px solid rgba(255, 255, 255, 0.16)',
-            padding: '7px 20px', borderRadius: '9999px', marginBottom: '28px',
+            background: 'rgba(255, 255, 255, 0.08)',
+            border: '1px solid rgba(255, 255, 255, 0.22)',
+            padding: '8px 22px', borderRadius: '9999px', marginBottom: '28px',
             backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)'
           }}>
             <span style={{
               fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontSize: '12px', fontWeight: 600, letterSpacing: '0.14em',
-              color: '#f1f5f9', textTransform: 'uppercase'
+              fontSize: '13px', fontWeight: 700, letterSpacing: '0.12em',
+              color: '#ffffff', textTransform: 'uppercase'
             }}>
               SECURE CRITICAL INFRASTRUCTURE
             </span>
@@ -170,14 +170,14 @@ export default function Home() {
 
           {/* Grand Heading */}
           <h1 style={{
-            fontSize: 'clamp(32px, 5vw, 64px)', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.15,
+            fontSize: 'clamp(36px, 4.8vw, 58px)', fontWeight: 800, letterSpacing: '-0.025em', lineHeight: 1.2,
             color: '#fff', textTransform: 'none', marginBottom: '24px',
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             textShadow: '0 4px 30px rgba(0, 0, 0, 0.8)'
           }}>
             Your Secure Digital<br />
             <span style={{
-              background: 'linear-gradient(135deg, #ffffff 20%, #93c5fd 65%, #38bdf8 100%)',
+              background: 'linear-gradient(135deg, #ffffff 30%, #bfdbfe 70%, #60a5fa 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               display: 'inline-block',
@@ -191,8 +191,8 @@ export default function Home() {
           <p
             className="hero-subtitle"
             style={{
-              fontSize: 'clamp(12px, 1.12vw, 15px)', fontWeight: 400, letterSpacing: '0.03em',
-              color: '#cbd5e1', width: '100%', maxWidth: '1100px', margin: '0 auto 36px', lineHeight: 1.6,
+              fontSize: 'clamp(15px, 1.25vw, 17px)', fontWeight: 400, letterSpacing: '0.02em',
+              color: '#e2e8f0', width: '100%', maxWidth: '980px', margin: '0 auto 36px', lineHeight: 1.7,
               fontFamily: "'Inter', sans-serif", textAlign: 'center'
             }}
           >
@@ -203,33 +203,13 @@ export default function Home() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
             <a
               href="#services"
-              className="btn btn-primary btn-lg"
-              style={{
-                background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-                boxShadow: '0 4px 25px rgba(37, 99, 235, 0.45)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                fontWeight: 600, letterSpacing: '0.02em',
-                padding: '16px 36px'
-              }}
+              className="btn-corp-primary"
             >
               Explore Solutions <ArrowRight size={16} />
             </a>
             <Link
               to="/contact"
-              className="btn btn-ghost btn-lg"
-              style={{
-                color: '#fff', borderColor: 'rgba(255,255,255,0.25)',
-                background: 'rgba(255,255,255,0.06)', backdropFilter: 'blur(10px)',
-                padding: '16px 36px'
-              }}
-              onMouseOver={e => {
-                e.currentTarget.style.borderColor = '#fff';
-                e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
-              }}
-              onMouseOut={e => {
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)';
-                e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-              }}
+              className="btn-corp-outline-light"
             >
               Contact Operations
             </Link>
@@ -238,64 +218,59 @@ export default function Home() {
       </section>
 
       {/* 2. VISION SECTION (Dark Theme) */}
-      <section style={{ background: '#0a0a0a', color: '#fff', padding: '120px 0' }}>
+      <section style={{ background: '#0a0a0a', color: '#fff', padding: '80px 0' }}>
         <div className="wrap">
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
-            <div className="reveal-left" style={{ paddingLeft: '40px' }}>
-              <div style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#888', marginBottom: '40px', borderLeft: '1px solid #333', paddingLeft: '20px' }}>
-                OUR EXPERTISE
-              </div>
-              <h2 style={{ fontSize: '32px', fontWeight: 300, lineHeight: 1.4, color: '#fff', marginBottom: '24px' }}>
+            <div className="reveal-left">
+              <div className="kicker kicker-dark" style={{ marginBottom: '14px' }}>OUR EXPERTISE</div>
+              <h2 style={{ fontSize: 'clamp(28px, 3vw, 38px)', fontWeight: 800, lineHeight: 1.35, color: '#fff', marginBottom: '24px', letterSpacing: '-0.02em' }}>
                 We build secure, resilient, and mission-critical digital infrastructure for governments, power utilities, and large enterprises.
               </h2>
-              <p style={{ fontSize: '15px', color: '#a1a1aa', lineHeight: 1.85, maxWidth: '540px', textAlign: 'justify', textJustify: 'inter-word' }}>
-                Vishvin Technologies delivers end-to-end solutions across <span style={{ color: '#fff', fontWeight: 500 }}>IT infrastructure, cybersecurity, IT/OT security, resilient network architecture, and digital infrastructure services</span>, enabling organizations to securely operate, connect, and protect their critical systems. With proven experience across the <span style={{ color: '#fff', fontWeight: 500 }}>power and critical infrastructure sectors</span>, we help our clients strengthen operational resilience, enhance cybersecurity, and build future-ready digital environments.
+              <p style={{ fontSize: '16px', color: '#cbd5e1', lineHeight: 1.8, maxWidth: '560px', textAlign: 'justify', textJustify: 'inter-word' }}>
+                Vishvin Technologies delivers end-to-end solutions across <span style={{ color: '#fff', fontWeight: 600 }}>IT infrastructure, cybersecurity, IT/OT security, resilient network architecture, and digital infrastructure services</span>, enabling organizations to securely operate, connect, and protect their critical systems. With proven experience across the <span style={{ color: '#fff', fontWeight: 600 }}>power and critical infrastructure sectors</span>, we help our clients strengthen operational resilience, enhance cybersecurity, and build future-ready digital environments.
               </p>
             </div>
             <div className="reveal-right">
-              <img src={datacenterImg} alt="Mission-Critical Secure Digital Infrastructure and Power Utilities" style={{ width: '100%', height: 'auto', maxHeight: '520px', objectFit: 'cover', borderRadius: '8px', filter: 'brightness(0.95)', boxShadow: '0 20px 40px -15px rgba(0,0,0,0.5)' }} />
+              <img src={datacenterImg} alt="Mission-Critical Secure Digital Infrastructure and Power Utilities" style={{ width: '100%', height: 'auto', maxHeight: '520px', objectFit: 'cover', borderRadius: '12px', filter: 'brightness(0.95)', boxShadow: '0 20px 40px -15px rgba(0,0,0,0.5)' }} />
             </div>
           </div>
         </div>
       </section>
 
       {/* 3. SERVICES SECTION (Alternating Rows) */}
-      <section style={{ background: 'var(--bg-primary)', padding: '160px 0' }} id="services">
+      <section style={{ background: 'var(--bg-primary)', padding: '80px 0' }} id="services">
         <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '120px' }}>
-            <div style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px', display: 'inline-block', borderLeft: '1px solid var(--border-medium)', paddingLeft: '16px' }}>
-              SERVICES
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '56px' }}>
+            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
+              OUR SERVICES
             </div>
-            <h2 style={{ fontSize: '40px', fontWeight: 300, letterSpacing: '0.05em' }}>
+            <h2 className="sec-title" style={{ textAlign: 'center' }}>
               We deliver exceptional products and services around the state.
             </h2>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '120px', maxWidth: '1200px', margin: '0 auto', padding: '0 40px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '36px', maxWidth: '1240px', margin: '0 auto' }}>
             {services.map((svc, i) => {
               const isEven = i % 2 === 0;
               return (
-                <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px', alignItems: 'center' }}>
+                <div key={i} className="corp-card" style={{ padding: '36px 40px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'center' }}>
                   {/* TEXT */}
                   <div className={isEven ? "reveal-left" : "reveal-right"} style={{ order: isEven ? 1 : 2, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <h3 style={{ fontSize: '28px', fontWeight: 400, letterSpacing: '0.05em', margin: 0, lineHeight: 1.3 }}>
+                    <h3 style={{ fontSize: '22px', fontWeight: 700, letterSpacing: '-0.01em', margin: 0, lineHeight: 1.35, color: 'var(--text-main)' }}>
                       {svc.title}
                     </h3>
-                    <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, margin: 0, marginBottom: '24px', maxWidth: '520px', textAlign: 'justify', textJustify: 'inter-word' }}>
+                    <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.75, margin: 0, marginBottom: '20px', maxWidth: '540px', textAlign: 'justify', textJustify: 'inter-word' }}>
                       {svc.desc}
                     </p>
-                    <Link to={`/services/${svc.id}`} style={{
-                      display: 'inline-flex', alignItems: 'center', gap: '12px',
-                      fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em',
-                      border: '1px solid var(--border-medium)', padding: '12px 24px',
-                      borderRadius: '40px', color: 'var(--text-main)', transition: 'all 0.3s'
-                    }} onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-medium)'}>
-                      Read More <ArrowRight size={14} />
-                    </Link>
+                    <div>
+                      <Link to={`/services/${svc.id}`} className="btn-corp-outline">
+                        Explore Details <ArrowRight size={14} />
+                      </Link>
+                    </div>
                   </div>
                   {/* IMAGE */}
                   <div className={isEven ? "reveal-right" : "reveal-left"} style={{ order: isEven ? 2 : 1, textAlign: isEven ? 'right' : 'left' }}>
-                    <img src={svc.bg} alt={svc.title} style={{ width: '100%', maxWidth: '500px', aspectRatio: '4/3', objectFit: 'cover', borderRadius: '12px', boxShadow: 'var(--shadow-lg)' }} />
+                    <img src={svc.bg} alt={svc.title} style={{ width: '100%', maxWidth: '500px', aspectRatio: '16/10', objectFit: 'cover', borderRadius: '12px', boxShadow: 'var(--shadow-md)' }} />
                   </div>
                 </div>
               );
@@ -306,31 +281,27 @@ export default function Home() {
 
       {/* 4. THE SYSTEM (Full width img + left card) */}
       <section style={{
-        position: 'relative', height: '80vh', minHeight: '600px',
+        position: 'relative', height: '80vh', minHeight: '560px',
         backgroundImage: `url(${certifiedBgImg})`,
-        backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed',
+        backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'scroll',
         display: 'flex', alignItems: 'center'
       }}>
         <div className="wrap" style={{ width: '100%' }}>
           <div style={{
-            background: '#0a0a0a', color: '#fff', padding: '60px 50px',
-            maxWidth: '460px', borderRadius: '4px', borderLeft: '1px solid rgba(255,255,255,0.2)'
+            background: 'var(--bg-card-dark)', color: 'var(--text-inverse)', padding: '48px 40px',
+            maxWidth: '500px', borderRadius: '14px', borderLeft: '3px solid var(--accent-blue)',
+            boxShadow: '0 20px 40px rgba(0,0,0,0.6)'
           }}>
-            <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#888', marginBottom: '24px' }}>
+            <div className="kicker kicker-dark" style={{ marginBottom: '14px' }}>
               CERTIFIED EXCELLENCE
             </div>
-            <h2 style={{ fontSize: '28px', fontWeight: 300, lineHeight: 1.3, marginBottom: '24px', color: '#fff' }}>
+            <h2 style={{ fontSize: '26px', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.3, marginBottom: '18px', color: '#fff' }}>
               Setting the benchmark for secure digital infrastructure.
             </h2>
-            <p style={{ fontSize: '14px', color: '#999', lineHeight: 1.8, marginBottom: '40px', textAlign: 'justify', textJustify: 'inter-word' }}>
+            <p style={{ fontSize: '16px', color: 'var(--text-sub-dark)', lineHeight: 1.75, marginBottom: '28px', textAlign: 'justify', textJustify: 'inter-word' }}>
               Operating at the highest levels of compliance and process-driven engineering, we leverage our ISO 9001, 27001, and CMMI Level 3 certifications to build robust and scalable systems for government domains.
             </p>
-            <Link to="/about" style={{
-              display: 'inline-flex', alignItems: 'center', gap: '12px',
-              fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em',
-              background: '#2563eb', padding: '12px 24px', border: 'none',
-              borderRadius: '40px', color: '#fff', transition: 'all 0.3s'
-            }} onMouseOver={e => e.currentTarget.style.background = '#1d4ed8'} onMouseOut={e => e.currentTarget.style.background = '#2563eb'}>
+            <Link to="/about" className="btn-corp-primary">
               Read More <ArrowRight size={14} />
             </Link>
           </div>
@@ -338,23 +309,24 @@ export default function Home() {
       </section>
 
       {/* 5. METRICS / NUMBERS SECTION */}
-      <section style={{ background: 'var(--bg-primary)', padding: '120px 0' }}>
+      <section style={{ background: 'var(--bg-primary)', padding: '80px 0' }}>
         <div className="wrap">
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
             <div className="reveal-left">
-              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Tech Engine" style={{ width: '100%', borderRadius: '4px' }} />
+              <img src={datacenterImg} alt="Engineering Capacity at Scale" style={{ width: '100%', borderRadius: '12px', boxShadow: 'var(--shadow-md)' }} />
             </div>
-            <div className="reveal-right" style={{ padding: '0 40px' }}>
-              <h2 style={{ fontSize: '24px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '24px' }}>
-                Our Strength
+            <div className="reveal-right">
+              <div className="kicker" style={{ marginBottom: '12px' }}>PERFORMANCE METRICS</div>
+              <h2 className="sec-title" style={{ marginBottom: '28px' }}>
+                Engineering Capacity at Scale
               </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
                 {stats.map((stat, i) => (
-                  <div key={i} style={{ borderBottom: '1px solid var(--border-medium)', paddingBottom: '20px' }}>
-                    <div style={{ fontSize: '40px', fontWeight: 300, color: 'var(--text-main)', marginBottom: '8px' }}>
+                  <div key={i} style={{ borderBottom: '1px solid var(--border-light)', paddingBottom: '18px' }}>
+                    <div style={{ fontSize: '44px', fontWeight: 800, color: 'var(--accent-blue)', marginBottom: '6px', letterSpacing: '-0.02em', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                       {stat.num}
                     </div>
-                    <div style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+                    <div className="mono-text" style={{ fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600 }}>
                       {stat.label}
                     </div>
                   </div>
@@ -366,32 +338,18 @@ export default function Home() {
       </section>
 
       {/* 6. INDUSTRY PARTNERS SECTION */}
-      <section style={{ background: '#050505', padding: '120px 0', overflow: 'hidden' }}>
+      <section style={{ background: '#050505', padding: '80px 0', overflow: 'hidden' }}>
         <div className="wrap">
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '80px', alignItems: 'center' }}>
             <div className="reveal-left">
-              <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#666', marginBottom: '24px', borderLeft: '1px solid #333', paddingLeft: '16px' }}>
-                INDUSTRY
-              </div>
-              <h2 style={{ fontSize: '32px', fontWeight: 300, color: '#fff', marginBottom: '24px', lineHeight: 1.2 }}>
-                Co-<br />Partners
+              <div className="kicker kicker-dark" style={{ marginBottom: '12px' }}>INSTITUTIONAL CLIENTS</div>
+              <h2 style={{ fontSize: '32px', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', marginBottom: '18px', lineHeight: 1.25 }}>
+                Trusted By State Utilities & Enterprises
               </h2>
-              <p style={{ fontSize: '14px', color: '#888', lineHeight: 1.8, maxWidth: '280px', textAlign: 'justify', textJustify: 'inter-word' }}>
-                Established as a preferred partner for bolstering digital growth across state utilities. See all the organizations who trust the "Vishvin" standard.
+              <p style={{ fontSize: '15px', color: '#cbd5e1', lineHeight: 1.75, maxWidth: '300px', textAlign: 'justify', textJustify: 'inter-word' }}>
+                Established as a preferred integration partner for bolstering digital growth across state utilities.
               </p>
             </div>
-
-            <style>
-              {`
-                @keyframes marqueeScroll {
-                  0% { transform: translateX(0); }
-                  100% { transform: translateX(-50%); }
-                }
-                .marquee-track:hover {
-                  animation-play-state: paused;
-                }
-              `}
-            </style>
 
             <div style={{
               overflow: 'hidden',
@@ -422,7 +380,7 @@ export default function Home() {
                     }} onMouseOver={e => e.currentTarget.style.transform = 'scale(1.1) translateY(-8px)'} onMouseOut={e => e.currentTarget.style.transform = 'scale(1) translateY(0)'}>
                       <img src={c.src} alt={c.name} style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
                     </div>
-                    <div style={{ fontSize: '11px', color: '#aaa', marginTop: '20px', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{c.name}</div>
+                    <div style={{ fontSize: '13px', color: '#cbd5e1', marginTop: '16px', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>{c.name}</div>
                   </div>
                 ))}
               </div>

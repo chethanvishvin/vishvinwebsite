@@ -1,82 +1,49 @@
- /* ============================================================
-   VISHVIN TECHNOLOGIES — BESPOKE CORPORATE ABOUT SYSTEM
-   Editorial, restrained, and authentic engineering design
+/* ============================================================
+   VISHVIN TECHNOLOGIES — UNIFIED ABOUT SYSTEM
+   Fully Harmonized with the Global Design System
    ============================================================ */
 
 .about-page {
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--bg-primary);
+  color: var(--text-main);
   width: 100%;
   overflow-x: hidden;
 }
 
-/* ════ 1. HERO SECTION (Editorial, Authoritative) ════ */
+/* ════ 1. HERO SECTION ════ */
 .about-hero {
-  padding: 100px 0 80px 0;
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.about-hero-container {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 48px;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 72px;
-  align-items: center;
-}
-
-.about-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #2563eb;
-  margin-bottom: 24px;
-}
-
-.about-kicker::before {
-  content: '';
-  display: inline-block;
-  width: 24px;
-  height: 2px;
-  background: #2563eb;
-}
-
-.about-hero-heading {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(38px, 4.2vw, 56px);
-  font-weight: 800;
-  color: #0f172a;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  margin: 0 0 24px 0;
-}
-
-.about-hero-lead {
-  font-size: 17px;
-  line-height: 1.75;
-  color: #475569;
-  font-weight: 400;
-  margin: 0 0 16px 0;
-  max-width: 660px;
-}
-
-.about-hero-lead:last-of-type {
-  margin-bottom: 36px;
-}
-
-.about-hero-meta {
+  min-height: calc(100vh - 82px);
+  height: calc(100vh - 82px);
+  max-height: 980px;
   display: flex;
-  gap: 36px;
+  align-items: center;
+  padding: clamp(20px, 3vh, 40px) 0;
+  box-sizing: border-box;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+@media (max-height: 700px), (max-width: 991px) {
+  .about-hero {
+    height: auto;
+    min-height: calc(100vh - 82px);
+  }
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-hero-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
   padding-top: 24px;
-  border-top: 1px solid #e2e8f0;
+  margin-bottom: 32px;
+  border-top: 1px solid var(--border-light);
 }
 
 .about-meta-col {
@@ -86,36 +53,42 @@
 
 .about-meta-val {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-main);
   line-height: 1.2;
 }
 
 .about-meta-lbl {
-  font-size: 13px;
-  color: #64748b;
+  font-size: 12px;
+  color: var(--text-muted);
   font-weight: 500;
   margin-top: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 /* Hero Image Composition */
 .about-hero-img-wrap {
   position: relative;
+  display: flex;
+  justify-content: center;
 }
 
 .about-hero-img-frame {
   position: relative;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.1);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg);
   background: #0f172a;
+  width: 100%;
 }
 
 .about-hero-img-frame img {
   width: 100%;
-  height: 440px;
+  height: 460px;
   object-fit: cover;
   display: block;
 }
@@ -126,35 +99,31 @@
   left: 0;
   right: 0;
   padding: 16px 20px;
-  background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.9) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 5, 0.92) 100%);
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
 .about-hero-caption span {
-  color: #94a3b8;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  color: #cbd5e1;
 }
 
-/* ════ 2. STRATEGIC NARRATIVE & PILLARS ════ */
+/* ════ 2. STRATEGIC NARRATIVE & CAPABILITIES ════ */
 .about-narrative-section {
-  padding: 100px 0;
-  background: #ffffff;
+  padding: 80px 0;
+  background: var(--bg-secondary);
 }
 
-.about-narrative-container {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 48px;
+.about-narrative-grid {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  gap: 80px;
+  gap: 60px;
   align-items: start;
 }
 
@@ -163,227 +132,162 @@
   top: 100px;
 }
 
-.narrative-kicker {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #64748b;
-  margin-bottom: 16px;
-  display: block;
-}
-
-.narrative-heading {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(32px, 3.4vw, 44px);
-  font-weight: 800;
-  color: #0f172a;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin: 0 0 24px 0;
-}
-
-.narrative-summary {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #475569;
-  margin: 0 0 32px 0;
-}
-
-.narrative-cta-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #2563eb;
-  text-decoration: none;
-  transition: gap 0.2s ease;
-}
-
-.narrative-cta-link:hover {
-  gap: 12px;
-  color: #1d4ed8;
-}
-
-/* Right Column: Capabilities Index */
 .about-capabilities-index {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid #e2e8f0;
+  gap: 16px;
 }
 
-.capability-row {
-  padding: 32px 0;
-  border-bottom: 1px solid #e2e8f0;
+.capability-card {
+  padding: 24px 28px;
   display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 24px;
-  transition: background-color 0.2s ease;
+  grid-template-columns: 50px 1fr;
+  gap: 20px;
+  align-items: start;
+  transition: all 0.3s ease;
+}
+
+.capability-card:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
 }
 
 .capability-num {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 16px;
-  font-weight: 600;
-  color: #2563eb;
-  padding-top: 2px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-blue);
 }
 
 .capability-info h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 10px 0;
-  line-height: 1.3;
+  color: var(--text-main);
+  margin: 0 0 8px 0;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 .capability-info p {
-  font-size: 15px;
-  line-height: 1.75;
-  color: #475569;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
   margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
 }
 
-/* ════ 3. MISSION & CORE VALUES (Architectural 3-Col) ════ */
+/* ════ 2.5 KEY PROJECTS & TRACK RECORD ════ */
+.about-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.about-project-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 30px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.about-project-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--accent-blue);
+  transform: translateY(-4px);
+}
+
+/* ════ 3. OPERATING PRINCIPLES / VALUES ════ */
 .about-values-section {
-  padding: 90px 0;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.about-values-container {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 48px;
-}
-
-.about-values-header {
-  margin-bottom: 48px;
-}
-
-.about-values-header h2 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(28px, 3vw, 38px);
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-  margin: 0 0 12px 0;
-}
-
-.about-values-header p {
-  font-size: 16px;
-  color: #64748b;
-  margin: 0;
-  max-width: 620px;
+  padding: 80px 0;
+  background: var(--bg-primary);
 }
 
 .about-values-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: 28px;
 }
 
 .about-value-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
   padding: 36px 32px;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: all 0.3s ease;
 }
 
 .about-value-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.05);
+  border-color: var(--accent-blue);
+  transform: translateY(-4px);
 }
 
 .value-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .value-card-tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #2563eb;
+  color: var(--accent-blue);
 }
 
 .value-card-id {
   font-family: 'JetBrains Mono', monospace;
   font-size: 14px;
-  color: #94a3b8;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 .about-value-card h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 14px 0;
+  color: var(--text-main);
+  margin: 0 0 12px 0;
+  letter-spacing: -0.01em;
 }
 
 .about-value-card p {
   font-size: 14.5px;
-  line-height: 1.75;
-  color: #475569;
+  line-height: 1.7;
+  color: var(--text-secondary);
   margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
 }
 
-/* ════ 4. LEADERSHIP SECTION ════ */
+/* ════ 4. EXECUTIVE LEADERSHIP ════ */
 .about-exec-section {
-  padding: 100px 0;
-  background: #ffffff;
-}
-
-.about-exec-container {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 48px;
-}
-
-.about-exec-header {
-  margin-bottom: 56px;
-}
-
-.about-exec-header h2 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(30px, 3.2vw, 42px);
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-  margin: 0 0 12px 0;
-}
-
-.about-exec-header p {
-  font-size: 16px;
-  color: #64748b;
-  margin: 0;
+  padding: 80px 0;
+  background: var(--bg-secondary);
 }
 
 .about-exec-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+  gap: 32px;
 }
 
 .about-exec-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
   padding: 40px;
-  background: #ffffff;
   display: flex;
   flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.about-exec-card:hover {
+  border-color: var(--accent-blue);
 }
 
 .exec-top-row {
@@ -391,249 +295,202 @@
   gap: 20px;
   align-items: center;
   margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .exec-portrait {
-  width: 72px;
-  height: 72px;
-  border-radius: 8px;
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
   object-fit: cover;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-light);
   flex-shrink: 0;
 }
 
 .exec-info h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 19px;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 4px 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.01em;
 }
 
 .exec-role-badge {
-  font-size: 13px;
-  color: #2563eb;
+  font-size: 12px;
+  color: var(--accent-blue);
   font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .exec-quote-body {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   font-size: 14.5px;
-  line-height: 1.8;
-  color: #475569;
+  line-height: 1.75;
+  color: var(--text-secondary);
   flex: 1;
 }
 
 .exec-quote-body p {
   margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
 }
 
 .exec-points-list {
   margin: 8px 0 0 0;
   padding-left: 20px;
-  list-style-type: square;
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .exec-points-list li {
-  margin-bottom: 6px;
-  font-weight: 600;
-  color: #1e293b;
+  position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-main);
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
 }
 
-/* ════ 5. REAL OEM & UTILITY ECOSYSTEM ════ */
+.exec-points-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent-blue);
+}
+
+/* ════ 5. ENTERPRISE OEM ECOSYSTEM ════ */
 .about-partners-section {
   padding: 80px 0;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.about-partners-container {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 48px;
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.about-partners-desc h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 10px 0;
-}
-
-.about-partners-desc p {
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: #64748b;
-  margin: 0;
+  background: var(--bg-primary);
 }
 
 .about-partners-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
+  gap: 14px;
+  justify-content: center;
 }
 
-.partner-chip {
-  padding: 10px 20px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+.partner-badge {
+  padding: 12px 22px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 40px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #334155;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  color: var(--text-main);
+  transition: all 0.25s ease;
 }
 
-/* ════ 6. EXECUTIVE CTA SECTION ════ */
+.partner-badge:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+/* ════ 6. EXECUTIVE CTA BANNER ════ */
 .about-cta-banner {
-  padding: 90px 0;
-  background: #0f172a;
+  padding: 80px 0;
+  background: #050505;
   color: #ffffff;
+  border-top: 1px solid #1a1a1a;
 }
 
 .about-cta-inner {
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 48px;
+  gap: 40px;
+  flex-wrap: wrap;
 }
 
 .about-cta-copy h2 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(32px, 3.5vw, 44px);
+  font-size: clamp(28px, 3.2vw, 38px);
   font-weight: 800;
   color: #ffffff;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.02em;
-  margin: 0 0 14px 0;
+  margin: 0 0 12px 0;
 }
 
 .about-cta-copy p {
-  font-size: 16px;
-  color: #94a3b8;
+  font-size: 15px;
+  color: #aaa;
   margin: 0;
   max-width: 620px;
   line-height: 1.7;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
 }
 
 .about-cta-actions {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
-.btn-primary-corp {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background: #2563eb;
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: background-color 0.2s ease;
+.about-cta-banner .btn-corp-outline,
+.about-cta-banner .btn-corp-outline-light,
+.about-cta-actions .btn-corp-outline,
+.about-cta-actions .btn-corp-outline-light {
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  background: transparent !important;
 }
 
-.btn-primary-corp:hover {
-  background: #1d4ed8;
+.about-cta-banner .btn-corp-outline:hover,
+.about-cta-banner .btn-corp-outline-light:hover,
+.about-cta-actions .btn-corp-outline:hover,
+.about-cta-actions .btn-corp-outline-light:hover {
+  border-color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
 }
 
-.btn-secondary-corp {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background: transparent;
-  color: #ffffff;
-  border: 1px solid #334155;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.btn-secondary-corp:hover {
-  border-color: #64748b;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/* ════ RESPONSIVE BREAKPOINTS ════ */
-@media (max-width: 1024px) {
-  .about-hero-container {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-  .about-narrative-container {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-  .about-narrative-left {
-    position: static;
-  }
-  .about-values-grid {
-    grid-template-columns: 1fr;
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .about-projects-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 24px;
   }
+}
+
+@media (max-width: 1024px) {
+  .about-hero-grid,
+  .about-narrative-grid,
   .about-exec-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 40px;
   }
-  .about-partners-container {
+  
+  .about-hero-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-values-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
   }
-  .about-cta-inner {
-    flex-direction: column;
-    align-items: flex-start;
+
+  .about-narrative-left {
+    position: static;
   }
 }
 
 @media (max-width: 768px) {
-  .about-hero {
-    padding: 60px 0;
-  }
-  .about-hero-container,
-  .about-narrative-container,
-  .about-values-container,
-  .about-exec-container,
-  .about-partners-container,
-  .about-cta-inner {
-    padding: 0 24px;
-  }
-  .about-hero-meta {
-    flex-direction: column;
-    gap: 20px;
-  }
-  .about-hero-img-frame img {
-    height: 300px;
-  }
-  .about-cta-actions {
-    flex-direction: column;
-    width: 100%;
-  }
-  .btn-primary-corp,
-  .btn-secondary-corp {
-    width: 100%;
-    justify-content: center;
+  .about-projects-grid {
+    grid-template-columns: 1fr;
   }
 }

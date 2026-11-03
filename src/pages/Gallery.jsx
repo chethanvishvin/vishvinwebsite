@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Calendar, Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import fallbackImg from '../assets/datacenter-server.jpg';
 
 const DEFAULT_GALLERY = [
   {
@@ -83,58 +84,55 @@ export default function Gallery() {
   }, []);
 
   return (
-    <div style={{ background: 'var(--bg-primary)', minHeight: '100vh' }}>
-
-      {/* ── HEADER ── */}
-      <section className="section-padding" style={{ background: 'var(--bg-primary)', padding: '160px 0' }}>
-        <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px', display: 'inline-block', borderLeft: '1px solid var(--border-medium)', paddingLeft: '16px' }}>
-              VISUAL HIGHLIGHTS
-            </div>
-            <h1 style={{ fontSize: 'clamp(40px, 5vw, 64px)', fontWeight: 200, lineHeight: 1.2, marginBottom: '24px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)' }}>
-              Gallery & <span style={{ color: 'var(--text-main)', fontWeight: 400 }}>Events.</span>
-            </h1>
-            <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8, maxWidth: '640px', margin: '0 auto', fontWeight: 300 }}>
-              Visual records of our state utility projects, certification ceremonies, corporate events, and operational achievements.
-            </p>
+    <div style={{ background: 'var(--bg-secondary)', minHeight: 'calc(100vh - 82px)', padding: '50px 0 80px', boxSizing: 'border-box' }}>
+      <div className="wrap">
+        <div className="reveal" style={{ textAlign: 'center', marginBottom: '40px' }}>
+          <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
+            VISUAL HIGHLIGHTS & MILESTONES
           </div>
+          <h1 className="page-hero-title" style={{ marginBottom: '16px' }}>
+            Gallery & <span style={{ color: 'var(--accent-blue)' }}>Events.</span>
+          </h1>
+          <p className="page-hero-desc" style={{ maxWidth: '640px', margin: '0 auto' }}>
+            Visual records of our state utility projects, ministerial inaugurations, certification milestones, and corporate achievements.
+          </p>
         </div>
-      </section>
 
-      {/* ── GRID ── */}
-      <section style={{ padding: '80px 0 160px', background: 'var(--bg-secondary)' }}>
-        <div className="wrap">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px' }}>
-            {gallery.map((item, i) => (
-              <div 
-                key={item.id} 
-                onClick={() => { setSelectedEvent(item); setActiveImgIdx(0); }}
-                className="reveal-stagger"
-                style={{ cursor: 'pointer', background: 'var(--bg-primary)', borderRadius: '8px', border: '1px solid var(--border-light)', overflow: 'hidden', display: 'flex', flexDirection: 'column', transition: 'all 0.3s' }}
-                onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'}
-                onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-light)'}
-              >
-                <div style={{ position: 'relative', height: '240px' }}>
-                  <img src={item.img} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  {item.images && item.images.length > 1 && (
-                    <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'var(--bg-primary)', border: '1px solid var(--border-light)', padding: '6px 12px', borderRadius: '4px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-main)' }}>
-                      <Camera size={14} strokeWidth={1.5} /> {item.images.length}
-                    </div>
-                  )}
-                </div>
-                <div style={{ padding: '32px' }}>
-                  <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px' }}>{item.category}</div>
-                  <h3 style={{ fontSize: '20px', fontWeight: 300, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{item.title}</h3>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '13px', fontWeight: 300, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                    <Calendar size={14} strokeWidth={1.5} /> {item.date}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px' }}>
+          {gallery.map((item, i) => (
+            <div 
+              key={item.id} 
+              onClick={() => { setSelectedEvent(item); setActiveImgIdx(0); }}
+              className="reveal-stagger corp-card"
+              style={{ cursor: 'pointer', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
+            >
+              <div style={{ position: 'relative', height: '230px' }}>
+                <img 
+                  src={item.img} 
+                  alt={item.title} 
+                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                />
+                {item.images && item.images.length > 1 && (
+                  <div style={{ position: 'absolute', top: '14px', right: '14px', background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)', border: '1px solid rgba(255,255,255,0.2)', padding: '4px 10px', borderRadius: '20px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: '6px', color: '#fff', fontFamily: "'JetBrains Mono', monospace" }}>
+                    <Camera size={13} strokeWidth={1.5} /> {item.images.length} photos
                   </div>
+                )}
+              </div>
+              <div style={{ padding: '28px 28px 32px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+                <div style={{ fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '10px', fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>{item.category}</div>
+                <h3 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>{item.title}</h3>
+                {item.desc && (
+                  <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '16px', flex: 1 }}>{item.desc}</p>
+                )}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '12px', fontWeight: 500, fontFamily: "'JetBrains Mono', monospace", borderTop: '1px solid var(--border-light)', paddingTop: '14px', marginTop: 'auto' }}>
+                  <Calendar size={13} strokeWidth={1.5} /> {item.date}
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-      </section>
+      </div>
 
       {/* ── MODAL ── */}
       {selectedEvent && (
@@ -156,9 +154,12 @@ export default function Gallery() {
           </button>
 
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', maxWidth: '1000px', height: '75vh' }} onClick={e => e.stopPropagation()}>
-            <img src={selectedEvent.images && selectedEvent.images.length > 0 ? selectedEvent.images[activeImgIdx] : selectedEvent.img}
-              alt=""
-              style={{ maxWidth: '90vw', maxHeight: '75vh', objectFit: 'contain', borderRadius: '12px', boxShadow: 'var(--shadow-xl)' }} />
+            <img 
+              src={selectedEvent.images && selectedEvent.images.length > 0 ? selectedEvent.images[activeImgIdx] : selectedEvent.img}
+              alt={selectedEvent.title || 'Event photo'}
+              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
+              style={{ maxWidth: '90vw', maxHeight: '75vh', objectFit: 'contain', borderRadius: '12px', boxShadow: 'var(--shadow-xl)' }} 
+            />
 
             {selectedEvent.images && selectedEvent.images.length > 1 && (
               <>

@@ -61,12 +61,12 @@ const DEFAULT_JOBS = [
 
 const inputStyle = {
   width: '100%',
-  padding: '12px 16px',
+  padding: '14px 16px',
   background: 'var(--bg-primary)',
   border: '1px solid var(--border-medium)',
-  borderRadius: '8px',
+  borderRadius: '12px',
   color: 'var(--text-main)',
-  fontSize: '14px',
+  fontSize: '15px',
   fontFamily: 'inherit',
   outline: 'none',
   transition: 'border-color 0.2s',
@@ -269,13 +269,13 @@ export default function HrPortal() {
     const isSuccess = popup.type === 'success';
     return (
       <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-        <div style={{ background: 'var(--bg-primary)', maxWidth: '420px', width: '100%', padding: '40px', textAlign: 'center', borderRadius: '8px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
+        <div style={{ background: 'var(--bg-primary)', maxWidth: '420px', width: '100%', padding: '40px', textAlign: 'center', borderRadius: '12px', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
           <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: isSuccess ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)', color: isSuccess ? '#10b981' : '#ef4444', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${isSuccess ? '#10b981' : '#ef4444'}` }}>
             {isSuccess ? <Check size={28} /> : <X size={28} />}
           </div>
           <div>
-            <h3 style={{ fontSize: '20px', fontWeight: 300, textTransform: 'uppercase', marginBottom: '8px', color: 'var(--text-main)' }}>{isSuccess ? 'Success' : 'Error'}</h3>
-            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, fontWeight: 300 }}>{popup.message}</p>
+            <h3 style={{ fontSize: '20px', fontWeight: 700, letterSpacing: '-0.01em', marginBottom: '8px', color: 'var(--text-main)' }}>{isSuccess ? 'Success' : 'Error'}</h3>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>{popup.message}</p>
           </div>
           <button onClick={() => setPopup({ ...popup, show: false })} style={{ width: '100%', padding: '12px 24px', borderRadius: '40px', background: 'var(--text-main)', color: 'var(--bg-primary)', border: 'none', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', cursor: 'pointer' }}>
             {isSuccess ? 'Continue' : 'Dismiss'}
@@ -293,7 +293,7 @@ export default function HrPortal() {
 
     return (
       <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(10px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }} onClick={() => setPreviewModal({ show: false, type: 'job', data: null })}>
-        <div style={{ background: 'var(--bg-primary)', maxWidth: '680px', width: '100%', padding: '48px', borderRadius: '8px', border: '1px solid var(--border-medium)', position: 'relative', maxHeight: '85vh', overflowY: 'auto' }} onClick={e => e.stopPropagation()}>
+        <div style={{ background: 'var(--bg-primary)', maxWidth: '680px', width: '100%', padding: '48px', borderRadius: '12px', border: '1px solid var(--border-medium)', position: 'relative', maxHeight: '85vh', overflowY: 'auto' }} onClick={e => e.stopPropagation()}>
           
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px', borderBottom: '1px solid var(--border-light)', paddingBottom: '16px' }}>
             <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
@@ -311,17 +311,17 @@ export default function HrPortal() {
                 <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', border: '1px solid var(--border-light)', padding: '4px 10px', borderRadius: '4px' }}>{data.location || 'Location'}</span>
                 <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-main)', border: '1px solid var(--border-medium)', padding: '4px 10px', borderRadius: '4px' }}>{data.pathway || 'graduate'}</span>
               </div>
-              <h2 style={{ fontSize: '28px', fontWeight: 300, marginBottom: '20px', color: 'var(--text-main)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{data.title || 'Untitled Job Position'}</h2>
+              <h2 style={{ fontSize: '28px', fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '-0.02em' }}>{data.title || 'Untitled Job Position'}</h2>
               
               <div style={{ marginBottom: '24px' }}>
                 <h4 style={{ fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>Description</h4>
-                <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 300 }}>{data.description || 'No description provided.'}</p>
+                <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 400 }}>{data.description || 'No description provided.'}</p>
               </div>
 
               {data.requirements && (
                 <div style={{ marginBottom: '32px' }}>
                   <h4 style={{ fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>Requirements</h4>
-                  <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 300 }}>{data.requirements}</p>
+                  <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 400 }}>{data.requirements}</p>
                 </div>
               )}
 
@@ -333,15 +333,15 @@ export default function HrPortal() {
             </div>
           ) : (
             <div>
-              <div style={{ height: '320px', borderRadius: '8px', overflow: 'hidden', marginBottom: '24px', border: '1px solid var(--border-light)' }}>
+              <div style={{ height: '320px', borderRadius: '12px', overflow: 'hidden', marginBottom: '24px', border: '1px solid var(--border-light)' }}>
                 <img src={data.img || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80'} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '16px' }}>
                 <span style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{data.category || 'Event'}</span>
                 <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{data.date || 'Date'}</span>
               </div>
-              <h2 style={{ fontSize: '24px', fontWeight: 300, marginBottom: '16px', color: 'var(--text-main)', textTransform: 'uppercase' }}>{data.title || 'Untitled Event'}</h2>
-              <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 300 }}>{data.desc || 'No description provided.'}</p>
+              <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>{data.title || 'Untitled Event'}</h2>
+              <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 400 }}>{data.desc || 'No description provided.'}</p>
             </div>
           )}
         </div>
@@ -353,13 +353,13 @@ export default function HrPortal() {
     return (
       <div style={{ background: 'var(--bg-secondary)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
         {renderPopupModal()}
-        <div style={{ background: 'var(--bg-primary)', maxWidth: '440px', width: '100%', padding: '48px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+        <div style={{ background: 'var(--bg-primary)', maxWidth: '440px', width: '100%', padding: '48px', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
           <div style={{ textAlign: 'center', marginBottom: '32px' }}>
             <div style={{ margin: '0 auto 16px', width: '64px', height: '64px', borderRadius: '50%', background: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-main)', border: '1px solid var(--border-light)' }}>
               <Lock size={32} strokeWidth={1.5} />
             </div>
-            <h2 style={{ fontSize: '20px', fontWeight: 300, marginBottom: '8px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>ADMINISTRATOR ACCESS</h2>
-            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 300 }}>HR Management Portal — restricted access only.</p>
+            <h2 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>ADMINISTRATOR ACCESS</h2>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 400 }}>HR Management Portal — restricted access only.</p>
           </div>
           <form onSubmit={handleLoginSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             <div>
@@ -426,11 +426,11 @@ export default function HrPortal() {
       <header style={{ background: 'var(--bg-primary)', borderBottom: '1px solid var(--border-light)', padding: '80px 0 40px' }}>
         <div className="wrap" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '24px' }}>
           <div>
-            <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px', display: 'inline-block', borderLeft: '1px solid var(--border-medium)', paddingLeft: '14px' }}>
+            <div className="kicker" style={{ marginBottom: '10px' }}>
               CONTROL CENTER
             </div>
-            <h1 style={{ fontSize: 'clamp(28px, 4vw, 36px)', fontWeight: 200, marginBottom: '8px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)' }}>HR Management & CMS</h1>
-            <p style={{ color: 'var(--text-secondary)', fontWeight: 300, margin: 0, fontSize: '15px' }}>Full controls to publish, edit, preview, and manage job openings and company achievements.</p>
+            <h1 style={{ fontSize: 'clamp(28px, 3vw, 36px)', fontWeight: 800, marginBottom: '8px', letterSpacing: '-0.02em', color: 'var(--text-main)' }}>HR Management & CMS</h1>
+            <p style={{ color: 'var(--text-secondary)', fontWeight: 400, margin: 0, fontSize: '15px' }}>Full controls to publish, edit, preview, and manage job openings and company achievements.</p>
           </div>
         </div>
       </header>
@@ -440,7 +440,7 @@ export default function HrPortal() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '48px', alignItems: 'start' }}>
             
             {/* ── POST / EDIT JOB FORM ── */}
-            <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+            <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <h3 style={{ fontSize: '18px', fontWeight: 400, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
                   {editingJobId ? 'Edit Active Job Position' : 'Post a New Job Role'}
@@ -449,7 +449,7 @@ export default function HrPortal() {
                   <span style={{ fontSize: '10px', background: '#3b82f6', color: '#fff', padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Editing Mode</span>
                 )}
               </div>
-              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '28px', fontWeight: 300 }}>
+              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '28px', fontWeight: 400 }}>
                 {editingJobId ? 'Modify the details below and save your changes.' : 'Publish a new opening to public career listings.'}
               </p>
               
@@ -521,10 +521,10 @@ export default function HrPortal() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {jobs.length === 0 ? (
-                  <div style={{ background: 'var(--bg-primary)', padding: '32px', textAlign: 'center', borderRadius: '8px', border: '1px solid var(--border-light)' }}><p style={{ color: 'var(--text-secondary)', margin: 0, fontWeight: 300 }}>No active listings.</p></div>
+                  <div style={{ background: 'var(--bg-primary)', padding: '32px', textAlign: 'center', borderRadius: '12px', border: '1px solid var(--border-light)' }}><p style={{ color: 'var(--text-secondary)', margin: 0, fontWeight: 400 }}>No active listings.</p></div>
                 ) : (
                   jobs.map(job => (
-                    <div key={job.id} style={{ background: 'var(--bg-primary)', padding: '28px', borderRadius: '8px', border: editingJobId === job.id ? '1px solid #3b82f6' : '1px solid var(--border-light)', transition: 'all 0.2s' }}>
+                    <div key={job.id} style={{ background: 'var(--bg-primary)', padding: '28px', borderRadius: '12px', border: editingJobId === job.id ? '1px solid #3b82f6' : '1px solid var(--border-light)', transition: 'all 0.2s' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
                         <div>
                           <h4 style={{ fontSize: '17px', fontWeight: 400, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '0.02em', textTransform: 'uppercase' }}>{job.title}</h4>
@@ -547,7 +547,7 @@ export default function HrPortal() {
                           </button>
                         </div>
                       </div>
-                      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6, fontWeight: 300 }}>{job.description}</p>
+                      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6, fontWeight: 400 }}>{job.description}</p>
                     </div>
                   ))
                 )}
@@ -562,13 +562,13 @@ export default function HrPortal() {
             <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px', display: 'inline-block', borderLeft: '1px solid var(--border-medium)', paddingLeft: '14px' }}>
               GALLERY & EVENTS CMS
             </div>
-            <h2 style={{ fontSize: '28px', fontWeight: 300, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Manage Visual Records & Achievements</h2>
+            <h2 style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>Manage Visual Records & Achievements</h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '48px', alignItems: 'start' }}>
             
             {/* ── POST / EDIT EVENT FORM ── */}
-            <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+            <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <h3 style={{ fontSize: '18px', fontWeight: 400, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
                   {editingGalleryId ? 'Edit Event / Highlight' : 'Post Event / Achievement'}
@@ -577,7 +577,7 @@ export default function HrPortal() {
                   <span style={{ fontSize: '10px', background: '#3b82f6', color: '#fff', padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Editing Mode</span>
                 )}
               </div>
-              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '28px', fontWeight: 300 }}>
+              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', marginBottom: '28px', fontWeight: 400 }}>
                 {editingGalleryId ? 'Update the highlight data and publish updates.' : 'Add new photos and records to the public Gallery.'}
               </p>
 
@@ -641,10 +641,10 @@ export default function HrPortal() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {gallery.length === 0 ? (
-                  <div style={{ background: 'var(--bg-primary)', padding: '32px', textAlign: 'center', borderRadius: '8px', border: '1px solid var(--border-light)' }}><p style={{ color: 'var(--text-secondary)', margin: 0, fontWeight: 300 }}>No active highlights.</p></div>
+                  <div style={{ background: 'var(--bg-primary)', padding: '32px', textAlign: 'center', borderRadius: '12px', border: '1px solid var(--border-light)' }}><p style={{ color: 'var(--text-secondary)', margin: 0, fontWeight: 400 }}>No active highlights.</p></div>
                 ) : (
                   gallery.map(item => (
-                    <div key={item.id} style={{ background: 'var(--bg-primary)', padding: '24px', borderRadius: '8px', border: editingGalleryId === item.id ? '1px solid #3b82f6' : '1px solid var(--border-light)', transition: 'all 0.2s' }}>
+                    <div key={item.id} style={{ background: 'var(--bg-primary)', padding: '24px', borderRadius: '12px', border: editingGalleryId === item.id ? '1px solid #3b82f6' : '1px solid var(--border-light)', transition: 'all 0.2s' }}>
                       <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
                         <img src={item.img} alt={item.title} style={{ width: '80px', height: '60px', borderRadius: '4px', objectFit: 'cover' }} />
                         <div style={{ flex: 1 }}>

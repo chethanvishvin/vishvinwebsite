@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Shield, Activity, Award, Cpu, Globe } from 'lucide-react';
 import ceoImg from '../assets/ceo.jpg';
 import cfoImg from '../assets/cfo.avif';
 import itInfraImg from '../assets/services/home-it-infra.jpg';
@@ -129,42 +129,64 @@ export default function About() {
 
   return (
     <div className="about-page">
+
       {/* ════ 1. HERO: COMPANY OVERVIEW & IDENTITY ════ */}
       <section className="about-hero">
-        <div className="about-hero-container">
-          <div>
-            <div className="about-kicker">Company Overview</div>
-            <h1 className="about-hero-heading">
-              IT Infrastructure, Software Solutions & Cybersecurity for Power Utilities & Critical Infrastructure.
-            </h1>
-            <p className="about-hero-lead">
-              Vishvin Technologies Pvt. Ltd. is a leading IT Infrastructure, IT-Enabled Services (ITeS), Software Solutions, and Cybersecurity Solutions provider, specializing in serving the Power Utilities and Critical Infrastructure sectors. We deliver integrated IT and OT solutions encompassing Cybersecurity, Security Operations Centre (SOC), Network Operations Centre (NOC), resilient network architecture, and managed IT services.
-            </p>
-            <p className="about-hero-lead">
-              With a strong focus on innovation, operational excellence, and security, we help organizations protect critical assets, strengthen cyber resilience, enhance network reliability, and ensure the secure and uninterrupted operation of mission-critical infrastructure. Through our technology expertise and industry-focused approach, we empower utilities and critical infrastructure organizations to navigate evolving cybersecurity challenges and accelerate their digital transformation.
-            </p>
-            <div className="about-hero-meta">
-              <div className="about-meta-col">
-                <span className="about-meta-val">2017</span>
-                <span className="about-meta-lbl">Established Foundation</span>
+        <div className="wrap" style={{ width: '100%' }}>
+          <div className="about-hero-grid">
+            <div className="reveal">
+              <div className="kicker" style={{ marginBottom: '14px' }}>
+                COMPANY OVERVIEW
               </div>
-              <div className="about-meta-col">
-                <span className="about-meta-val">Bengaluru</span>
-                <span className="about-meta-lbl">Engineering Headquarters</span>
+              <h1 className="page-hero-title">
+                Engineering Resilient <br />
+                <span style={{ color: 'var(--accent-blue)' }}>Critical Infrastructure.</span>
+              </h1>
+              <p className="page-hero-desc" style={{ maxWidth: '560px', marginBottom: '28px' }}>
+                Vishvin Technologies is a premier IT infrastructure, enterprise software, and cybersecurity solutions provider specializing in Power Utilities and Mission-Critical Infrastructure — delivering converged IT-OT SOC/NOC, smart grid automation, and resilient network architectures.
+              </p>
+
+              {/* Four Pillar Quick Metrics */}
+              <div className="about-hero-meta-grid">
+                <div className="about-meta-col">
+                  <span className="about-meta-val">2017</span>
+                  <span className="about-meta-lbl">Established</span>
+                </div>
+                <div className="about-meta-col">
+                  <span className="about-meta-val">Bengaluru</span>
+                  <span className="about-meta-lbl">HQ & Labs</span>
+                </div>
+                <div className="about-meta-col">
+                  <span className="about-meta-val">500+</span>
+                  <span className="about-meta-lbl">Specialists</span>
+                </div>
+                <div className="about-meta-col">
+                  <span className="about-meta-val">CMMI L3</span>
+                  <span className="about-meta-lbl">ISO Certified</span>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+                <Link to="/services" className="btn-corp-primary">
+                  Our Capabilities <ArrowRight size={14} />
+                </Link>
+                <Link to="/contact" className="btn-corp-outline">
+                  Contact Leadership <ArrowRight size={14} />
+                </Link>
               </div>
             </div>
-          </div>
 
-          <div className="about-hero-img-wrap">
-            <div className="about-hero-img-frame">
-              <img
-                src={itInfraImg}
-                alt="Vishvin Systems & SCADA Telemetry Rack Integration"
-                loading="eager"
-              />
-              <div className="about-hero-caption">
-                <span>SYSTEMS INTEGRATION & NETWORK RACKS</span>
-                <span>BANGALORE HQ</span>
+            <div className="reveal-stagger about-hero-img-wrap">
+              <div className="about-hero-img-frame">
+                <img
+                  src={itInfraImg}
+                  alt="Vishvin Systems & SCADA Telemetry Rack Integration"
+                  loading="eager"
+                />
+                <div className="about-hero-caption">
+                  <span>SYSTEMS INTEGRATION & OT LAB</span>
+                  <span>BENGALURU HQ</span>
+                </div>
               </div>
             </div>
           </div>
@@ -173,70 +195,77 @@ export default function About() {
 
       {/* ════ 2. STRATEGIC NARRATIVE & CAPABILITIES ════ */}
       <section className="about-narrative-section">
-        <div className="about-narrative-container">
-          <div className="about-narrative-left">
-            <span className="narrative-kicker">Operational Scope</span>
-            <h2 className="narrative-heading">
-              Built to deliver reliable infrastructure where downtime is not an option.
-            </h2>
-            <p className="narrative-summary">
-              Public utilities and enterprise data networks operate under zero-tolerance conditions. Vishvin pairs field-tested hardware with precision engineering workflows to deploy robust, compliant, and scalable technology architectures.
-            </p>
-            <Link to="/services" className="narrative-cta-link">
-              View All Technical Capabilities <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="about-capabilities-index">
-            {capabilities.map((item) => (
-              <div key={item.num} className="capability-row">
-                <div className="capability-num">{item.num}</div>
-                <div className="capability-info">
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </div>
+        <div className="wrap">
+          <div className="about-narrative-grid">
+            <div className="about-narrative-left reveal">
+              <div className="kicker" style={{ marginBottom: '12px' }}>
+                OPERATIONAL SCOPE
               </div>
-            ))}
+              <h2 className="sec-title" style={{ fontSize: 'clamp(28px, 3.2vw, 40px)', marginBottom: '18px' }}>
+                Built to deliver reliable infrastructure where downtime is not an option.
+              </h2>
+              <p className="sec-desc" style={{ marginBottom: '32px' }}>
+                Public utilities and enterprise data networks operate under zero-tolerance conditions. Vishvin pairs field-tested hardware with certified engineering workflows to deploy robust, compliant, and scalable technology architectures.
+              </p>
+              <Link to="/services" className="btn-corp-outline" style={{ display: 'inline-flex' }}>
+                View All Technical Services <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            <div className="about-capabilities-index reveal-stagger">
+              {capabilities.map((item) => (
+                <div key={item.num} className="corp-card capability-card">
+                  <div className="capability-num">{item.num}</div>
+                  <div className="capability-info">
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ════ 2.5 FLAGSHIP UTILITY PROJECTS & TRACK RECORD ════ */}
-      <section style={{ padding: '90px 0', background: '#090d16', color: '#fff', borderTop: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-        <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '0 48px' }}>
-          <div style={{ marginBottom: '48px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#38bdf8', marginBottom: '16px' }}>
+      {/* ════ 3. KEY PROJECTS & TRACK RECORD (High-Contrast Corporate Section) ════ */}
+      <section style={{ padding: '80px 0', background: 'var(--bg-dark)', color: 'var(--text-inverse)', borderTop: '1px solid var(--border-dark)', borderBottom: '1px solid var(--border-dark)' }}>
+        <div className="wrap">
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <div className="kicker kicker-dark" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               KEY PROJECTS & TRACK RECORD
             </div>
-            <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 800, color: '#fff', margin: '0 0 12px', letterSpacing: '-0.02em' }}>
+            <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 42px)', fontWeight: 800, color: 'var(--text-inverse)', margin: '0 0 14px', letterSpacing: '-0.02em' }}>
               Field-Tested Power Utility & Cybersecurity Deployments
             </h2>
-            <p style={{ fontSize: '16px', color: '#94a3b8', margin: 0, maxWidth: '720px', lineHeight: 1.7 }}>
+            <p style={{ fontSize: '16px', color: 'var(--text-muted-dark)', margin: '0 auto', maxWidth: '720px', lineHeight: 1.7 }}>
               Proven engineering delivery across mission-critical power utilities, electrical substations, and state grid infrastructure.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px' }}>
+          <div className="about-projects-grid">
             {utilityProjects.map((proj, idx) => (
-              <div key={idx} style={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '10px', padding: '36px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', transition: 'all 0.3s ease' }}>
+              <div 
+                key={idx} 
+                className="reveal-stagger about-project-card"
+              >
                 <div>
-                  <div style={{ display: 'inline-block', fontSize: '11px', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#38bdf8', background: 'rgba(56,189,248,0.12)', padding: '6px 14px', borderRadius: '4px', marginBottom: '20px' }}>
+                  <div style={{ display: 'inline-block', fontSize: '11px', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-blue)', background: 'var(--accent-blue-light)', padding: '5px 10px', borderRadius: '4px', marginBottom: '16px' }}>
                     {proj.badge}
                   </div>
-                  <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '20px', fontWeight: 700, color: '#f8fafc', margin: '0 0 8px', lineHeight: 1.3 }}>
+                  <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-light-primary)', margin: '0 0 8px', lineHeight: 1.35, letterSpacing: '-0.01em' }}>
                     {proj.title}
                   </h3>
-                  <div style={{ fontSize: '13px', color: '#60a5fa', fontWeight: 500, marginBottom: '16px' }}>
+                  <div style={{ fontSize: '13px', color: '#60a5fa', fontWeight: 600, marginBottom: '14px', fontFamily: "'JetBrains Mono', monospace", lineHeight: 1.4 }}>
                     {proj.client}
                   </div>
-                  <p style={{ fontSize: '14px', color: '#94a3b8', lineHeight: 1.75, margin: '0 0 24px', fontWeight: 300, textAlign: 'justify' }}>
+                  <p style={{ fontSize: '14px', color: 'var(--text-muted-dark)', lineHeight: 1.65, margin: '0 0 20px', fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word' }}>
                     {proj.desc}
                   </p>
                 </div>
 
-                <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '18px', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '16px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {proj.highlights.map((h, hIdx) => (
-                    <span key={hIdx} style={{ fontSize: '11px', color: '#cbd5e1', background: 'rgba(255,255,255,0.06)', padding: '4px 10px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                    <span key={hIdx} style={{ fontSize: '11.5px', color: 'var(--text-sub-dark)', background: 'rgba(255,255,255,0.05)', padding: '4px 8px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.08)', fontFamily: "'JetBrains Mono', monospace" }}>
                       • {h}
                     </span>
                   ))}
@@ -247,17 +276,24 @@ export default function About() {
         </div>
       </section>
 
-      {/* ════ 3. STRATEGIC OBJECTIVES & VALUES ════ */}
+      {/* ════ 4. OPERATING PRINCIPLES & VALUES ════ */}
       <section className="about-values-section">
-        <div className="about-values-container">
-          <div className="about-values-header">
-            <h2>Corporate Operating Principles</h2>
-            <p>The engineering discipline and governance standards guiding our field deployments and institutional relationships.</p>
+        <div className="wrap">
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '50px' }}>
+            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
+              OPERATING PRINCIPLES
+            </div>
+            <h2 className="sec-title">
+              Corporate Operating Principles
+            </h2>
+            <p className="sec-desc" style={{ margin: '0 auto' }}>
+              The engineering discipline and governance standards guiding our field deployments and institutional relationships.
+            </p>
           </div>
 
           <div className="about-values-grid">
             {values.map((v) => (
-              <div key={v.id} className="about-value-card">
+              <div key={v.id} className="reveal-stagger corp-card about-value-card">
                 <div className="value-card-header">
                   <span className="value-card-tag">{v.tag}</span>
                   <span className="value-card-id">{v.id}</span>
@@ -270,17 +306,24 @@ export default function About() {
         </div>
       </section>
 
-      {/* ════ 4. EXECUTIVE LEADERSHIP ════ */}
+      {/* ════ 5. EXECUTIVE LEADERSHIP ════ */}
       <section className="about-exec-section">
-        <div className="about-exec-container">
-          <div className="about-exec-header">
-            <h2>Executive Leadership</h2>
-            <p>Guiding technical strategy, capital governance, and long-term utility impact.</p>
+        <div className="wrap">
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '50px' }}>
+            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
+              EXECUTIVE LEADERSHIP
+            </div>
+            <h2 className="sec-title">
+              Steered by Technical Vision & Prudent Governance
+            </h2>
+            <p className="sec-desc" style={{ margin: '0 auto' }}>
+              Guiding technical strategy, capital governance, and long-term utility impact nationwide.
+            </p>
           </div>
 
           <div className="about-exec-grid">
             {leaders.map((leader, idx) => (
-              <div key={idx} className="about-exec-card">
+              <div key={idx} className="reveal-stagger corp-card about-exec-card">
                 <div className="exec-top-row">
                   <img
                     src={leader.portrait}
@@ -311,17 +354,24 @@ export default function About() {
         </div>
       </section>
 
-      {/* ════ 5. MULTI-OEM INTEGRATION ECOSYSTEM ════ */}
+      {/* ════ 6. ENTERPRISE OEM ECOSYSTEM ════ */}
       <section className="about-partners-section">
-        <div className="about-partners-container">
-          <div className="about-partners-desc">
-            <h3>Enterprise OEM Ecosystem</h3>
-            <p>We integrate proven, enterprise-grade hardware and software stacks from global technology leaders.</p>
+        <div className="wrap">
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '36px' }}>
+            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
+              TECHNOLOGY ECOSYSTEM
+            </div>
+            <h2 className="sec-title">
+              Enterprise Technology Partners
+            </h2>
+            <p className="sec-desc" style={{ margin: '0 auto' }}>
+              We integrate proven, enterprise-grade hardware and software stacks from the world's leading technology brands.
+            </p>
           </div>
 
-          <div className="about-partners-grid">
+          <div className="about-partners-grid reveal-stagger">
             {partners.map((p, idx) => (
-              <div key={idx} className="partner-chip">
+              <div key={idx} className="partner-badge">
                 {p}
               </div>
             ))}
@@ -329,26 +379,37 @@ export default function About() {
         </div>
       </section>
 
-      {/* ════ 6. EXECUTIVE ACTIONABLE CTA ════ */}
+      {/* ════ 7. EXECUTIVE CTA BANNER ════ */}
       <section className="about-cta-banner">
-        <div className="about-cta-inner">
-          <div className="about-cta-copy">
-            <h2>Modernize your utility and enterprise infrastructure.</h2>
-            <p>
-              Connect with our technical leads in Bengaluru to discuss deployment scopes, state utility compliance, or turnkey integration services.
-            </p>
-          </div>
+        <div className="wrap">
+          <div className="about-cta-inner reveal">
+            <div className="about-cta-copy">
+              <h2>Modernize your utility and enterprise infrastructure.</h2>
+              <p>
+                Connect with our technical leads in Bengaluru to discuss deployment scopes, state utility compliance, or turnkey integration services.
+              </p>
+            </div>
 
-          <div className="about-cta-actions">
-            <Link to="/services" className="btn-primary-corp">
-              Explore Our Services <ArrowRight size={16} />
-            </Link>
-            <Link to="/contact" className="btn-secondary-corp">
-              Contact Engineering <ArrowUpRight size={16} />
-            </Link>
+            <div className="about-cta-actions">
+              <Link to="/services" className="btn-corp-primary">
+                Explore Our Services <ArrowRight size={14} />
+              </Link>
+              <Link 
+                to="/contact" 
+                className="btn-corp-outline-light"
+                style={{
+                  color: '#ffffff',
+                  borderColor: 'rgba(255, 255, 255, 0.45)',
+                  background: 'transparent'
+                }}
+              >
+                Contact Engineering <ArrowUpRight size={14} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
+
     </div>
   );
 }

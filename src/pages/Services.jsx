@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Signal, Gauge, Radio, Radar, Network, Library, ShieldAlert, Wrench, Receipt, ShieldCheck } from 'lucide-react';
 import droneGeospatialImg from '../assets/services/drone-geospatial.png';
+import servicesHeroImg from '../assets/about-hero-banner.jpg';
 
 // Import local partner logos
 import logoDell from '../assets/partners/DELL Tech.png';
@@ -343,30 +344,50 @@ export default function Services() {
     <div style={{ background: 'var(--bg-primary)' }}>
 
       {/* ════ HERO ════ */}
-      <section className="section-padding" style={{ background: 'var(--bg-primary)', overflow: 'hidden', padding: '160px 0 50px' }}>
-        <div className="wrap">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
+      <section style={{ 
+        background: 'var(--bg-primary)', 
+        overflow: 'hidden', 
+        minHeight: 'calc(100vh - 82px)',
+        height: 'calc(100vh - 82px)',
+        maxHeight: '940px',
+        display: 'flex',
+        alignItems: 'center',
+        padding: 'clamp(20px, 3vh, 40px) 0',
+        boxSizing: 'border-box'
+      }}>
+        <div className="wrap" style={{ width: '100%' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '48px', alignItems: 'center' }}>
             <div className="reveal">
-              <div style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '40px', borderLeft: '1px solid var(--border-medium)', paddingLeft: '20px' }}>
+              <div className="kicker" style={{ marginBottom: '14px' }}>
                 IT SERVICES & JOURNEY
               </div>
-              <h1 style={{ fontSize: 'clamp(40px, 5vw, 64px)', fontWeight: 200, lineHeight: 1.2, marginBottom: '24px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)' }}>
-                Technology & <br/><span style={{ color: 'var(--text-main)', fontWeight: 400 }}>IT Services.</span>
+              <h1 className="page-hero-title">
+                Technology & <br/><span style={{ color: 'var(--accent-blue)' }}>IT Services.</span>
               </h1>
-              <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '40px', fontWeight: 300, maxWidth: '500px' }}>
-                Cost-effective, secure and scalable enterprise applications, mobile solutions, drone diagnostics and business intelligence platforms — built to maximize infrastructure assets.
+              <p className="page-hero-desc" style={{ maxWidth: '520px', marginBottom: '32px' }}>
+                Cost-effective, secure, and scalable enterprise applications, mobile solutions, drone diagnostics, and cybersecurity platforms — engineered to maximize mission-critical infrastructure assets.
               </p>
               <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid var(--text-main)', padding: '12px 24px', borderRadius: '40px', color: 'var(--bg-primary)', background: 'var(--text-main)', transition: 'all 0.3s' }}>
-                  Get a Quote
+                <Link to="/contact" className="btn-corp-primary">
+                  Get a Quote <ArrowRight size={14} />
                 </Link>
-                <Link to="/about" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid var(--border-medium)', padding: '12px 24px', borderRadius: '40px', color: 'var(--text-main)', transition: 'all 0.3s' }} onMouseOver={e => e.currentTarget.style.borderColor = 'var(--text-main)'} onMouseOut={e => e.currentTarget.style.borderColor = 'var(--border-medium)'}>
+                <Link to="/about" className="btn-corp-outline">
                   About Us <ArrowRight size={14} />
                 </Link>
               </div>
             </div>
-            <div className="reveal-stagger">
-              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80" alt="Tech" style={{ borderRadius: '8px', width: '100%', height: 'auto' }} />
+            <div className="reveal-stagger" style={{ display: 'flex', justifyContent: 'center' }}>
+              <img 
+                src={servicesHeroImg} 
+                alt="Technology & IT Services" 
+                style={{ 
+                  borderRadius: '16px', 
+                  width: '100%', 
+                  maxHeight: 'min(380px, 44vh)', 
+                  objectFit: 'cover', 
+                  boxShadow: 'var(--shadow-lg)' 
+                }} 
+              />
             </div>
           </div>
         </div>
@@ -386,13 +407,13 @@ export default function Services() {
           className="showcase-sticky-inner"
           style={{
             position: 'sticky',
-            top: 0,
-            height: '100vh',
+            top: '82px',
+            height: 'calc(100vh - 82px)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
             overflow: 'hidden',
-            padding: '24px 0',
+            padding: '20px 0',
             boxSizing: 'border-box',
           }}
         >
@@ -415,34 +436,21 @@ export default function Services() {
                   justifyContent: 'center',
                 }}
               >
-                <div style={{ marginBottom: '20px', flexShrink: 0 }}>
-                  <div
-                    style={{
-                      fontSize: '13px',
-                      letterSpacing: '0.22em',
-                      textTransform: 'uppercase',
-                      color: 'var(--text-muted)',
-                      marginBottom: '8px',
-                      display: 'inline-block',
-                      borderLeft: '1px solid var(--border-medium)',
-                      paddingLeft: '14px',
-                      fontWeight: 500,
-                    }}
-                  >
+                <div style={{ marginBottom: '16px', flexShrink: 0 }}>
+                  <div className="kicker" style={{ marginBottom: '8px' }}>
                     ENTERPRISE CAPABILITIES
                   </div>
                   <h2
                     style={{
-                      fontSize: 'clamp(30px, 2.8vw, 42px)',
-                      fontWeight: 300,
-                      letterSpacing: '0.05em',
+                      fontSize: 'clamp(28px, 2.6vw, 38px)',
+                      fontWeight: 800,
+                      letterSpacing: '-0.02em',
                       color: 'var(--text-main)',
-                      textTransform: 'uppercase',
                       margin: 0,
-                      lineHeight: 1.15,
+                      lineHeight: 1.2,
                     }}
                   >
-                    Our Service <span style={{ fontWeight: 400 }}>Portfolio</span>
+                    Our Service <span style={{ color: 'var(--accent-blue)' }}>Portfolio</span>
                   </h2>
                 </div>
 
@@ -537,12 +545,11 @@ export default function Services() {
                         <div style={{ margin: '14px 0' }}>
                           <h3
                             style={{
-                              fontSize: 'clamp(20px, 1.8vw, 26px)',
-                              fontWeight: 400,
+                              fontSize: 'clamp(20px, 1.8vw, 24px)',
+                              fontWeight: 700,
                               marginBottom: '12px',
                               color: 'var(--text-main)',
-                              letterSpacing: '0.03em',
-                              textTransform: 'uppercase',
+                              letterSpacing: '-0.01em',
                               lineHeight: 1.3,
                             }}
                           >
@@ -552,9 +559,11 @@ export default function Services() {
                             style={{
                               fontSize: '15px',
                               color: 'var(--text-secondary)',
-                              lineHeight: 1.7,
+                              lineHeight: 1.65,
                               margin: 0,
-                              fontWeight: 300,
+                              fontWeight: 400,
+                              textAlign: 'justify',
+                              textJustify: 'inter-word',
                             }}
                           >
                             {svc.desc}
@@ -638,34 +647,21 @@ export default function Services() {
                   justifyContent: 'center',
                 }}
               >
-                <div style={{ marginBottom: '20px', flexShrink: 0 }}>
-                  <div
-                    style={{
-                      fontSize: '13px',
-                      letterSpacing: '0.22em',
-                      textTransform: 'uppercase',
-                      color: 'var(--text-muted)',
-                      marginBottom: '8px',
-                      display: 'inline-block',
-                      borderLeft: '1px solid var(--border-medium)',
-                      paddingLeft: '14px',
-                      fontWeight: 500,
-                    }}
-                  >
+                <div style={{ marginBottom: '16px', flexShrink: 0 }}>
+                  <div className="kicker" style={{ marginBottom: '8px' }}>
                     COMPANY HISTORY
                   </div>
                   <h2
                     style={{
-                      fontSize: 'clamp(30px, 2.8vw, 42px)',
-                      fontWeight: 300,
-                      letterSpacing: '0.05em',
+                      fontSize: 'clamp(28px, 2.6vw, 38px)',
+                      fontWeight: 800,
+                      letterSpacing: '-0.02em',
                       color: 'var(--text-main)',
-                      textTransform: 'uppercase',
                       margin: 0,
-                      lineHeight: 1.15,
+                      lineHeight: 1.2,
                     }}
                   >
-                    Our <span style={{ fontWeight: 400 }}>Journey</span>
+                    Our <span style={{ color: 'var(--accent-blue)' }}>Journey</span>
                   </h2>
                 </div>
 
@@ -858,10 +854,11 @@ export default function Services() {
                           <h3
                             style={{
                               fontSize: 'clamp(18px, 1.6vw, 22px)',
-                              fontWeight: 400,
+                              fontWeight: 700,
                               lineHeight: 1.35,
                               color: 'var(--text-main)',
                               margin: 0,
+                              letterSpacing: '-0.01em',
                             }}
                           >
                             {item.event}
@@ -875,7 +872,9 @@ export default function Services() {
                                 color: 'var(--text-secondary)',
                                 fontSize: '14px',
                                 lineHeight: 1.6,
-                                fontWeight: 300,
+                                fontWeight: 400,
+                                textAlign: 'justify',
+                                textJustify: 'inter-word',
                               }}
                             >
                               {item.bulletPoints.map((bp, idx) => (
@@ -926,16 +925,18 @@ export default function Services() {
       </section>
 
       {/* ════ TECH PARTNERS ════ */}
-      <section style={{ padding: '60px 0 50px', background: '#050505', color: '#fff' }}>
+      <section style={{ padding: '80px 0', background: 'var(--bg-dark)', color: 'var(--text-inverse)' }}>
         <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '24px' }}>
-            <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#666', marginBottom: '8px', display: 'inline-block', borderLeft: '1px solid #333', paddingLeft: '14px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '32px' }}>
+            <div className="kicker kicker-dark" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               TECHNOLOGY PARTNERS
             </div>
-            <h2 style={{ fontSize: '32px', fontWeight: 300, letterSpacing: '0.05em', color: '#fff', marginBottom: '6px' }}>
+            <h2 style={{ fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', marginBottom: '12px' }}>
               Our Alliance Network
             </h2>
-            <p style={{ fontSize: '15px', color: '#888', fontWeight: 300, maxWidth: '600px', margin: '0 auto' }}>Authorized resellers and integrators for the world's leading technology brands.</p>
+            <p style={{ fontSize: '16px', color: 'var(--text-muted-dark)', fontWeight: 400, maxWidth: '640px', margin: '0 auto', lineHeight: 1.7 }}>
+              Authorized resellers and integrators for the world's leading enterprise technology brands.
+            </p>
           </div>
 
           <style>
@@ -947,6 +948,9 @@ export default function Services() {
               .marquee-track-partners:hover {
                 animation-play-state: paused;
               }
+              .partner-logo-card:hover {
+                transform: scale(1.05) translateY(-4px);
+              }
             `}
           </style>
           
@@ -954,7 +958,7 @@ export default function Services() {
             overflow: 'hidden', 
             width: '100%', 
             position: 'relative',
-            marginBottom: '32px',
+            marginBottom: '48px',
             maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
             WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)'
           }}>
@@ -969,7 +973,7 @@ export default function Services() {
               }}
             >
               {[...partners, ...partners].map((p, i) => (
-                <div key={i} style={{ flexShrink: 0, width: '200px', background: '#fff', borderRadius: '12px', padding: '12px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '130px', transition: 'all 0.3s', border: '1px solid rgba(255,255,255,0.1)' }} onMouseOver={e => e.currentTarget.style.transform = 'scale(1.05) translateY(-4px)'} onMouseOut={e => e.currentTarget.style.transform = 'scale(1) translateY(0)'}>
+                <div key={i} className="partner-logo-card" style={{ flexShrink: 0, width: '200px', background: '#fff', borderRadius: '12px', padding: '12px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '130px', transition: 'transform 0.3s ease', border: '1px solid rgba(255,255,255,0.1)' }}>
                   <img src={p.src} alt={p.name} style={{ width: '92%', height: '92%', objectFit: 'contain' }} />
                 </div>
               ))}
@@ -977,13 +981,13 @@ export default function Services() {
           </div>
 
           <div style={{ textAlign: 'center' }} className="reveal">
-            <h3 style={{ fontSize: 'clamp(20px, 3vw, 26px)', fontWeight: 300, letterSpacing: '0.05em', marginBottom: '8px', textTransform: 'uppercase' }}>
-              Need a custom solution?
+            <h3 style={{ fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '10px' }}>
+              Need a Custom Solution?
             </h3>
-            <p style={{ fontSize: '15px', color: '#888', marginBottom: '20px', fontWeight: 300 }}>
-              Talk to our team about your specific infrastructure requirements.
+            <p style={{ fontSize: '15px', color: 'var(--text-muted-dark)', marginBottom: '24px', fontWeight: 400, maxWidth: '540px', margin: '0 auto 24px' }}>
+              Talk to our systems engineering team about your specific infrastructure requirements.
             </p>
-            <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid #fff', padding: '10px 24px', borderRadius: '40px', color: '#050505', background: '#fff', transition: 'all 0.3s' }}>
+            <Link to="/contact" className="btn-corp-primary">
               Contact Our Team <ArrowRight size={14} />
             </Link>
           </div>

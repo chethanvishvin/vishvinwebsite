@@ -12,6 +12,7 @@ import Apply from './pages/Apply';
 import HrPortal from './pages/HrPortal';
 import Gallery from './pages/Gallery';
 import ServiceDetail from './pages/ServiceDetail';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 
 // Scroll to top helper on route change
 function ScrollToTop() {
@@ -80,6 +81,8 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/apply" element={<Apply />} />
           <Route path="/gallery" element={<Gallery />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/hr-portal" element={<HrPortal />} />
         </Routes>
       </main>

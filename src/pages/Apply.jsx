@@ -98,7 +98,7 @@ export default function Apply() {
     border: '1px solid var(--border-medium)',
     borderRadius: '12px',
     color: 'var(--text-main)',
-    fontSize: '15px',
+    fontSize: '16px',
     fontFamily: 'inherit',
     outline: 'none',
     transition: 'border-color 0.2s ease',
@@ -113,43 +113,35 @@ export default function Apply() {
   };
 
   return (
-    <div style={{ background: 'var(--bg-primary)', minHeight: '100vh', paddingBottom: '80px' }}>
-
-      {/* ── HEADER ── */}
-      <section className="section-padding" style={{ background: 'var(--bg-primary)', padding: '160px 0' }}>
-        <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px', display: 'inline-block', borderLeft: '1px solid var(--border-medium)', paddingLeft: '16px' }}>
-              SUBMIT YOUR APPLICATION
-            </div>
-            <h1 style={{ fontSize: 'clamp(40px, 5vw, 64px)', fontWeight: 200, lineHeight: 1.2, marginBottom: '24px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)' }}>
-              Start Your <br/><span style={{ color: 'var(--text-main)', fontWeight: 400 }}>Journey Here.</span>
-            </h1>
-            <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.8, maxWidth: '640px', margin: '0 auto', fontWeight: 300 }}>
-              Please complete the application form below. Submitting your details directly connects you with our operations and engineering leads.
-            </p>
+    <div style={{ background: 'var(--bg-secondary)', minHeight: 'calc(100vh - 82px)', padding: '50px 0 80px', boxSizing: 'border-box' }}>
+      <div className="wrap">
+        <div className="reveal" style={{ textAlign: 'center', marginBottom: '36px' }}>
+          <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
+            SUBMIT YOUR APPLICATION
           </div>
+          <h1 className="page-hero-title" style={{ marginBottom: '16px' }}>
+            Start Your <span style={{ color: 'var(--accent-blue)' }}>Journey Here.</span>
+          </h1>
+          <p className="page-hero-desc" style={{ maxWidth: '640px', margin: '0 auto' }}>
+            Please complete the application form below. Submitting your details directly connects you with our operations and systems engineering leads.
+          </p>
         </div>
-      </section>
 
-      {/* ── APPLICATION FORM ── */}
-      <section style={{ padding: '80px 0 160px', background: 'var(--bg-secondary)' }}>
-        <div className="wrap">
-          <div className="reveal" style={{ padding: '48px', background: 'var(--bg-primary)', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+        <div className="reveal corp-card" style={{ padding: '44px 40px', maxWidth: '860px', margin: '0 auto' }}>
 
-            <div style={{ marginBottom: '40px' }}>
-              <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px' }}>{formData.roleType.toUpperCase()}</div>
-              <h2 style={{ fontSize: '28px', fontWeight: 300, marginBottom: '8px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                {jobTitle ? `Apply for ${jobTitle}` : 'Application Form'}
+            <div style={{ marginBottom: '36px' }}>
+              <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '10px', fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>{formData.roleType.toUpperCase()} PATHWAY</div>
+              <h2 style={{ fontSize: '26px', fontWeight: 800, marginBottom: '8px', color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
+                {jobTitle ? `Apply for ${jobTitle}` : 'Career Application Form'}
               </h2>
-              <p style={{ fontSize: '15px', color: 'var(--text-secondary)', fontWeight: 300 }}>
-                {jobTitle ? `You are applying for: ${jobTitle}.` : 'Complete the form to submit your details.'}
+              <p style={{ fontSize: '15px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
+                {jobTitle ? `You are applying for: ${jobTitle}.` : 'Complete the form below to register your profile in our technical recruitment talent pool.'}
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={labelStyle}>Full Name</label>
                   <input required type="text" name="name" value={formData.name} onChange={handleChange}
@@ -166,7 +158,7 @@ export default function Apply() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={labelStyle}>Email Address</label>
                   <input required type="email" name="email" value={formData.email} onChange={handleChange}
@@ -201,7 +193,7 @@ export default function Apply() {
                   {formErrors.qualification && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.qualification}</span>}
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <label style={labelStyle}>Current / Last Job Title</label>
                     <input required type="text" name="qualification" value={formData.qualification} onChange={handleChange}
@@ -235,31 +227,30 @@ export default function Apply() {
                 {formErrors.coverLetter && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.coverLetter}</span>}
               </div>
 
-              <button type="submit" style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid var(--text-main)', padding: '12px 24px', borderRadius: '40px', color: 'var(--bg-primary)', background: 'var(--text-main)', transition: 'all 0.3s', marginTop: '24px', opacity: submitting ? 0.7 : 1, cursor: submitting ? 'wait' : 'pointer' }} disabled={submitting}>
+              <button type="submit" className="btn-corp-primary" style={{ alignSelf: 'flex-start', marginTop: '16px', opacity: submitting ? 0.7 : 1, cursor: submitting ? 'wait' : 'pointer' }} disabled={submitting}>
                 {submitting ? 'Submitting...' : 'Submit Application'}
               </button>
             </form>
 
           </div>
         </div>
-      </section>
 
       {/* Success Modal */}
       {submitted && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(255,255,255,0.95)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-          <div style={{ maxWidth: '400px', width: '100%', padding: '48px 32px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '24px', background: 'var(--bg-primary)', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
-            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--bg-secondary)', color: 'var(--text-main)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-light)' }}>
-              <Check size={32} strokeWidth={1.5} />
+        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+          <div className="corp-card" style={{ maxWidth: '440px', width: '100%', padding: '44px 36px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
+            <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'var(--accent-blue-light)', color: 'var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--accent-blue)' }}>
+              <Check size={28} strokeWidth={2} />
             </div>
             <div>
-              <h3 style={{ fontSize: '24px', fontWeight: 300, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Application Submitted</h3>
-              <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 300 }}>Your details have been successfully logged in our recruiting database. Our talent team will evaluate your profile and reach out shortly.</p>
+              <h3 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '10px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Application Submitted</h3>
+              <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>Your details have been successfully registered in our recruitment system. Our talent team will evaluate your profile and reach out shortly.</p>
             </div>
             <button onClick={() => {
               setSubmitted(false);
               setFormData({ name: '', email: '', phone: '', roleType: initialType, qualification: '', experience: '', resumeFile: null, coverLetter: '' });
-            }} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '12px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', border: '1px solid var(--text-main)', padding: '12px 24px', borderRadius: '40px', color: 'var(--bg-primary)', background: 'var(--text-main)', transition: 'all 0.3s', width: '100%' }}>
-              Acknowledge
+            }} className="btn-corp-primary" style={{ width: '100%', justifyContent: 'center' }}>
+              Acknowledge & Close
             </button>
           </div>
         </div>
