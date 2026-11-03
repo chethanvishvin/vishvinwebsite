@@ -121,6 +121,13 @@ p,
   text-align: center !important;
 }
 
+.hero-subtitle {
+  text-align: center !important;
+  text-justify: auto !important;
+  white-space: nowrap !important;
+  color: #ffffff !important;
+}
+
 h1, h2, h3, h4, h5, h6 { 
   font-family: 'Plus Jakarta Sans', sans-serif; 
   font-weight: 700; 

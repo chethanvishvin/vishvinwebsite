@@ -10,6 +10,8 @@ import homeCloudIotImg from '../assets/services/home-cloud-iot.jpg';
 import amiNewImg from '../assets/services/ami-new.jpg';
 import droneGeospatialImg from '../assets/services/drone-geospatial.png';
 import meteringBillingHomeImg from '../assets/services/metering-billing-home.jpg';
+import digitalLibraryImg from '../assets/services/digital-library-new.jpg';
+import meterInstallationImg from '../assets/services/meter-installation.jpg';
 import logoKreis from '../assets/services/07 KREIS.avif';
 import logoGok from '../assets/services/08 GOK.avif';
 import logoTribal from '../assets/services/09 Department of tribal welfare.avif';
@@ -32,53 +34,93 @@ export default function Home() {
   const services = [
     {
       id: 'soc-noc',
-      title: 'Next-Gen IT-OT SOC & NOC for SLDCs',
+      title: 'IT & OT Security Operations Center (SOC) for Energy Department',
       desc: (
         <>
-          Establishing unified, indigenous <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Security Operations Centres (SOC) and Network Operations Centres (NOC) for State Load Dispatch Centres (SLDCs)</strong> and power utilities. Engineered in accordance with <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>CEA Cyber Security Guidelines 2021 & Regulations 2026</strong>, our architecture provides 24x7 Information Security Division (ISD) oversight, Purdue-model OT/IT boundary isolation via hardware Data Diodes, automated 6-hour incident escalation to CSIRT-Power/CERT-In, and full alignment with the <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>NLDC Model BoQ (Annexure-II)</strong> under Make in India.
+          Establishing unified, indigenous <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Security Operations Centres (SOC) and Network Operations Centres (NOC) for State Load Dispatch Centres (SLDCs)</strong> and Energy Department utilities. Engineered in accordance with <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>CEA Cyber Security Guidelines 2021 & Regulations 2026</strong>, our architecture provides 24x7 Information Security Division (ISD) oversight, Purdue-model OT/IT boundary isolation via hardware Data Diodes, automated 6-hour incident escalation to CSIRT-Power/CERT-In, and full alignment with the <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>NLDC Model BoQ (Annexure-II)</strong> under Make in India.
         </>
       ),
       bg: datacenterImg
     },
     {
-      id: 'it-infra',
-      title: 'Systems & Network Integration',
+      id: 'zero-trust',
+      title: 'Zero Trust Cyber Security System (Zscaler)',
       desc: (
         <>
-          We design, implement, and integrate <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>secure and resilient LAN/WAN, optical fiber, structured cabling, virtualization, and data centre infrastructure</strong> for government and enterprise environments. Our solutions are designed to deliver <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>high availability, scalability, network segmentation, and secure connectivity</strong>, while supporting the evolving operational and business requirements of our clients. We integrate network infrastructure with appropriate security controls and monitoring capabilities to provide a reliable foundation for <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>mission-critical applications and services</strong>.
-        </>
-      ),
-      bg: homeItInfraImg
-    },
-    {
-      id: 'smart-poles',
-      title: 'Cloud-Based IoT Solutions',
-      desc: (
-        <>
-          Harnessing the power of <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Azure IoT and cloud technologies</strong> to securely connect field assets, SCADA systems, and enterprise applications. We convert real-time operational data into <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>intelligent dashboards, advanced analytics, asset-performance insights, and predictive maintenance alerts</strong>. Our scalable architecture helps utilities enhance visibility across distributed infrastructure, optimize asset utilization, reduce operational costs, and enable proactive decision-making.
+          Turnkey deployment and successful implementation of <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Zero Trust Network Architecture (ZTNA)</strong> securing internet and corporate application users across <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Karnataka Power Transmission Corporation Limited (KPTCL)</strong>. Officially inaugurated by the Hon'ble Minister of Energy, Government of Karnataka, this deployment enforces granular Least Privilege access, identity federation, and outbound SSL inspection powered by Zscaler technology.
         </>
       ),
       bg: homeCloudIotImg
     },
     {
-      id: 'metering-billing',
-      title: 'IT-Enabled Metering & Billing Systems',
+      id: 'ai-ml-software',
+      title: 'Web Enabled Software Development & Deployment by using AI & ML',
       desc: (
         <>
-          Implementing end-to-end <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>IT-enabled metering solutions</strong> for efficient and accurate energy management. Our services include the replacement of existing Electromagnetic, DC and MNR energy meters (1-Phase & 3-Phase) with new-generation Static Energy Meters, followed by systematic meter reading, data capture, validation, and processing. We enable <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>accurate and timely energy bill generation and distribution</strong>, supported by digital workflows and centralized data management. This integrated approach improves metering accuracy, minimizes billing discrepancies, enhances revenue assurance, and provides utilities with reliable consumption data for effective energy management and customer service.
+          Custom high-availability enterprise web applications, real-time power analytics, and deep learning neural pipelines built to optimize energy management, decision-making, and consumer operations. Engineered for <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>state utility dispatchers and executives</strong>, our software platforms transform raw electrical datasets into predictive power requirement models and automated operational intelligence.
+        </>
+      ),
+      bg: homeItInfraImg
+    },
+    {
+      id: 'drone',
+      title: 'Drone Based Services – Aerial Inspection & Analysis',
+      desc: (
+        <>
+          Delivering advanced aerial inspection, utility mapping, LiDAR-based surveys, and geospatial analytics using state-of-the-art <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Unmanned Aerial Systems (UAS)</strong>. Our solutions enable high-resolution assessment of transmission lines, towers, substations, and critical dam infrastructure (including Bhadra Dam for KNNL), supported by automated image processing and <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>AI-enabled anomaly detection</strong> to identify structural defects and vegetation encroachment.
+        </>
+      ),
+      bg: droneGeospatialImg
+    },
+    {
+      id: 'digital-library',
+      title: 'Digital Library Solutions',
+      desc: (
+        <>
+          Cloud-native digital repository solution engineered to index, preserve, and distribute institutional knowledge, academic publications, and public archives. Turnkey IT supply and integration powering the <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Department of Public Libraries across Karnataka</strong> with full-text search, OCR indexing, and role-based access security.
+        </>
+      ),
+      bg: digitalLibraryImg
+    },
+    {
+      id: 'meter-installation',
+      title: 'Supply & Replacement of EM Meters to ES Meters',
+      desc: (
+        <>
+          Comprehensive turnkey field replacement of legacy <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>electromechanical (EM) induction meters with high-precision electrostatic (ES) static energy meters</strong> for HESCOM and GESCOM. Encompassing site surveys, safe decommissioning, digital serial-key binding, live calibration, and revenue leakage plugging across urban and rural distribution zones.
+        </>
+      ),
+      bg: meterInstallationImg
+    },
+    {
+      id: 'wfms',
+      title: 'Work Force Management System (WFMS)',
+      desc: (
+        <>
+          Intelligent field mobility and workforce dispatching platform pairing a centralized web management console with an <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>offline-first mobile application for utility linemen and engineers</strong>. Features automated ticket dispatching, live GPS roster tracking, digital Permit-to-Work (PTW) safety sign-offs, and geo-fenced on-site audit verification.
         </>
       ),
       bg: meteringBillingHomeImg
     },
     {
-      id: 'drone',
-      title: 'Drone & Geospatial Analytics',
+      id: 'ccps',
+      title: 'Cyber Crime Police Station (CCPS)',
       desc: (
         <>
-          Delivering advanced aerial inspection, utility mapping, LiDAR-based surveys, and geospatial analytics using state-of-the-art <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Unmanned Aerial Systems (UAS)</strong>. Our solutions enable high-resolution assessment of transmission lines, towers, substations, and other critical utility assets, supported by automated image processing and AI-enabled anomaly detection. By transforming aerial survey data into actionable insights and digital asset models, we help utilities identify structural defects, vegetation encroachments, and potential asset vulnerabilities, <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>improving safety, reducing inspection time, and enabling proactive maintenance</strong> and informed asset management.
+          Turnkey digital forensics lab setup and law enforcement cyber investigation environments. Providing <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>hardware write-blocked extraction stations, mobile device decoders, tamper-evident evidence repositories</strong>, and standardized chain-of-custody tracking systems compliant with the IT Act 2000 and Indian Evidence Act.
         </>
       ),
-      bg: droneGeospatialImg
+      bg: datacenterImg
+    },
+    {
+      id: 'rna-software',
+      title: 'RNA software (Resilient Network Architecture)',
+      desc: (
+        <>
+          Specialized network resilience monitoring and automated configuration software actively deployed to secure and harden <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Operational Technology (OT) networks across 1,474 electrical substations of KPTCL</strong>. Delivers sub-second Ethernet ring failover, port-level MAC defense, and industrial VLAN isolation for zero-downtime grid telemetry.
+        </>
+      ),
+      bg: homeItInfraImg
     },
   ];
 
@@ -188,16 +230,25 @@ export default function Home() {
           </h1>
 
           {/* Subtitle */}
-          <p
+          <div
             className="hero-subtitle"
             style={{
-              fontSize: 'clamp(15px, 1.25vw, 17px)', fontWeight: 400, letterSpacing: '0.02em',
-              color: '#e2e8f0', width: '100%', maxWidth: '980px', margin: '0 auto 36px', lineHeight: 1.7,
-              fontFamily: "'Inter', sans-serif", textAlign: 'center'
+              fontSize: 'clamp(11px, 1.05vw, 15px)',
+              fontWeight: 500,
+              letterSpacing: '0.02em',
+              color: '#ffffff',
+              width: '100%',
+              maxWidth: '1200px',
+              margin: '0 auto 36px',
+              lineHeight: 1.6,
+              fontFamily: "'Inter', sans-serif",
+              textAlign: 'center',
+              whiteSpace: 'nowrap',
+              textShadow: '0 2px 10px rgba(0, 0, 0, 0.75)',
             }}
           >
-            IT/OT Cybersecurity &nbsp;|&nbsp; Security Operations Center (SOC) &nbsp;|&nbsp; Zero Trust Architecture &nbsp;|&nbsp; Resilient Network Infrastructure
-          </p>
+            IT/OT Cybersecurity &nbsp;|&nbsp; Security Operations Center (SOC) &nbsp;|&nbsp; Zero Trust Architecture &nbsp;|&nbsp; Resilient Network Infrastructure &nbsp;|&nbsp; Software Products
+          </div>
 
           {/* Action CTAs */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>

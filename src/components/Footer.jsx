@@ -14,13 +14,15 @@ export default function Footer() {
   ];
 
   const serviceLinks = [
-    'Next-Gen IT-OT SOC & NOC',
-    'Smart Metering (AMI/AMR)',
-    'Smart Street Poles',
-    'Drone Inspection',
-    'IT Infrastructure',
-    'Cloud IoT Solutions',
-    'Vigilance Metering (VMS)',
+    { name: 'IT-OT SOC for Energy Dept', id: 'soc-noc' },
+    { name: 'Zero Trust Security (Zscaler)', id: 'zero-trust' },
+    { name: 'Web Software & AI/ML', id: 'ai-ml-software' },
+    { name: 'Drone Inspection & Analysis', id: 'drone' },
+    { name: 'Digital Library Solutions', id: 'digital-library' },
+    { name: 'EM to ES Meter Replacement', id: 'meter-installation' },
+    { name: 'Work Force Management (WFMS)', id: 'wfms' },
+    { name: 'Cyber Crime Police Station (CCPS)', id: 'ccps' },
+    { name: 'RNA Software (1,474 Substations)', id: 'rna-software' },
   ];
 
   return (
@@ -56,8 +58,8 @@ export default function Footer() {
             <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '20px', fontFamily: "'JetBrains Mono', monospace" }}>Core Solutions</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {serviceLinks.map(s => (
-                <Link key={s} to="/services" className="footer-link" style={{ fontSize: '14px', color: 'var(--text-secondary)', transition: 'color 0.2s ease' }}>
-                  {s}
+                <Link key={s.id} to={`/services/${s.id}`} className="footer-link" style={{ fontSize: '14px', color: 'var(--text-secondary)', transition: 'color 0.2s ease' }}>
+                  {s.name}
                 </Link>
               ))}
             </div>

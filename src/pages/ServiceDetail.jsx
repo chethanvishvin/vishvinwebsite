@@ -15,6 +15,7 @@ import droneDamImg from '../assets/services/drone-geospatial.png';
 import droneWindmillImg from '../assets/services/drone-windmill.jpg';
 import droneSolarImg from '../assets/services/drone-solar.jpg';
 import itInfraImg from '../assets/services/it-infra.jpg';
+import homeItInfraImg from '../assets/services/home-it-infra.jpg';
 import digitalLibraryNewImg from '../assets/services/digital-library-new.jpg';
 import vmsImg from '../assets/services/vms.jpg';
 import meterInstallationImg from '../assets/services/meter-installation.jpg';
@@ -23,22 +24,22 @@ import amiDiagramImg from '../assets/services/ami-diagram.jpg';
 const socNocHeroImg = datacenterImg;
 
 const serviceOrder = [
-  { id: 'soc-noc', name: 'Next-Gen IT-OT SOC & NOC', tag: 'Cybersecurity & Grid Resilience' },
-  { id: 'smart-poles', name: 'Smart Street Poles', tag: 'Smart City / IoT' },
-  { id: 'ami', name: 'AMI (Advanced Metering)', tag: 'Metering Systems' },
-  { id: 'amr', name: 'AMR (Automatic Meter Read)', tag: 'Automation' },
-  { id: 'metering-billing', name: 'IT-Enabled Metering & Billing Systems', tag: 'Metering & Billing' },
-  { id: 'drone', name: 'Drone-Based Inspection', tag: 'Aerial Analytics' },
-  { id: 'it-infra', name: 'IT Infrastructure Integration', tag: 'Systems & Networks' },
-  { id: 'digital-library', name: 'Digital Library Solutions', tag: 'Cloud Content' },
-  { id: 'vms', name: 'Vigilance Metering (VMS)', tag: 'Audit & Monitoring' },
-  { id: 'meter-installation', name: 'Meter Supply & Installation', tag: 'Field Operations' },
+  { id: 'soc-noc', name: 'IT & OT Security Operations Center (SOC) for Energy Department', tag: 'Cybersecurity & Grid Resilience' },
+  { id: 'zero-trust', name: 'Zero Trust Cyber Security System (Zscaler)', tag: 'Zero Trust / SASE' },
+  { id: 'ai-ml-software', name: 'Web Enabled Software Development & Deployment by using AI & ML', tag: 'AI & Enterprise Web' },
+  { id: 'drone', name: 'Drone Based Services – Aerial Inspection & Analysis', tag: 'Aerial Analytics & Survey' },
+  { id: 'digital-library', name: 'Digital Library Solutions', tag: 'Cloud Content & KMS' },
+  { id: 'meter-installation', name: 'Supply & Replacement of EM Meters to ES Meters', tag: 'Field Metering & Migration' },
+  { id: 'wfms', name: 'Work Force Management System (WFMS)', tag: 'Enterprise Workforce Mobility' },
+  { id: 'ccps', name: 'Cyber Crime Police Station (CCPS)', tag: 'Digital Forensics & Law Enforcement' },
+  { id: 'rna-software', name: 'RNA software (Resilient Network Architecture)', tag: 'OT Substation Network Defense' },
 ];
 
 const DashboardLayout = ({ title, tag, image, video, children, rightTitle, rightSubtitle, currentId, specs = [] }) => {
   const navigate = useNavigate();
-  const currentIndex = serviceOrder.findIndex(s => s.id === currentId);
-  const nextService = serviceOrder[(currentIndex + 1) % serviceOrder.length];
+  const rawIndex = serviceOrder.findIndex(s => s.id === currentId);
+  const currentIndex = rawIndex !== -1 ? rawIndex : 0;
+  const nextService = serviceOrder[(currentIndex + 1) % serviceOrder.length] || serviceOrder[0];
 
   return (
     <div style={{ background: 'var(--bg-primary)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -179,11 +180,11 @@ const SpecGrid = ({ title, items }) => (
   </div>
 );
 
-// 0. Next-Gen IT-OT SOC & NOC for SLDCs
+// 0. IT & OT Security Operations Center (SOC) for Energy Department
 const SOCNOC = () => (
   <DashboardLayout 
     currentId="soc-noc"
-    title="Next-Generation IT-OT SOC & NOC for SLDCs" 
+    title="IT & OT Security Operations Center (SOC) for Energy Department" 
     tag="CYBERSECURITY & GRID RESILIENCE" 
     image={socNocHeroImg}
     rightTitle="Unified Indigenous IT-OT Cyber-Defense for Power Utilities"
@@ -747,12 +748,12 @@ const VMS = () => (
   </DashboardLayout>
 );
 
-// 8. Meter Installation
+// 8. Supply & Replacement of EM Meters to ES Meters
 const MeterInstallation = () => (
   <DashboardLayout 
     currentId="meter-installation"
-    title="Meter Supply & Installation" 
-    tag="FIELD OPERATIONS" 
+    title="Supply & Replacement of EM Meters to ES Meters" 
+    tag="METERING & FIELD OPERATIONS" 
     image={meterInstallationImg}
     rightTitle="Certified Field Replacement Task Force"
     rightSubtitle="State-wide deployment of certified engineers executing mass replacements of electromechanical meters with advanced electronic and static smart meters."
@@ -866,6 +867,196 @@ const MeteringBilling = () => (
   </DashboardLayout>
 );
 
+// 10. Zero Trust Cyber Security System (Zscaler)
+const ZeroTrust = () => (
+  <DashboardLayout 
+    currentId="zero-trust"
+    title="Zero Trust Cyber Security System (Zscaler)" 
+    tag="ZERO TRUST / SASE" 
+    image={datacenterImg}
+    rightTitle="Identity-First Enterprise Cloud Perimeter"
+    rightSubtitle="Turnkey Zero Trust Network Architecture deployed for securing KPTCL and Energy Department internet users across Karnataka, officially inaugurated by the Hon'ble Minister of Energy, Government of Karnataka."
+    specs={[
+      { label: 'Deployment Scope', value: 'State-Wide Internet Users of KPTCL' },
+      { label: 'Technology Stack', value: 'Zscaler Private Access (ZPA) & Internet Access (ZIA)' },
+      { label: 'Architecture', value: 'Zero Trust Least-Privilege Network Microsegmentation' },
+      { label: 'Authentication', value: 'Centralized Multi-Factor Identity Provider Integration' }
+    ]}
+  >
+    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '40px' }}>
+      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>EXECUTIVE CYBERSECURITY HIGHLIGHT</div>
+      <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Securing Power Transmission Users Against Advanced Threat Vectors</h4>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
+        Inaugurated by the Hon'ble Minister of Energy, Government of Karnataka, our turnkey implementation of the Zero Trust Network Architecture secures corporate and operational network users across KPTCL. By replacing vulnerable legacy VPNs with identity-verified Least Privilege Access, users connect directly to approved utility applications without exposing internal network IP subnets to the broader internet.
+      </p>
+    </div>
+
+    <SpecGrid 
+      title="Core Zero Trust Capabilities" 
+      items={[
+        "Granular micro-segmentation preventing lateral threat movement across power subnets",
+        "Zscaler Internet Access (ZIA) continuous inspection of outbound SSL/TLS web traffic",
+        "Zscaler Private Access (ZPA) establishing broker-mediated, encrypted user-to-application sessions",
+        "Centralized policy enforcement tied to active corporate directory and biometric MFA",
+        "Automated threat telemetry ingestion into the central Energy Department SOC/NOC",
+        "Comprehensive compliance reporting satisfying NCIIPC and CERT-In critical infrastructure mandates"
+      ]} 
+    />
+  </DashboardLayout>
+);
+
+// 11. Web Enabled Software Development & Deployment by using AI & ML
+const AIMLSoftware = () => (
+  <DashboardLayout 
+    currentId="ai-ml-software"
+    title="Web Enabled Software Development & Deployment by using AI & ML" 
+    tag="AI & ENTERPRISE WEB" 
+    image={homeItInfraImg}
+    rightTitle="Intelligent Web Portals & Predictive Machine Learning"
+    rightSubtitle="Custom high-availability enterprise web applications, real-time power analytics, and deep learning neural pipelines built to optimize energy management, decision-making, and consumer operations."
+    specs={[
+      { label: 'Portal Stacks', value: 'High-Concurrency React, Node.js & Cloud Microservices' },
+      { label: 'AI/ML Engines', value: 'Predictive Load Forecasting & Anomaly Computer Vision' },
+      { label: 'Database Architecture', value: 'Distributed High-Throughput Time-Series & Relational' },
+      { label: 'Security Standard', value: 'OWASP Top 10 Hardened & CERT-In Compliant' }
+    ]}
+  >
+    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '40px' }}>
+      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>AI-DRIVEN DECISION SUPPORT</div>
+      <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Intelligent Power Requirement Decision-Making System</h4>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
+        Vishvin engineers scalable, web-enabled digital systems tailored for state utility dispatchers and executives. From custom decision-making portals that model state-wide power requirements to automated computer vision models that scan field inspection logs, our software platforms transform raw electrical datasets into predictive, automated operational intelligence.
+      </p>
+    </div>
+
+    <SpecGrid 
+      title="Key Software & Machine Learning Modules" 
+      items={[
+        "Real-time power requirement forecasting models analyzing seasonal and hourly demand swings",
+        "Interactive executive dashboards with dynamic geospatial heatmaps of grid substations",
+        "Computer vision image analysis detecting equipment wear, hotspots, and insulator fractures",
+        "Automated digital workflow engines for departmental approvals and compliance sign-offs",
+        "RESTful API gateways linking enterprise web portals with SCADA and legacy MDMS backends",
+        "End-to-end containerized CI/CD pipelines ensuring high availability and zero-downtime upgrades"
+      ]} 
+    />
+  </DashboardLayout>
+);
+
+// 12. Work Force Management System (WFMS)
+const WFMS = () => (
+  <DashboardLayout 
+    currentId="wfms"
+    title="Work Force Management System (WFMS)" 
+    tag="WORKFORCE MOBILITY" 
+    image={meterInstallationImg}
+    rightTitle="Intelligent Dispatch, Mobile Field Auditing & SLA Verification"
+    rightSubtitle="End-to-end mobile and cloud platform automating field crew scheduling, live GPS roster tracking, digital work permits, and on-site maintenance verification for utility engineers and linemen."
+    specs={[
+      { label: 'App Architecture', value: 'Offline-First Android & iOS Native / Hybrid' },
+      { label: 'Geo-Tracking', value: 'Precision GPS Tracking & Geo-Fenced Task Check-In' },
+      { label: 'Dispatch Model', value: 'Skill & Proximity-Based Automated Task Allocation' },
+      { label: 'Integration', value: 'Customer Care Center (CCC) & Billing RMS Bi-Directional' }
+    ]}
+  >
+    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '40px' }}>
+      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>FIELD OPERATIONS EXCELLENCE</div>
+      <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Digitizing Ground Operations Across Urban & Rural Feeder Networks</h4>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
+        Field crew efficiency directly determines utility customer satisfaction and outage duration. Vishvin's Work Force Management System (WFMS) pairs a centralized web dispatch control console with an intuitive, offline-capable mobile app for field engineers. Linemen receive automated breakdown tickets, navigate to site coordinates, log safety checklist compliance, and capture timestamped geo-tagged photographic proof of completion.
+      </p>
+    </div>
+
+    <SpecGrid 
+      title="WFMS Functional Modules" 
+      items={[
+        "Automated ticket routing assigning breakdown tickets to nearest qualified lineman squads",
+        "Geo-fenced attendance and task check-in preventing proxy logging or unverified site visits",
+        "Digital Permit-to-Work (PTW) workflows ensuring mandatory safety checklist completion before live-line work",
+        "Offline synchronization ensuring field data capture in remote substations without cellular signal",
+        "Integrated inventory tracking for logging replaced conductors, insulators, and metering hardware",
+        "Real-time supervisor dashboards monitoring open work orders, average resolution times, and team SLAs"
+      ]} 
+    />
+  </DashboardLayout>
+);
+
+// 13. Cyber Crime Police Station (CCPS)
+const CCPS = () => (
+  <DashboardLayout 
+    currentId="ccps"
+    title="Cyber Crime Police Station (CCPS)" 
+    tag="DIGITAL FORENSICS" 
+    image={datacenterImg}
+    rightTitle="Turnkey Forensic Labs & Law Enforcement Cyber Infrastructure"
+    rightSubtitle="High-assurance digital forensics lab integration, evidence management systems, secure forensic extraction workstations, and cyber threat investigation infrastructure for police departments and investigating agencies."
+    specs={[
+      { label: 'Compliance Standard', value: 'IT Act 2000 & Indian Evidence Act Digital Admissibility' },
+      { label: 'Lab Setup', value: 'Forensic Hardware, Write Blockers & Faraday Isolation' },
+      { label: 'Extraction Scope', value: 'Mobile Devices, Solid-State Drives, Cloud & Network Telemetry' },
+      { label: 'Chain of Custody', value: 'Tamper-Evident SHA-256 Hashed Evidence Management' }
+    ]}
+  >
+    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '40px' }}>
+      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>LAW ENFORCEMENT CYBER INFRASTRUCTURE</div>
+      <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Empowering Law Enforcement with Modern Cyber Forensic Labs</h4>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
+        Investigating advanced financial frauds, cyber intrusions, and digital crimes requires specialized, forensically sound technology environments. Vishvin delivers turnkey Cyber Crime Police Station (CCPS) installations—from dedicated hardware write-blocking stations, forensic extraction towers, and mobile decoders, to secure evidence storage repositories ensuring full chain-of-custody compliance admissible in court.
+      </p>
+    </div>
+
+    <SpecGrid 
+      title="CCPS Technical Scope & Capabilities" 
+      items={[
+        "Turnkey setup of hardened cyber investigation workstations equipped with forensic suites",
+        "Hardware write-blockers ensuring bit-stream disk imaging without altering target evidence",
+        "Mobile forensics extraction kits decoding encrypted apps, SMS, GPS logs, and deleted media",
+        "Chain-of-custody software logging evidence handover, hashing, and examiner activity logs",
+        "Secure isolated malware analysis sandboxes running offline threat emulation",
+        "Specialized training workshops and SOP manuals for investigating officers on digital cyber evidence"
+      ]} 
+    />
+  </DashboardLayout>
+);
+
+// 14. RNA Software (Resilient Network Architecture)
+const RNASoftware = () => (
+  <DashboardLayout 
+    currentId="rna-software"
+    title="RNA software (Resilient Network Architecture)" 
+    tag="OT NETWORK DEFENSE" 
+    image={homeItInfraImg}
+    rightTitle="Network Resilience Monitoring Across 1,474 Electrical Substations"
+    rightSubtitle="State-wide network resilience monitoring and automated configuration software actively securing and hardening Operational Technology (OT) networks across 1,474 electrical substations of KPTCL."
+    specs={[
+      { label: 'Substation Scale', value: '1,474 Electrical Substations Across Karnataka' },
+      { label: 'Primary Client', value: 'KPTCL (Karnataka Power Transmission Corp. Ltd.)' },
+      { label: 'Ring Redundancy', value: 'Sub-Second Ethernet Ring Failover Protocols (MRP/RSTP)' },
+      { label: 'OT Defense', value: 'Port-Level 802.1X MAC Lockdown & Industrial VLANs' }
+    ]}
+  >
+    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '40px' }}>
+      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>CRITICAL OT INFRASTRUCTURE HARDENING</div>
+      <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Mission-Critical OT Network Resilience for Karnataka Power Grid</h4>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
+        Awarded by KPTCL, this state-wide project deploys Resilient Network Architecture across 1,474 electrical substations. The RNA Software monitors communication rings, switch health, and SCADA telemetry corridors. It prevents single-point network collapses, enforces strict industrial VLAN segmentation, and locks down switch ports against rogue intrusions—ensuring uninterrupted high-voltage grid transmission across the state.
+      </p>
+    </div>
+
+    <SpecGrid 
+      title="RNA Software Core Functions" 
+      items={[
+        "Centralized topological visualizer mapping all 1,474 substation communication rings in real-time",
+        "Sub-second link redundancy failover monitoring preventing communication dropouts during physical line cuts",
+        "Automated switch configuration backup and golden-configuration rollback triggers",
+        "Port-security management alerting on unauthorized device connections or anomalous IP spoofing",
+        "Industrial VLAN isolation separating SCADA telemetry, protection relays, and surveillance traffic",
+        "Live optical telemetry monitoring measuring signal attenuation, frame jitter, and packet loss"
+      ]} 
+    />
+  </DashboardLayout>
+);
+
 const ServiceDetail = () => {
   const { serviceId } = useParams();
 
@@ -874,16 +1065,25 @@ const ServiceDetail = () => {
   }, [serviceId]);
 
   switch (serviceId) {
+    // 9 Primary Ordered Services
     case 'soc-noc': return <SOCNOC />;
-    case 'smart-poles': return <SmartPoles />;
-    case 'ami': return <AMI />;
-    case 'amr': return <AMR />;
-    case 'metering-billing': return <MeteringBilling />;
+    case 'zero-trust': return <ZeroTrust />;
+    case 'ai-ml-software': return <AIMLSoftware />;
     case 'drone': return <Drone />;
-    case 'it-infra': return <ITInfra />;
     case 'digital-library': return <DigitalLibrary />;
-    case 'vms': return <VMS />;
     case 'meter-installation': return <MeterInstallation />;
+    case 'wfms': return <WFMS />;
+    case 'ccps': return <CCPS />;
+    case 'rna-software': return <RNASoftware />;
+
+    // Backward-Compatible Aliases
+    case 'it-infra': return <RNASoftware />;
+    case 'smart-poles': return <AIMLSoftware />;
+    case 'metering-billing': return <MeterInstallation />;
+    case 'vms': return <WFMS />;
+    case 'ami': return <MeterInstallation />;
+    case 'amr': return <MeterInstallation />;
+
     default:
       return (
         <DashboardLayout title="Coming Soon" tag="TBD" image={datacenterImg}>

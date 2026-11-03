@@ -37,32 +37,76 @@ export default function About() {
 
   const utilityProjects = [
     {
+      id: 'soc-noc',
+      badge: 'CEA 2026 COMPLIANCE FRAMEWORK',
+      title: 'IT & OT Security Operations Center (SOC) for Energy Department',
+      client: 'State Load Dispatch Centres (SLDCs) / Energy Department',
+      desc: 'Proposing converged 24x7 Security & Network Operations Centres (SOC-NOC) aligning with CEA Cyber Security in Power Sector Regulations 2026 and NLDC Model BoQ (Annexure-II) under PSDF grants. Delivers Class-I Make in India cyber defense (≥50% indigenous content) with domestic OEM Shieldworkz.',
+      highlights: ['CEA 2026 Mandate Alignment', '24x7 ISD & 6-Hour CSIRT Reporting', 'NLDC Model BoQ & PSDF Grants']
+    },
+    {
+      id: 'zero-trust',
       badge: 'COMPLETED & INAUGURATED',
-      title: 'Zero Trust Network Architecture for KPTCL',
+      title: 'Zero Trust Cyber Security System (Zscaler)',
       client: 'Karnataka Power Transmission Corporation Limited (KPTCL)',
       desc: 'Turnkey work award and successful implementation of Zero Trust Network Architecture for securing the internet users of KPTCL across Karnataka. The landmark cybersecurity deployment was officially inaugurated by the Hon\'ble Minister of Energy, Government of Karnataka.',
       highlights: ['Zero Trust Identity & Access', 'Perimeter & Internet Security', 'Ministerial Inauguration']
     },
     {
+      id: 'ai-ml-software',
+      badge: 'DECISION SUPPORT AI',
+      title: 'Web Enabled Software Development & Deployment by using AI & ML',
+      client: 'Power Utilities & Energy Governance',
+      desc: 'Engineered high-availability web-enabled software systems, automated workflow approval platforms, and machine-learning energy demand-forecasting models for state utility operational planning.',
+      highlights: ['Predictive Load Analytics', 'AI Computer Vision Modules', 'High-Concurrency Cloud Portals']
+    },
+    {
+      id: 'drone',
+      badge: 'AERIAL SURVEY CONTRACT',
+      title: 'Drone Based Services – Aerial Inspection & Analysis',
+      client: 'Karnataka Neeravari Nigam Limited (KNNL) & KPTCL',
+      desc: 'High-resolution aerial scanning, LiDAR mapping, thermal defect detection, and automated AI image analysis across EHV transmission corridors, powerlines, and comprehensive drone inspections of the Bhadra Dam.',
+      highlights: ['UAS/Drone Dam Modeling', 'EHV Transmission Line Scans', 'AI Defect Detection']
+    },
+    {
+      id: 'digital-library',
+      badge: 'ENTERPRISE KMS',
+      title: 'Digital Library Solutions',
+      client: 'Department of Public Libraries, Government of Karnataka',
+      desc: 'Turnkey cloud-hosted enterprise repository platforms and digital infrastructure supplying public library networks across Karnataka with full-text search, OCR indexing, and secure access management.',
+      highlights: ['State-Wide Library IT Supply', 'Granular Full-Text Indexing', 'Multi-Format Digital Archiving']
+    },
+    {
+      id: 'meter-installation',
+      badge: 'UTILITY MIGRATION',
+      title: 'Supply & Replacement of EM Meters to ES Meters',
+      client: 'HESCOM & GESCOM, Karnataka',
+      desc: 'Mass turnkey field migration and replacement of electromechanical (EM) induction meters with electrostatic (ES) static electronic meters, including on-site calibration, optical validation, and consumer indexing.',
+      highlights: ['Static Meter Retrofits', 'Feeder & Consumer Calibration', 'Revenue Leakage Elimination']
+    },
+    {
+      id: 'wfms',
+      badge: 'FIELD MOBILITY PLATFORM',
+      title: 'Work Force Management System (WFMS)',
+      client: 'Power Distribution Companies (ESCOMs)',
+      desc: 'Mobile workforce management platform delivering automated ticket dispatching, live GPS roster tracking, digital Permit-to-Work (PTW) safety sign-offs, and field maintenance audit verification for utility engineers.',
+      highlights: ['Geo-Fenced Lineman Dispatch', 'Offline Remote Sync', 'Digital Safety Checklists']
+    },
+    {
+      id: 'ccps',
+      badge: 'DIGITAL FORENSICS',
+      title: 'Cyber Crime Police Station (CCPS)',
+      client: 'State Law Enforcement & Police Authorities',
+      desc: 'Turnkey digital forensics lab setup, write-blocked forensic extraction workstations, mobile decoding suites, and tamper-evident evidence management systems compliant with the IT Act 2000.',
+      highlights: ['Hardened Forensic Lab Setup', 'Chain-of-Custody Integrity', 'Digital Evidence Preservation']
+    },
+    {
+      id: 'rna-software',
       badge: 'ACTIVE CONTRACT / IN PROGRESS',
-      title: 'Resilient Network Architecture Across 1,474 Substations',
+      title: 'RNA software (Resilient Network Architecture)',
       client: 'KPTCL, Government of Karnataka',
-      desc: 'Awarded state-wide contract for the implementation of Resilient Network Architecture across 1,474 electrical substations of KPTCL. The project is actively in progress to secure and harden the entire Operational Technology (OT) infrastructure of KPTCL.',
-      highlights: ['1,474 Electrical Substations', 'OT Infrastructure Defense', 'Secured Industrial Cabling']
-    },
-    {
-      badge: 'CEA 2026 COMPLIANCE FRAMEWORK',
-      title: 'Next-Gen Indigenous IT-OT SOC & NOC for SLDCs',
-      client: 'State Load Dispatch Centres (SLDCs) / Power Utilities',
-      desc: 'Proposing converged 24x7 Security & Network Operations Centres (SOC-NOC) aligning with CEA Cyber Security in Power Sector Regulations 2026 and NLDC Model BoQ (Annexure-II) under PSDF grants. Delivers Class-I Make in India cyber defense (≥50% indigenous content) with domestic OEM Shieldworkz.',
-      highlights: ['CEA 2026 Mandate Alignment', '24x7 ISD & 6-Hour CSIRT Reporting', 'NLDC Model BoQ & PSDF Grants']
-    },
-    {
-      badge: 'STATEWIDE INFRASTRUCTURE',
-      title: 'Customer Care Centres & Multi-Town FMS',
-      client: 'BESCOM, GESCOM, CESCOM, MESCOM',
-      desc: 'Deployment and commissioning of mission-critical Customer Care Centre IT infrastructure for BESCOM and GESCOM, backed by continuous Facility Management Services (FMS) across RAPDRP, Non-RAPDRP, and IPDS towns for Karnataka electricity distribution companies.',
-      highlights: ['Call Centre IT Integration', 'Multi-District FMS Operations', 'SLA-Driven Field Support']
+      desc: 'Awarded state-wide contract for the implementation of Resilient Network Architecture and specialized monitoring software across 1,474 electrical substations of KPTCL to secure and harden the entire OT infrastructure.',
+      highlights: ['1,474 Electrical Substations', 'OT Ring Redundancy Defense', 'Secured Industrial Cabling']
     }
   ];
 
@@ -263,12 +307,18 @@ export default function About() {
                   </p>
                 </div>
 
-                <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '16px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                  {proj.highlights.map((h, hIdx) => (
-                    <span key={hIdx} style={{ fontSize: '11.5px', color: 'var(--text-sub-dark)', background: 'rgba(255,255,255,0.05)', padding: '4px 8px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.08)', fontFamily: "'JetBrains Mono', monospace" }}>
-                      • {h}
-                    </span>
-                  ))}
+                <div>
+                  <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '16px', marginBottom: '16px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                    {proj.highlights.map((h, hIdx) => (
+                      <span key={hIdx} style={{ fontSize: '11.5px', color: 'var(--text-sub-dark)', background: 'rgba(255,255,255,0.05)', padding: '4px 8px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.08)', fontFamily: "'JetBrains Mono', monospace" }}>
+                        • {h}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link to={`/services/${proj.id}`} className="btn-corp-outline-light" style={{ width: '100%', justifyContent: 'center', fontSize: '12px', padding: '10px 16px' }}>
+                    View Architecture Scope <ArrowRight size={13} />
+                  </Link>
                 </div>
               </div>
             ))}
