@@ -104,10 +104,10 @@ export default function Home() {
     },
     {
       id: 'ccps',
-      title: 'Cyber Crime Police Station (CCPS)',
+      title: 'Cyber Crime Police Station (CCPS) Application',
       desc: (
         <>
-          Turnkey digital forensics lab setup and law enforcement cyber investigation environments. Providing <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>hardware write-blocked extraction stations, mobile device decoders, tamper-evident evidence repositories</strong>, and standardized chain-of-custody tracking systems compliant with the IT Act 2000 and Indian Evidence Act.
+          Streamlining innocent victim cyber fraud resolution workflows for Bangalore District Police in line with Karnataka Police IT standards. Features <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>automated WhatsApp complaint intake, high-speed bank Excel parsing (10k+ rows in &lt; 5 mins), intelligent data matching, automated FIR drafting</strong>, and bank/court notice dispatch on secure police infrastructure.
         </>
       ),
       bg: datacenterImg
@@ -117,7 +117,7 @@ export default function Home() {
       title: 'RNA software (Resilient Network Architecture)',
       desc: (
         <>
-          Specialized network resilience monitoring and automated configuration software actively deployed to secure and harden <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Operational Technology (OT) networks across 1,474 electrical substations of KPTCL</strong>. Delivers sub-second Ethernet ring failover, port-level MAC defense, and industrial VLAN isolation for zero-downtime grid telemetry.
+          Specialized network resilience monitoring and automated configuration software actively deployed to secure and harden <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Operational Technology (OT) networks across electrical substations of KPTCL</strong>. Delivers sub-second Ethernet ring failover, port-level MAC defense, and industrial VLAN isolation for zero-downtime grid telemetry.
         </>
       ),
       bg: homeItInfraImg
@@ -192,24 +192,6 @@ export default function Home() {
           opacity: 1,
           transform: 'translateY(0)',
         }}>
-          {/* Formal Executive Status Badge */}
-          <div style={{
-            display: 'inline-flex', alignItems: 'center',
-            background: 'rgba(255, 255, 255, 0.08)',
-            border: '1px solid rgba(255, 255, 255, 0.22)',
-            padding: '8px 22px', borderRadius: '9999px', marginBottom: '28px',
-            backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)'
-          }}>
-            <span style={{
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontSize: '13px', fontWeight: 700, letterSpacing: '0.12em',
-              color: '#ffffff', textTransform: 'uppercase'
-            }}>
-              SECURE CRITICAL INFRASTRUCTURE
-            </span>
-          </div>
-
           {/* Grand Heading */}
           <h1 style={{
             fontSize: 'clamp(36px, 4.8vw, 58px)', fontWeight: 800, letterSpacing: '-0.025em', lineHeight: 1.2,
@@ -233,17 +215,15 @@ export default function Home() {
           <div
             className="hero-subtitle"
             style={{
-              fontSize: 'clamp(11px, 1.05vw, 15px)',
+              fontSize: 'clamp(14px, 1.2vw, 16.5px)',
               fontWeight: 500,
-              letterSpacing: '0.02em',
-              color: '#ffffff',
+              letterSpacing: '0.01em',
+              color: 'rgba(255, 255, 255, 0.92)',
               width: '100%',
-              maxWidth: '1200px',
+              maxWidth: '1100px',
               margin: '0 auto 36px',
-              lineHeight: 1.6,
-              fontFamily: "'Inter', sans-serif",
+              lineHeight: 1.65,
               textAlign: 'center',
-              whiteSpace: 'nowrap',
               textShadow: '0 2px 10px rgba(0, 0, 0, 0.75)',
             }}
           >

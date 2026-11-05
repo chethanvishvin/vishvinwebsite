@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -14,17 +14,20 @@ import Gallery from './pages/Gallery';
 import ServiceDetail from './pages/ServiceDetail';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 
-// Scroll to top helper on route change
+// Disable default browser scroll restoration on history navigation
+if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
+
+// Scroll to top helper on route change - instant jump before paint
 function ScrollToTop() {
   const { pathname } = useLocation();
 
-  useEffect(() => {
-    // Force immediate jump to top, overriding CSS smooth scroll that conflicts with snapping
-    document.documentElement.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    setTimeout(() => {
-      document.documentElement.style.scrollBehavior = '';
-    }, 50);
+  useLayoutEffect(() => {
+    // Instant reset to top before browser paints the screen
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   }, [pathname]);
 
   return null;
@@ -36,6 +39,24 @@ function App() {
     // Show intro on initial page load / session
     return true;
   });
+
+  // Smooth scroll handler for in-page hash links (e.g. #vacancies, #services)
+  useEffect(() => {
+    const handleAnchorClick = (e) => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href');
+      if (href && href.length > 1) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    };
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
 
   // Scroll reveal observer on route change
   useEffect(() => {

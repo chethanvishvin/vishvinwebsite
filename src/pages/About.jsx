@@ -100,63 +100,60 @@ export default function About() {
     <div className="about-page">
 
       {/* ════ 1. HERO: COMPANY OVERVIEW & IDENTITY ════ */}
-      <section className="about-hero">
-        <div className="wrap" style={{ width: '100%' }}>
-          <div className="about-hero-grid">
-            <div className="reveal">
-              <div className="kicker" style={{ marginBottom: '14px' }}>
-                COMPANY OVERVIEW
-              </div>
-              <h1 className="page-hero-title">
-                Engineering Resilient <br />
-                <span style={{ color: 'var(--accent-blue)' }}>Critical Infrastructure.</span>
-              </h1>
-              <p className="page-hero-desc" style={{ maxWidth: '560px', marginBottom: '28px' }}>
-                Vishvin Technologies is a premier IT infrastructure, enterprise software, and cybersecurity solutions provider specializing in Power Utilities and Mission-Critical Infrastructure — delivering converged IT-OT SOC/NOC, smart grid automation, and resilient network architectures.
-              </p>
+      <section className="dark-cinema-hero">
+        {/* Full-Bleed Atmospheric Backdrop Image */}
+        <img
+          src={itInfraImg}
+          alt="Vishvin Systems Integration Lab"
+          className="dark-cinema-backdrop"
+        />
 
-              {/* Four Pillar Quick Metrics */}
-              <div className="about-hero-meta-grid">
-                <div className="about-meta-col">
-                  <span className="about-meta-val">2017</span>
-                  <span className="about-meta-lbl">Established</span>
-                </div>
-                <div className="about-meta-col">
-                  <span className="about-meta-val">Bengaluru</span>
-                  <span className="about-meta-lbl">HQ & Labs</span>
-                </div>
-                <div className="about-meta-col">
-                  <span className="about-meta-val">500+</span>
-                  <span className="about-meta-lbl">Specialists</span>
-                </div>
-                <div className="about-meta-col">
-                  <span className="about-meta-val">CMMI L3</span>
-                  <span className="about-meta-lbl">ISO Certified</span>
-                </div>
-              </div>
+        {/* Cinematic Vignette Overlay */}
+        <div className="dark-cinema-overlay" aria-hidden="true" />
+        <div className="dark-cinema-grid" aria-hidden="true" />
+        <div className="dark-cinema-glow-blue" aria-hidden="true" />
+        <div className="dark-cinema-glow-cyan" aria-hidden="true" />
 
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <Link to="/services" className="btn-corp-primary">
-                  Our Capabilities <ArrowRight size={14} />
-                </Link>
-                <Link to="/contact" className="btn-corp-outline">
-                  Contact Leadership <ArrowRight size={14} />
-                </Link>
+        {/* Central Commanding Content */}
+        <div className="dark-cinema-container">
+          <div className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <h1 className="dark-cinema-title">
+              Engineering Resilient <br />
+              <span className="dark-cinema-title-gradient">Critical Infrastructure.</span>
+            </h1>
+
+            <p className="dark-cinema-desc">
+              Vishvin Technologies delivers mission-critical IT infrastructure, converged IT-OT SOC/NOC, smart grid automation, and zero-trust cybersecurity for power utilities, state load dispatch centers, and large enterprises.
+            </p>
+
+            {/* 4-Pillar Glass HUD Telemetry Cards */}
+            <div className="dark-cinema-hud-grid">
+              <div className="dark-cinema-hud-card">
+                <div className="dark-cinema-hud-val">2017</div>
+                <div className="dark-cinema-hud-lbl">Established</div>
+              </div>
+              <div className="dark-cinema-hud-card">
+                <div className="dark-cinema-hud-val">Bengaluru</div>
+                <div className="dark-cinema-hud-lbl">HQ & Labs</div>
+              </div>
+              <div className="dark-cinema-hud-card">
+                <div className="dark-cinema-hud-val">500+</div>
+                <div className="dark-cinema-hud-lbl">Specialists</div>
+              </div>
+              <div className="dark-cinema-hud-card">
+                <div className="dark-cinema-hud-val">CMMI L3</div>
+                <div className="dark-cinema-hud-lbl">ISO 9001:2015</div>
               </div>
             </div>
 
-            <div className="reveal-stagger about-hero-img-wrap">
-              <div className="about-hero-img-frame">
-                <img
-                  src={itInfraImg}
-                  alt="Vishvin Systems & SCADA Telemetry Rack Integration"
-                  loading="eager"
-                />
-                <div className="about-hero-caption">
-                  <span>SYSTEMS INTEGRATION & OT LAB</span>
-                  <span>BENGALURU HQ</span>
-                </div>
-              </div>
+            {/* Actions */}
+            <div className="dark-cinema-actions">
+              <Link to="/services" className="btn-corp-primary">
+                Our Capabilities <ArrowRight size={15} />
+              </Link>
+              <Link to="/contact" className="btn-corp-outline-light">
+                Contact Leadership
+              </Link>
             </div>
           </div>
         </div>
@@ -173,7 +170,7 @@ export default function About() {
               <h2 className="sec-title" style={{ fontSize: 'clamp(28px, 3.2vw, 40px)', marginBottom: '18px' }}>
                 Built to deliver reliable infrastructure where downtime is not an option.
               </h2>
-              <p className="sec-desc" style={{ marginBottom: '32px' }}>
+              <p className="sec-desc" style={{ marginBottom: '32px', textAlign: 'justify', textJustify: 'inter-word' }}>
                 Public utilities and enterprise data networks operate under zero-tolerance conditions. Vishvin pairs field-tested hardware with certified engineering workflows to deploy robust, compliant, and scalable technology architectures.
               </p>
               <Link to="/services" className="btn-corp-outline" style={{ display: 'inline-flex' }}>
@@ -206,7 +203,7 @@ export default function About() {
             <h2 className="sec-title">
               Corporate Operating Principles
             </h2>
-            <p className="sec-desc" style={{ margin: '0 auto' }}>
+            <p className="sec-desc" style={{ margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word' }}>
               The engineering discipline and governance standards guiding our field deployments and institutional relationships.
             </p>
           </div>
@@ -236,7 +233,7 @@ export default function About() {
             <h2 className="sec-title">
               Steered by Technical Vision & Prudent Governance
             </h2>
-            <p className="sec-desc" style={{ margin: '0 auto' }}>
+            <p className="sec-desc" style={{ margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word' }}>
               Guiding technical strategy, capital governance, and long-term utility impact nationwide.
             </p>
           </div>
@@ -284,7 +281,7 @@ export default function About() {
             <h2 className="sec-title">
               Enterprise Technology Partners
             </h2>
-            <p className="sec-desc" style={{ margin: '0 auto' }}>
+            <p className="sec-desc" style={{ margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word' }}>
               We integrate proven, enterprise-grade hardware and software stacks from the world's leading technology brands.
             </p>
           </div>
@@ -302,15 +299,17 @@ export default function About() {
       {/* ════ 7. EXECUTIVE CTA BANNER ════ */}
       <section className="about-cta-banner">
         <div className="wrap">
-          <div className="about-cta-inner reveal">
-            <div className="about-cta-copy">
-              <h2>Modernize your utility and enterprise infrastructure.</h2>
-              <p>
+          <div className="about-cta-inner reveal" style={{ maxWidth: '760px', margin: '0 auto', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div className="about-cta-copy" style={{ textAlign: 'center', marginBottom: '28px' }}>
+              <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 38px)', fontWeight: 800, color: '#ffffff', lineHeight: 1.25, letterSpacing: '-0.02em', marginBottom: '14px' }}>
+                Modernize your utility and enterprise infrastructure.
+              </h2>
+              <p style={{ fontSize: '15px', color: '#cbd5e1', maxWidth: '640px', margin: '0 auto', lineHeight: 1.75, textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center' }}>
                 Connect with our technical leads in Bengaluru to discuss deployment scopes, state utility compliance, or turnkey integration services.
               </p>
             </div>
 
-            <div className="about-cta-actions">
+            <div className="about-cta-actions" style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/services" className="btn-corp-primary">
                 Explore Our Services <ArrowRight size={14} />
               </Link>

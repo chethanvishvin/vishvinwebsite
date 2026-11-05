@@ -32,50 +32,60 @@ export default function Career() {
     <div style={{ background: 'var(--bg-primary)' }}>
 
       {/* ════ HERO ════ */}
-      <section style={{ 
-        background: 'var(--bg-primary)', 
-        overflow: 'hidden', 
-        minHeight: 'calc(100vh - 82px)',
-        height: 'calc(100vh - 82px)',
-        maxHeight: '940px',
-        display: 'flex',
-        alignItems: 'center',
-        padding: 'clamp(20px, 3vh, 40px) 0',
-        boxSizing: 'border-box'
-      }}>
-        <div className="wrap" style={{ width: '100%' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '48px', alignItems: 'center' }}>
-            <div className="reveal">
-              <div className="kicker" style={{ marginBottom: '14px' }}>
-                CAREERS AT VISHVIN
+      <section className="dark-cinema-hero">
+        {/* Full-Bleed Atmospheric Backdrop Image */}
+        <img
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+          alt="Vishvin Engineering Workplace"
+          className="dark-cinema-backdrop"
+        />
+
+        {/* Cinematic Vignette Overlay */}
+        <div className="dark-cinema-overlay" aria-hidden="true" />
+        <div className="dark-cinema-grid" aria-hidden="true" />
+        <div className="dark-cinema-glow-blue" aria-hidden="true" />
+        <div className="dark-cinema-glow-cyan" aria-hidden="true" />
+
+        {/* Central Commanding Content */}
+        <div className="dark-cinema-container">
+          <div className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <h1 className="dark-cinema-title">
+              Build The Future of <br />
+              <span className="dark-cinema-title-gradient">Critical Infrastructure.</span>
+            </h1>
+
+            <p className="dark-cinema-desc">
+              Join multidisciplinary teams solving real-world challenges across power grid automation, SLDC cybersecurity, smart telemetry, and autonomous aerial inspection platforms.
+            </p>
+
+            {/* 4-Pillar Glass Highlights Strip */}
+            <div className="dark-cinema-caps-strip">
+              <div className="dark-cinema-cap-item">
+                <Zap size={18} />
+                <span>State-Scale Grid Projects</span>
               </div>
-              <h1 className="page-hero-title">
-                Build Your Future <br/><span style={{ color: 'var(--accent-blue)' }}>With Us.</span>
-              </h1>
-              <p className="page-hero-desc" style={{ maxWidth: '520px', marginBottom: '32px' }}>
-                Bring your talent to collaborative utility projects, cloud systems integrations, mission-critical OT cybersecurity, and precision flight controller engineering.
-              </p>
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <a href="#vacancies" className="btn-corp-primary">
-                  View Open Roles <ArrowRight size={14} />
-                </a>
-                <Link to="/apply" className="btn-corp-outline">
-                  Submit Application <ArrowRight size={14} />
-                </Link>
+              <div className="dark-cinema-cap-item">
+                <Rocket size={18} />
+                <span>Rapid Engineering Growth</span>
+              </div>
+              <div className="dark-cinema-cap-item">
+                <Users size={18} />
+                <span>Bengaluru Innovation Hub</span>
+              </div>
+              <div className="dark-cinema-cap-item">
+                <ShieldCheck size={18} />
+                <span>Mission-Critical Impact</span>
               </div>
             </div>
-            <div className="reveal-stagger" style={{ display: 'flex', justifyContent: 'center' }}>
-              <img 
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" 
-                alt="Tech Workplace" 
-                style={{ 
-                  borderRadius: '16px', 
-                  width: '100%', 
-                  maxHeight: 'min(380px, 44vh)', 
-                  objectFit: 'cover', 
-                  boxShadow: 'var(--shadow-lg)' 
-                }} 
-              />
+
+            {/* Actions */}
+            <div className="dark-cinema-actions">
+              <a href="#vacancies" className="btn-corp-primary">
+                View Open Roles <ArrowRight size={15} />
+              </a>
+              <Link to="/apply" className="btn-corp-outline-light">
+                Submit General Application
+              </Link>
             </div>
           </div>
         </div>
@@ -99,7 +109,7 @@ export default function Career() {
             <h2 className="sec-title">
               Choose Your Track
             </h2>
-            <p className="sec-desc" style={{ margin: '0 auto' }}>
+            <p className="sec-desc" style={{ margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word' }}>
               Select a specialized pathway tailored to your expertise and professional aspirations.
             </p>
           </div>
@@ -111,10 +121,10 @@ export default function Career() {
                   <img src={p.bg} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div style={{ padding: '32px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '12px', fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>{p.tag}</div>
+                  <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '12px', fontWeight: 600 }}>{p.tag}</div>
                   <div style={{ color: 'var(--accent-blue)', marginBottom: '12px' }}>{React.cloneElement(p.icon, { strokeWidth: 1.5, size: 30 })}</div>
                   <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>{p.title}</h3>
-                  <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '20px', flex: 1 }}>{p.desc}</p>
+                  <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '20px', flex: 1, textAlign: 'justify', textJustify: 'inter-word' }}>{p.desc}</p>
                   <div>
                     <Link to={`/apply?type=${p.type}`} className="btn-corp-outline" style={{ display: 'inline-flex' }}>
                       Explore Roles <ArrowRight size={14} />
@@ -137,7 +147,7 @@ export default function Career() {
             <h2 className="sec-title">
               Current Opportunities
             </h2>
-            <p className="sec-desc" style={{ margin: '0 auto' }}>
+            <p className="sec-desc" style={{ margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word' }}>
               Join our active technical squads advancing state-wide infrastructure in Bengaluru.
             </p>
           </div>
@@ -157,13 +167,13 @@ export default function Career() {
                       <div key={job.id} className="reveal-stagger corp-card" style={{ padding: '36px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
                         <div style={{ flex: 1, minWidth: '300px' }}>
                           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '18px' }}>
-                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: "'JetBrains Mono', monospace" }}>
+                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                               <Folder size={12} /> {job.department}
                             </span>
-                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: "'JetBrains Mono', monospace" }}>
+                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                               <MapPin size={12} /> {job.location}
                             </span>
-                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--accent-blue)', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>
+                            <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--accent-blue)', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
                               <Zap size={12} /> {PATHWAY_LABEL[job.pathway]}
                             </span>
                           </div>
@@ -190,7 +200,7 @@ export default function Career() {
                         >
                           Previous
                         </button>
-                        <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.05em', fontFamily: "'JetBrains Mono', monospace" }}>
+                        <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.05em' }}>
                           Page {currentPage} of {totalPages}
                         </div>
                         <button
@@ -221,7 +231,7 @@ export default function Career() {
             <h2 style={{ fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-inverse)', marginBottom: '12px' }}>
               Perks & Benefits
             </h2>
-            <p style={{ fontSize: '16px', color: 'var(--text-muted-dark)', fontWeight: 400, maxWidth: '640px', margin: '0 auto', lineHeight: 1.7 }}>
+            <p style={{ fontSize: '16px', color: 'var(--text-muted-dark)', fontWeight: 400, maxWidth: '640px', margin: '0 auto', lineHeight: 1.7, textAlign: 'justify', textJustify: 'inter-word' }}>
               Engineering excellence backed by stable enterprise contracts and industry recognition.
             </p>
           </div>
@@ -267,7 +277,7 @@ export default function Career() {
                   </div>
                 </div>
                 <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '10px', letterSpacing: '-0.01em', color: '#fff', lineHeight: 1.35 }}>{b.title}</h3>
-                <p style={{ fontSize: '14px', color: 'var(--text-muted-dark)', lineHeight: 1.65, margin: 0, fontWeight: 400 }}>{b.desc}</p>
+                <p style={{ fontSize: '14px', color: 'var(--text-muted-dark)', lineHeight: 1.65, margin: 0, fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word' }}>{b.desc}</p>
               </div>
             ))}
           </div>

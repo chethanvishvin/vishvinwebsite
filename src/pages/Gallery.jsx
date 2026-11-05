@@ -1,188 +1,525 @@
-import { useState, useEffect } from 'react';
-import { Calendar, Camera, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import fallbackImg from '../assets/datacenter-server.jpg';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
+import { 
+  Calendar, 
+  Camera, 
+  ChevronLeft, 
+  ChevronRight, 
+  X, 
+  ArrowRight, 
+  MapPin, 
+  Building2, 
+  ShieldCheck, 
+  Sparkles, 
+  Layers, 
+  Award,
+  CheckCircle2,
+  ExternalLink
+} from 'lucide-react';
+import './Gallery.css';
 
-const DEFAULT_GALLERY = [
+// Authentic Assets
+import aboutBannerImg from '../assets/about-hero-banner.jpg';
+import certifiedBgImg from '../assets/certified-bg.jpg';
+import datacenterServerImg from '../assets/datacenter-server.jpg';
+import aboutWhyImg from '../assets/about-why-graphic.jpg';
+
+import droneDamImg from '../assets/services/drone-dam.jpg';
+import droneGeospatialImg from '../assets/services/drone-geospatial.jpg';
+import droneAiDamImg from '../assets/services/drone-ai-dam.jpg';
+import dronePowerlineImg from '../assets/services/drone-powerline.jpg';
+import droneWindmillImg from '../assets/services/drone-windmill.jpg';
+import droneSolarImg from '../assets/services/drone-solar.jpg';
+
+import meterInstallationImg from '../assets/services/meter-installation.jpg';
+import amiBlueImg from '../assets/services/ami-blue.jpg';
+import amiDiagramImg from '../assets/services/ami-diagram.jpg';
+
+import digitalLibraryImg from '../assets/services/digital-library-new.jpg';
+import itInfraImg from '../assets/services/it-infra.jpg';
+import homeItInfraImg from '../assets/services/home-it-infra.jpg';
+import vmsImg from '../assets/services/vms.jpg';
+import smartPolesImg from '../assets/services/smart-poles-new-1.jpg';
+import cloudIotImg from '../assets/services/home-cloud-iot.jpg';
+import networkRackImg from '../assets/services/network-integration-rack.jpg';
+
+const SHOWCASE_ITEMS = [
   {
     id: 'g-ztna',
-    title: 'Zero Trust Network Architecture Inauguration (KPTCL)',
-    category: 'Project',
+    title: 'Zero Trust Cyber Security System (Zscaler) Inauguration',
+    badge: 'Ministerial Inauguration',
+    category: 'Ministerial & Public Events',
+    client: 'Karnataka Power Transmission Corporation Limited (KPTCL)',
+    location: 'Bengaluru, Karnataka',
     date: 'Aug 2024',
-    img: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
-    desc: 'Implementation of Zero Trust Network Architecture for KPTCL internet users, officially inaugurated by the Hon\'ble Minister of Energy, Government of Karnataka.',
-    images: [
-      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80'
-    ]
+    desc: 'Statewide turnkey implementation of Zero Trust Network Architecture (ZTNA) securing internet access and OT endpoints across KPTCL. The landmark cybersecurity deployment was officially inaugurated by the Hon\'ble Minister of Energy, Government of Karnataka.',
+    images: [datacenterServerImg, itInfraImg, homeItInfraImg],
+    tags: ['Zscaler ZTNA', 'KPTCL HQ', 'Ministerial Event', 'Cyber Defense']
   },
   {
     id: 'g-substations',
-    title: 'Resilient Network Architecture Across 1,474 Substations',
-    category: 'Project',
+    title: 'Resilient Network Architecture Across Electrical Substations',
+    badge: 'Statewide OT Defense',
+    category: 'Utility & Grid Deployments',
+    client: 'KPTCL (State Transmission Utility)',
+    location: 'Substations Across Karnataka',
     date: 'Jul 2026',
-    img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
-    desc: 'Contract awarded for the implementation of Resilient Network Architecture across 1,474 substations of KPTCL to secure the entire OT infrastructure.',
-    images: [
-      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80'
-    ]
+    desc: 'Contract implementation of specialized Resilient Network Architecture (RNA) software and industrial ring redundancy defense actively hardening, monitoring, and securing the entire OT infrastructure across electrical substations.',
+    images: [cloudIotImg, datacenterServerImg, networkRackImg],
+    tags: ['OT Network Defense', 'Substations', 'Ring Redundancy', 'SCADA Hardening']
   },
   {
-    id: 'g1',
-    title: 'ISO 27001 Certification Achieved',
-    category: 'Achievement',
+    id: 'g-bhadra',
+    title: 'Bhadra Dam Aerial Inspection & 3D LiDAR Digital Twin',
+    badge: 'UAS Photogrammetry',
+    category: 'Drone & Aerial Survey',
+    client: 'Karnataka Neeravari Nigam Limited (KNNL)',
+    location: 'Bhadra Dam, Karnataka',
+    date: 'Sep 2026',
+    desc: 'Comprehensive UAS drone diagnostic inspection combining sub-centimeter visual photogrammetry, thermal defect scans, and LiDAR elevation modeling. Delivered 3D digital twins and volumetric sedimentation analysis for dam structural integrity.',
+    images: [droneDamImg, droneGeospatialImg, droneAiDamImg],
+    tags: ['Dam Safety Survey', 'KNNL', 'LiDAR 3D Mesh', 'Thermal Imaging']
+  },
+  {
+    id: 'g-powerlines',
+    title: 'EHV Transmission Line Aerial Scans & AI Defect Analysis',
+    badge: 'Transmission Diagnostics',
+    category: 'Drone & Aerial Survey',
+    client: 'State Power Utilities (KPTCL & ESCOMs)',
+    location: 'Western Ghats & Southern Corridors',
+    date: 'Jun 2026',
+    desc: 'Autonomous long-range drone sweeps across Extra High Voltage (EHV) 220kV and 400kV transmission corridors. Machine learning modules identified insulator crack anomalies, conductor sag, and dangerous right-of-way canopy encroachments.',
+    images: [dronePowerlineImg, droneWindmillImg, droneSolarImg],
+    tags: ['400kV EHV Lines', 'Insulator Inspection', 'Vegetation Clearance', 'AI Vision']
+  },
+  {
+    id: 'g-meters',
+    title: 'Mass Smart Meter Migration (EM to ES Static Retrofits)',
+    badge: 'Metering Modernization',
+    category: 'Utility & Grid Deployments',
+    client: 'HESCOM & GESCOM, Karnataka',
+    location: 'Hubballi & Kalaburagi Circles',
+    date: 'Apr 2026',
+    desc: 'Turnkey field migration and replacement of electromechanical (EM) induction meters with electrostatic (ES) static smart electronic meters. Full optical calibration, consumer indexing, and AMR/AMI telemetry integration to eliminate commercial losses.',
+    images: [meterInstallationImg, amiBlueImg, amiDiagramImg],
+    tags: ['Static Electronic Meters', 'HESCOM / GESCOM', 'AMR/AMI', 'Optical Calibration']
+  },
+  {
+    id: 'g-ccps',
+    title: 'Cyber Crime Police Station (CCPS) Application Review',
+    badge: 'Police IT & Forensics',
+    category: 'Ministerial & Public Events',
+    client: 'Bangalore District Police',
+    location: 'Police Commissionerate, Bengaluru',
+    date: 'Oct 2026',
+    desc: 'Operational review and deployment presentation of the specialized CCPS cyber fraud platform aligned with Karnataka Police IT standards. Features automated WhatsApp victim complaint intake, high-speed bank Excel parsing (10k+ rows in <5 min), and Section 91 CrPC notice dispatch.',
+    images: [vmsImg, datacenterServerImg, homeItInfraImg],
+    tags: ['Bangalore Police IT', 'WhatsApp Intake', 'Automated FIR', 'Section 91 CrPC']
+  },
+  {
+    id: 'g-iso',
+    title: 'ISO 27001:2022 & CMMI Level 3 Appraisal Ceremony',
+    badge: 'Accreditation Milestone',
+    category: 'Certifications & Standards',
+    client: 'Institutional Accreditation Bodies',
+    location: 'Corporate Headquarters, Bengaluru',
     date: 'Jan 2026',
-    img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-    desc: 'Audit successfully concluded under cybersecurity and data integrity framework standards.',
-    images: [
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80'
-    ]
+    desc: 'Concluded comprehensive ISO 27001 Information Security Management audit and CMMI Level 3 process maturity appraisal, reaffirming Vishvin\'s defense-grade quality management, sovereign data protection, and high-maturity delivery frameworks.',
+    images: [certifiedBgImg, aboutBannerImg, datacenterServerImg],
+    tags: ['ISO 27001:2022', 'CMMI Level 3', 'Quality Assurance', 'InfoSec Compliance']
   },
   {
-    id: 'g2',
-    title: 'Smart Grid AMI Launch Event',
-    category: 'Event',
-    date: 'Mar 2026',
-    img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-    desc: 'Officiated deployment of automated telemetry modules across regional hubs.',
-    images: [
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80'
-    ]
+    id: 'g-library',
+    title: 'Statewide Digital Public Library Infrastructure Handover',
+    badge: 'Public Sector Digitization',
+    category: 'Utility & Grid Deployments',
+    client: 'Dept of Public Libraries, Govt of Karnataka',
+    location: 'Central Library, Bengaluru',
+    date: 'Feb 2026',
+    desc: 'Commissioning of cloud-hosted digital library software platforms, optical character recognition (OCR) indexing, and high-speed book digitizers across public library networks, providing seamless digital access to citizens statewide.',
+    images: [digitalLibraryImg, itInfraImg, homeItInfraImg],
+    tags: ['Public Libraries IT', 'Digital Archiving', 'Cloud KMS', 'Govt of Karnataka']
   },
   {
-    id: 'g3',
-    title: 'Best Tech Partner Award',
-    category: 'Achievement',
+    id: 'g-conclave',
+    title: 'National Power Utility Cyber Conclave & OEM Technology Day',
+    badge: 'Industry Summit',
+    category: 'Ministerial & Public Events',
+    client: 'State Power Utilities & Technology Alliance',
+    location: 'BIEC Convention Centre, Bengaluru',
     date: 'May 2026',
-    img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
-    desc: 'Recognized for excellent service performance in scaling infrastructure assets.',
-    images: [
-      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80'
-    ]
+    desc: 'Executive symposium presenting converged SLDC SOC-NOC architectures, CEA Cyber Security in Power Sector Regulations 2026 compliance pathways, and Make-in-India OT protection hardware in collaboration with leading OEM partners.',
+    images: [aboutWhyImg, smartPolesImg, datacenterServerImg],
+    tags: ['CEA 2026 Mandate', 'SLDC SOC Demo', 'OEM Technology Day', 'Energy Tech']
+  }
+];
+
+const UPCOMING_EVENTS = [
+  {
+    month: 'NOV',
+    day: '24',
+    year: '2026',
+    category: 'GLOBAL FORUM',
+    title: 'India Smart Utility Week (ISUW 2026)',
+    location: 'Pragati Maidan, New Delhi',
+    desc: 'Presenting technical frameworks on OT Zero Trust and Resilient Network Architecture across state-wide electrical substations and smart metering infrastructure.',
+    tag: 'Technical Keynote'
+  },
+  {
+    month: 'DEC',
+    day: '15',
+    year: '2026',
+    category: 'CYBER SUMMIT',
+    title: 'Power Grid Cyber Resilience Summit',
+    location: 'BIEC, Bengaluru',
+    desc: 'Demonstration workshop on SLDC 24x7 Security Operations Center (SOC) workflows, automated 6-hour CSIRT reporting, and CEA 2026 power sector compliance.',
+    tag: 'Live SOC Demo'
+  },
+  {
+    month: 'JAN',
+    day: '18',
+    year: '2027',
+    category: 'AERIAL ROBOTICS',
+    title: 'National Aerial Robotics & Infrastructure Conclave',
+    location: 'HICC, Hyderabad',
+    desc: 'Showcasing AI-driven multi-spectral drone photogrammetry and sub-centimeter digital twins for critical water dams and power transmission line assets.',
+    tag: 'UAS Innovation'
   }
 ];
 
 export default function Gallery() {
-  const [gallery, setGallery] = useState([]);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [activeImgIdx, setActiveImgIdx] = useState(0);
 
-  useEffect(() => {
-    const stored = localStorage.getItem('company_gallery');
-    if (stored) {
-      setGallery(JSON.parse(stored));
-    } else {
-      localStorage.setItem('company_gallery', JSON.stringify(DEFAULT_GALLERY));
-      setGallery(DEFAULT_GALLERY);
+  // Lightbox keyboard navigation
+  const handleKeyDown = useCallback((e) => {
+    if (!selectedEvent) return;
+    if (e.key === 'Escape') {
+      setSelectedEvent(null);
+    } else if (e.key === 'ArrowLeft') {
+      setActiveImgIdx(prev => (prev === 0 ? selectedEvent.images.length - 1 : prev - 1));
+    } else if (e.key === 'ArrowRight') {
+      setActiveImgIdx(prev => (prev === selectedEvent.images.length - 1 ? 0 : prev + 1));
     }
-  }, []);
+  }, [selectedEvent]);
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handleKeyDown]);
+
+  // Lock body scroll when modal is active
+  useEffect(() => {
+    if (selectedEvent) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedEvent]);
 
   return (
-    <div style={{ background: 'var(--bg-secondary)', minHeight: 'calc(100vh - 82px)', padding: '50px 0 80px', boxSizing: 'border-box' }}>
-      <div className="wrap">
-        <div className="reveal" style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
-            VISUAL HIGHLIGHTS & MILESTONES
-          </div>
-          <h1 className="page-hero-title" style={{ marginBottom: '16px' }}>
-            Gallery & <span style={{ color: 'var(--accent-blue)' }}>Events.</span>
-          </h1>
-          <p className="page-hero-desc" style={{ maxWidth: '640px', margin: '0 auto' }}>
-            Visual records of our state utility projects, ministerial inaugurations, certification milestones, and corporate achievements.
-          </p>
-        </div>
+    <div className="gallery-page">
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px' }}>
-          {gallery.map((item, i) => (
-            <div 
-              key={item.id} 
-              onClick={() => { setSelectedEvent(item); setActiveImgIdx(0); }}
-              className="reveal-stagger corp-card"
-              style={{ cursor: 'pointer', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
-            >
-              <div style={{ position: 'relative', height: '230px' }}>
-                <img 
-                  src={item.img} 
-                  alt={item.title} 
-                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                />
-                {item.images && item.images.length > 1 && (
-                  <div style={{ position: 'absolute', top: '14px', right: '14px', background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)', border: '1px solid rgba(255,255,255,0.2)', padding: '4px 10px', borderRadius: '20px', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: '6px', color: '#fff', fontFamily: "'JetBrains Mono', monospace" }}>
-                    <Camera size={13} strokeWidth={1.5} /> {item.images.length} photos
-                  </div>
-                )}
+      {/* ════ 1. CINEMATIC HERO ════ */}
+      <section className="dark-cinema-hero">
+        <img
+          src={aboutBannerImg}
+          alt="Vishvin Corporate Gallery & Events"
+          className="dark-cinema-backdrop"
+        />
+
+        <div className="dark-cinema-overlay" aria-hidden="true" />
+        <div className="dark-cinema-grid" aria-hidden="true" />
+        <div className="dark-cinema-glow-blue" aria-hidden="true" />
+        <div className="dark-cinema-glow-cyan" aria-hidden="true" />
+
+        <div className="dark-cinema-container">
+          <div className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <h1 className="dark-cinema-title">
+              Corporate Milestones & <br />
+              <span className="dark-cinema-title-gradient">Field Deployments.</span>
+            </h1>
+
+            <p className="dark-cinema-desc">
+              Visual records of our state utility rollouts, ministerial project inaugurations, advanced drone diagnostics, and sovereign engineering milestones across Karnataka and India.
+            </p>
+
+            {/* 4-Item HUD Telemetry Grid */}
+            <div className="gallery-hero-meta">
+              <div className="gallery-meta-card">
+                <div className="gallery-meta-val">15+</div>
+                <div className="gallery-meta-lbl">Years Delivery</div>
               </div>
-              <div style={{ padding: '28px 28px 32px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                <div style={{ fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '10px', fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>{item.category}</div>
-                <h3 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>{item.title}</h3>
-                {item.desc && (
-                  <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '16px', flex: 1 }}>{item.desc}</p>
-                )}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '12px', fontWeight: 500, fontFamily: "'JetBrains Mono', monospace", borderTop: '1px solid var(--border-light)', paddingTop: '14px', marginTop: 'auto' }}>
-                  <Calendar size={13} strokeWidth={1.5} /> {item.date}
-                </div>
+              <div className="gallery-meta-card">
+                <div className="gallery-meta-val">Statewide</div>
+                <div className="gallery-meta-lbl">Grid Deployments</div>
+              </div>
+              <div className="gallery-meta-card">
+                <div className="gallery-meta-val">500+</div>
+                <div className="gallery-meta-lbl">Engineers & Staff</div>
+              </div>
+              <div className="gallery-meta-card">
+                <div className="gallery-meta-val">ISO & CMMI</div>
+                <div className="gallery-meta-lbl">Certified Quality</div>
               </div>
             </div>
-          ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* ── MODAL ── */}
+      {/* ════ 2. SHOWCASE GRID ════ */}
+      <section className="gallery-grid-section">
+        <div className="wrap">
+          <div className="gallery-cards-grid">
+            {SHOWCASE_ITEMS.map((item) => (
+              <div
+                key={item.id}
+                onClick={() => {
+                  setSelectedEvent(item);
+                  setActiveImgIdx(0);
+                }}
+                className="gallery-card reveal-stagger"
+              >
+                {/* Thumbnail Image Container */}
+                <div className="gallery-card-thumb-wrap">
+                  <img
+                    src={item.images[0]}
+                    alt={item.title}
+                    className="gallery-card-thumb"
+                  />
+                  <div className="gallery-card-badge-cat">
+                    {item.badge}
+                  </div>
+                  <div className="gallery-card-badge-photos">
+                    <Camera size={13} strokeWidth={2} />
+                    <span>{item.images.length} Photos</span>
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div className="gallery-card-body">
+                  <div className="gallery-card-meta-row">
+                    <span className="gallery-card-meta-item">
+                      <Building2 size={13} strokeWidth={2} />
+                      {item.client}
+                    </span>
+                    <span>•</span>
+                    <span>{item.location}</span>
+                  </div>
+
+                  <h3 className="gallery-card-title">
+                    {item.title}
+                  </h3>
+
+                  <p className="gallery-card-desc">
+                    {item.desc}
+                  </p>
+
+                  {/* Tags */}
+                  <div className="gallery-card-tags">
+                    {item.tags.map((t, tIdx) => (
+                      <span key={tIdx} className="gallery-card-tag">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Footer Meta */}
+                  <div className="gallery-card-footer">
+                    <div className="gallery-card-date">
+                      <Calendar size={13} strokeWidth={2} />
+                      <span>{item.date}</span>
+                    </div>
+                    <div className="gallery-card-action">
+                      <span>View Gallery</span>
+                      <ArrowRight size={13} strokeWidth={2.5} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ════ 4. UPCOMING EVENTS & CONCLAVES SECTION ════ */}
+      <section className="gallery-events-section">
+        <div className="wrap">
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-main)', marginBottom: '12px' }}>
+              Industry Conclaves & Symposia
+            </h2>
+            <p style={{ fontSize: '15.5px', color: 'var(--text-secondary)', maxWidth: '640px', margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center', lineHeight: 1.7 }}>
+              Connect with Vishvin's senior systems architects, grid defense engineers, and aerial robotics leads at upcoming power sector forums.
+            </p>
+          </div>
+
+          <div className="gallery-events-grid">
+            {UPCOMING_EVENTS.map((ev, i) => (
+              <div key={i} className="gallery-event-item reveal-stagger">
+                <div className="gallery-event-header">
+                  <div className="gallery-event-calendar-box">
+                    <span className="gallery-event-cal-month">{ev.month}</span>
+                    <span className="gallery-event-cal-day">{ev.day}</span>
+                  </div>
+                  <div>
+                    <div className="gallery-event-badge">{ev.category}</div>
+                    <h3 className="gallery-event-title">{ev.title}</h3>
+                  </div>
+                </div>
+
+                <p className="gallery-event-desc">
+                  {ev.desc}
+                </p>
+
+                <div className="gallery-event-meta">
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', color: 'var(--accent-blue)', fontWeight: 600 }}>
+                    <MapPin size={13} /> {ev.location}
+                  </span>
+                  <span>•</span>
+                  <span>{ev.tag}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ════ 5. EXECUTIVE CTA BANNER ════ */}
+      <section style={{ padding: '85px 0', background: '#050505', color: '#ffffff', borderTop: '1px solid #1a1a1a', textAlign: 'center' }}>
+        <div className="wrap">
+          <div style={{ maxWidth: '760px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }} className="reveal">
+            <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 38px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#ffffff', margin: '0 0 14px', lineHeight: 1.25 }}>
+              Partner With Our Engineering Division
+            </h2>
+            <p style={{ fontSize: '15px', color: '#cbd5e1', maxWidth: '640px', margin: '0 auto 28px', lineHeight: 1.75, textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center' }}>
+              From state utility smart grid rollouts and 24x7 SOC deployments to high-precision UAS drone diagnostics — explore collaboration scopes with our technical leadership.
+            </p>
+            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <Link to="/contact" className="btn-corp-primary">
+                Contact Systems Team <ArrowRight size={14} />
+              </Link>
+              <Link 
+                to="/services" 
+                style={{
+                  color: '#ffffff',
+                  border: '1px solid rgba(255, 255, 255, 0.45)',
+                  padding: '12px 24px',
+                  borderRadius: '10px',
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  transition: 'all 0.25s ease'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
+                  e.currentTarget.style.borderColor = '#ffffff';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.background = 'transparent';
+                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.45)';
+                }}
+              >
+                Explore All Services <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════ 6. INTERACTIVE LIGHTBOX MODAL ════ */}
       {selectedEvent && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          zIndex: 9999,
-          background: 'rgba(255, 255, 255, 0.95)',
-          backdropFilter: 'blur(10px)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '24px',
-        }} onClick={() => setSelectedEvent(null)}>
-          
-          <button onClick={() => setSelectedEvent(null)} className="btn btn-ghost" style={{ position: 'absolute', top: '24px', right: '24px', padding: '12px', borderRadius: '50%' }}>
-            <X size={24} />
-          </button>
+        <div 
+          className="gallery-modal-overlay"
+          onClick={() => setSelectedEvent(null)}
+        >
+          {/* Top Bar */}
+          <div className="gallery-modal-topbar" onClick={e => e.stopPropagation()}>
+            <div className="gallery-modal-title-group">
+              <h2>{selectedEvent.title}</h2>
+              <div className="gallery-modal-title-meta">
+                <span style={{ color: '#60a5fa', fontWeight: 600 }}>{selectedEvent.badge}</span>
+                <span>•</span>
+                <span>{selectedEvent.client}</span>
+                <span>•</span>
+                <span>{selectedEvent.location}</span>
+                <span>•</span>
+                <span>{selectedEvent.date}</span>
+              </div>
+            </div>
 
-          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', maxWidth: '1000px', height: '75vh' }} onClick={e => e.stopPropagation()}>
-            <img 
-              src={selectedEvent.images && selectedEvent.images.length > 0 ? selectedEvent.images[activeImgIdx] : selectedEvent.img}
-              alt={selectedEvent.title || 'Event photo'}
-              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackImg; }}
-              style={{ maxWidth: '90vw', maxHeight: '75vh', objectFit: 'contain', borderRadius: '12px', boxShadow: 'var(--shadow-xl)' }} 
+            <button
+              onClick={() => setSelectedEvent(null)}
+              className="gallery-modal-close-btn"
+              title="Close (Esc)"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          {/* Main Stage */}
+          <div className="gallery-modal-stage" onClick={e => e.stopPropagation()}>
+            <img
+              src={selectedEvent.images[activeImgIdx]}
+              alt={`${selectedEvent.title} - photo ${activeImgIdx + 1}`}
+              className="gallery-modal-img"
             />
 
-            {selectedEvent.images && selectedEvent.images.length > 1 && (
+            {selectedEvent.images.length > 1 && (
               <>
-                <button onClick={() => setActiveImgIdx(prev => (prev === 0 ? selectedEvent.images.length - 1 : prev - 1))}
-                  className="btn"
-                  style={{ position: 'absolute', left: '20px', background: 'var(--bg-primary)', padding: '16px', borderRadius: '50%', boxShadow: 'var(--shadow-lg)' }}
+                <button
+                  onClick={() => setActiveImgIdx(prev => (prev === 0 ? selectedEvent.images.length - 1 : prev - 1))}
+                  className="gallery-modal-nav-btn prev"
+                  title="Previous photo (Arrow Left)"
                 >
-                  <ChevronLeft size={24} />
+                  <ChevronLeft size={26} />
                 </button>
-                <button onClick={() => setActiveImgIdx(prev => (prev === selectedEvent.images.length - 1 ? 0 : prev + 1))}
-                  className="btn"
-                  style={{ position: 'absolute', right: '20px', background: 'var(--bg-primary)', padding: '16px', borderRadius: '50%', boxShadow: 'var(--shadow-lg)' }}
+
+                <button
+                  onClick={() => setActiveImgIdx(prev => (prev === selectedEvent.images.length - 1 ? 0 : prev + 1))}
+                  className="gallery-modal-nav-btn next"
+                  title="Next photo (Arrow Right)"
                 >
-                  <ChevronRight size={24} />
+                  <ChevronRight size={26} />
                 </button>
-                <div style={{ position: 'absolute', bottom: '-48px', background: 'var(--bg-secondary)', padding: '8px 16px', borderRadius: '20px', fontSize: '14px', fontWeight: 600, boxShadow: 'var(--shadow-sm)' }}>
-                  {activeImgIdx + 1} / {selectedEvent.images.length}
-                </div>
               </>
             )}
           </div>
+
+          {/* Bottom Bar: Caption, Counter & Thumbnails */}
+          <div className="gallery-modal-bottom" onClick={e => e.stopPropagation()}>
+            <p className="gallery-modal-caption">
+              {selectedEvent.desc}
+            </p>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <div className="gallery-modal-counter">
+                Photo {activeImgIdx + 1} of {selectedEvent.images.length}
+              </div>
+
+              {selectedEvent.images.length > 1 && (
+                <div className="gallery-modal-thumbs">
+                  {selectedEvent.images.map((imgSrc, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setActiveImgIdx(idx)}
+                      className={`gallery-modal-thumb-btn ${activeImgIdx === idx ? 'active' : ''}`}
+                    >
+                      <img src={imgSrc} alt={`Thumbnail ${idx + 1}`} />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
+
     </div>
   );
 }

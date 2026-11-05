@@ -116,13 +116,10 @@ export default function Apply() {
     <div style={{ background: 'var(--bg-secondary)', minHeight: 'calc(100vh - 82px)', padding: '50px 0 80px', boxSizing: 'border-box' }}>
       <div className="wrap">
         <div className="reveal" style={{ textAlign: 'center', marginBottom: '36px' }}>
-          <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
-            SUBMIT YOUR APPLICATION
-          </div>
           <h1 className="page-hero-title" style={{ marginBottom: '16px' }}>
             Start Your <span style={{ color: 'var(--accent-blue)' }}>Journey Here.</span>
           </h1>
-          <p className="page-hero-desc" style={{ maxWidth: '640px', margin: '0 auto' }}>
+          <p className="page-hero-desc" style={{ maxWidth: '640px', margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word' }}>
             Please complete the application form below. Submitting your details directly connects you with our operations and systems engineering leads.
           </p>
         </div>
@@ -130,11 +127,11 @@ export default function Apply() {
         <div className="reveal corp-card" style={{ padding: '44px 40px', maxWidth: '860px', margin: '0 auto' }}>
 
             <div style={{ marginBottom: '36px' }}>
-              <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '10px', fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>{formData.roleType.toUpperCase()} PATHWAY</div>
+              <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '10px', fontWeight: 600 }}>{formData.roleType.toUpperCase()} PATHWAY</div>
               <h2 style={{ fontSize: '26px', fontWeight: 800, marginBottom: '8px', color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
                 {jobTitle ? `Apply for ${jobTitle}` : 'Career Application Form'}
               </h2>
-              <p style={{ fontSize: '15px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6 }}>
+              <p style={{ fontSize: '15px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6, textAlign: 'justify', textJustify: 'inter-word' }}>
                 {jobTitle ? `You are applying for: ${jobTitle}.` : 'Complete the form below to register your profile in our technical recruitment talent pool.'}
               </p>
             </div>

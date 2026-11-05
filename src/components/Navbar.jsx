@@ -6,6 +6,13 @@ import textWhiteImg from '../assets/logo-slices/navbar-text-white.png';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Focus first link when drawer opens for accessibility
+  useEffect(() => {
+    if (mobileOpen) {
+      const firstLink = document.querySelector('.drawer-simple-nav a');
+      firstLink?.focus();
+    }
+  }, [mobileOpen]);
   const [scrolled, setScrolled] = useState(false);
   const [servicesAccordion, setServicesAccordion] = useState(false);
 
@@ -110,6 +117,7 @@ export default function Navbar() {
 
                 {/* Mobile Hamburger Button */}
                 <button
+                  type="button"
                   className="nav-mobile-btn"
                   onClick={() => setMobileOpen(true)}
                   aria-label="Open navigation menu"

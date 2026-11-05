@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useLayoutEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Activity, Shield, Zap, Server, Database, Layers, Target, CheckCircle2, Cpu, Globe, Check, Radio, Signal, Radar, Library, ShieldAlert, Wrench, ShieldCheck, Lock, AlertTriangle, Eye, Clock, Award, FileText } from 'lucide-react';
 
@@ -74,9 +74,6 @@ const DashboardLayout = ({ title, tag, image, video, children, rightTitle, right
 
         {/* Hero Title */}
         <div className="wrap" style={{ position: 'relative', zIndex: 5, paddingBottom: '70px', width: '100%' }}>
-          <div className="reveal kicker kicker-dark" style={{ marginBottom: '16px' }}>
-            {tag}
-          </div>
           <h1 className="reveal" style={{ fontSize: 'clamp(32px, 4.5vw, 56px)', fontWeight: 800, color: '#fff', lineHeight: 1.15, letterSpacing: '-0.02em', maxWidth: '920px', textShadow: '0 4px 24px rgba(0,0,0,0.8)' }}>
             {title}
           </h1>
@@ -102,7 +99,7 @@ const DashboardLayout = ({ title, tag, image, video, children, rightTitle, right
                     ...specs
                   ].map((s, idx) => (
                     <div key={idx} style={{ borderBottom: '1px solid var(--border-light)', paddingBottom: '12px' }}>
-                      <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-muted)', marginBottom: '4px', fontFamily: "'JetBrains Mono', monospace" }}>{s.label}</div>
+                      <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-muted)', marginBottom: '4px' }}>{s.label}</div>
                       <div style={{ fontSize: '13px', color: 'var(--text-main)', fontWeight: 500 }}>{s.value}</div>
                     </div>
                   ))}
@@ -125,7 +122,7 @@ const DashboardLayout = ({ title, tag, image, video, children, rightTitle, right
                 <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 38px)', fontWeight: 800, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
                   {rightTitle}
                 </h2>
-                <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: '820px', margin: 0, fontWeight: 400 }}>
+                <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.75, maxWidth: '820px', margin: 0, fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word' }}>
                   {rightSubtitle}
                 </p>
               </div>
@@ -140,14 +137,14 @@ const DashboardLayout = ({ title, tag, image, video, children, rightTitle, right
       </section>
 
       {/* ── BOTTOM NEXT SERVICE FOOTER ── */}
-      <section style={{ padding: '70px 0', background: '#050505', color: '#fff', borderTop: '1px solid #1a1a1a' }}>
+      <section style={{ padding: '60px 0', background: '#050505', color: '#ffffff', borderTop: '1px solid #1a1a1a' }}>
         <div className="wrap">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '28px' }}>
             <div>
-              <div className="kicker kicker-dark" style={{ marginBottom: '10px' }}>
-                NEXT SERVICE VERTICAL
+              <div style={{ fontSize: '12px', fontWeight: 600, color: '#38bdf8', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                Next Service Vertical
               </div>
-              <h3 style={{ fontSize: '24px', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
+              <h3 style={{ fontSize: 'clamp(20px, 2.4vw, 26px)', fontWeight: 800, letterSpacing: '-0.02em', margin: 0, color: '#ffffff' }}>
                 {nextService.name}
               </h3>
             </div>
@@ -168,7 +165,7 @@ const DashboardLayout = ({ title, tag, image, video, children, rightTitle, right
 
 const SpecGrid = ({ title, items }) => (
   <div className="corp-card" style={{ padding: '36px' }}>
-    <h4 style={{ margin: '0 0 20px', fontSize: '13px', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--text-main)', fontFamily: "'JetBrains Mono', monospace" }}>{title}</h4>
+    <h4 style={{ margin: '0 0 20px', fontSize: '13px', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 700, color: 'var(--text-main)' }}>{title}</h4>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
       {items.map((item, i) => (
         <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', padding: '14px', border: '1px solid var(--border-light)', borderRadius: '8px', background: 'var(--bg-secondary)' }}>
@@ -202,25 +199,92 @@ const SOCNOC = () => (
   >
     {/* 1. Regulatory Context Card */}
     <div className="corp-card" style={{ padding: '36px', marginBottom: '32px' }}>
-      <div className="kicker" style={{ marginBottom: '12px' }}>
-        STATUTORY MANDATE & REGULATORY CONTEXT
-      </div>
       <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '14px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
         Why Now: CEA Regulations 2026 & Power Sector Cyber-Resilience
       </h3>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, marginBottom: '16px' }}>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, marginBottom: '16px', textAlign: 'justify', textJustify: 'inter-word' }}>
         State Load Dispatch Centres (SLDCs) sit at the operational heart of India's power grid, responsible for real-time scheduling, frequency control, and inter-state power flow. As SLDCs digitize substations, control centres, SCADA, and RTU infrastructure, the attack surface widens exponentially. A single unprotected endpoint can expose trusted Operational Technology (OT) networks; a denial-of-service event can stall grid operations; malware can propagate silently across control systems if left unchecked.
       </p>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, margin: 0 }}>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, margin: 0, textAlign: 'justify', textJustify: 'inter-word' }}>
         The Central Electricity Authority (CEA) issued the <strong>Cyber Security in Power Sector Guidelines, 2021</strong>, now reinforced by the binding <strong>CEA (Cyber Security in Power Sector) Regulations, 2026</strong>, notified in the Gazette of India on 31 July 2026 (mandatory compliance enforceable from 1 April 2027). Vishvin Technologies proposes a unified, indigenous IT-OT Security Operations Centre (SOC) integrated with a Network Operations Centre (NOC) for SLDCs — transforming compliance into continuous operational resilience, eligible for grant funding through the <strong>Power System Development Fund (PSDF)</strong> under CERC Regulations, 2019.
       </p>
     </div>
 
-    {/* 2. 4-Stage SOC Functional Architecture */}
-    <div style={{ marginBottom: '32px' }}>
-      <div className="kicker" style={{ marginBottom: '8px' }}>
-        CONTINUOUS DEFENSE LIFECYCLE
+    {/* 2. Core SOC Technologies */}
+    <div style={{ marginBottom: '36px' }}>
+      <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
+        Core SOC Technologies
+      </h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+        {[
+          {
+            name: 'SIEM — Security Information and Event Management',
+            desc: 'Collects and correlates security logs and events from supported sources such as servers, endpoints, network devices, firewalls, and applications. SIEM capabilities help analysts identify unusual patterns, consolidate alerts, investigate events, and maintain a searchable record of security activity.',
+            keywords: ['Log Collection', 'Event Correlation', 'Alerting', 'Security Dashboards', 'Investigation'],
+            icon: <Database size={20} strokeWidth={1.5} />
+          },
+          {
+            name: 'SOAR — Security Orchestration, Automation and Response',
+            desc: 'Connects security tools and organizes repeatable response workflows. Where integrations and approved playbooks are available, SOAR can automate selected tasks such as enrichment, ticket creation, notifications, and defined response steps. Actions that could affect business systems should follow agreed approval and escalation rules.',
+            keywords: ['Workflow Automation', 'Tool Integration', 'Playbooks', 'Case Management', 'Response Coordination'],
+            icon: <Cpu size={20} strokeWidth={1.5} />
+          },
+          {
+            name: 'EDR / XDR — Endpoint / Extended Detection and Response',
+            desc: 'EDR monitors endpoint activity to help detect suspicious behavior and support investigation. XDR can correlate signals across multiple security layers, depending on the selected platform and integrations. These capabilities can help teams understand endpoint-related threats and coordinate containment when supported.',
+            keywords: ['Endpoint Monitoring', 'Behavioral Detection', 'Threat Investigation', 'Containment Support'],
+            icon: <ShieldAlert size={20} strokeWidth={1.5} />
+          },
+          {
+            name: 'NDR — Network Detection and Response',
+            desc: 'Analyzes network activity and traffic metadata to identify anomalies, suspicious communications, and potential intrusion patterns. NDR visibility depends on network architecture, sensor placement, data availability, and the selected solution.',
+            keywords: ['Network Visibility', 'Traffic Analysis', 'Anomaly Detection', 'Investigation'],
+            icon: <Activity size={20} strokeWidth={1.5} />
+          },
+          {
+            name: 'Threat Intelligence',
+            desc: 'Adds context to investigations using relevant threat indicators and intelligence, such as malicious IP addresses, domains, file hashes, and emerging threat information. Intelligence can help analysts assess alert relevance and prioritize investigation.',
+            keywords: ['Threat Feeds', 'Indicators of Compromise', 'Threat Context', 'Risk Prioritization'],
+            icon: <Target size={20} strokeWidth={1.5} />
+          },
+          {
+            name: 'Incident Response and Digital Forensics',
+            desc: 'Supports a structured process for assessing security incidents, preserving relevant evidence, coordinating containment, supporting recovery, and documenting lessons learned. The exact scope of forensic investigation and recovery support should be agreed before service commencement.',
+            keywords: ['Incident Triage', 'Investigation', 'Evidence Handling', 'Containment', 'Recovery Support', 'RCA'],
+            icon: <FileText size={20} strokeWidth={1.5} />
+          }
+        ].map((tech, idx) => (
+          <div key={idx} className="corp-card" style={{ padding: '30px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '8px', border: '1px solid var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-blue)', flexShrink: 0, background: 'var(--bg-secondary)', marginTop: '2px' }}>
+                {tech.icon}
+              </div>
+              <h4 style={{ fontSize: '17.5px', fontWeight: 700, margin: 0, color: 'var(--text-main)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>
+                {tech.name}
+              </h4>
+            </div>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '14.5px', lineHeight: 1.7, margin: 0, fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word', flex: 1 }}>
+              {tech.desc}
+            </p>
+            <div style={{ marginTop: 'auto', paddingTop: '14px', borderTop: '1px solid var(--border-light)' }}>
+              <div style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
+                Website Keywords:
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                {tech.keywords.map((kw, kidx) => (
+                  <span key={kidx} style={{ fontSize: '11.5px', fontWeight: 500, padding: '3px 9px', borderRadius: '4px', background: 'var(--bg-secondary)', color: 'var(--text-main)', border: '1px solid var(--border-light)' }}>
+                    {kw}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
+    </div>
+
+    {/* 3. 4-Stage SOC Functional Architecture */}
+    <div style={{ marginBottom: '32px' }}>
       <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
         SOC Functional Architecture
       </h4>
@@ -427,10 +491,10 @@ const SOCNOC = () => (
 
         <div style={{ background: 'var(--bg-secondary)', padding: '24px', borderRadius: '6px', border: '1px solid var(--border-light)' }}>
           <div style={{ fontSize: '12px', color: 'var(--accent-blue)', fontWeight: 600, marginBottom: '8px', textTransform: 'uppercase' }}>
-            1,474 KPTCL Substations OT Security
+            KPTCL Substations OT Security
           </div>
           <p style={{ color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>
-            Awarded contract for implementing Resilient Network Architecture across 1,474 substations of KPTCL, currently in progress to fortify the complete OT grid infrastructure.
+            Awarded contract for implementing Resilient Network Architecture across electrical substations of KPTCL, currently in progress to fortify the complete OT grid infrastructure.
           </p>
         </div>
 
@@ -985,35 +1049,121 @@ const WFMS = () => (
 const CCPS = () => (
   <DashboardLayout 
     currentId="ccps"
-    title="Cyber Crime Police Station (CCPS)" 
-    tag="DIGITAL FORENSICS" 
+    title="Cyber Crime Police Station (CCPS) Application" 
+    tag="CYBER FRAUD RESOLUTION" 
     image={datacenterImg}
-    rightTitle="Turnkey Forensic Labs & Law Enforcement Cyber Infrastructure"
-    rightSubtitle="High-assurance digital forensics lab integration, evidence management systems, secure forensic extraction workstations, and cyber threat investigation infrastructure for police departments and investigating agencies."
+    rightTitle="Automated Innocent Victim Resolution Platform for Bangalore District Police"
+    rightSubtitle="A specialized digital platform designed in line with the Bangalore District Police’s digitization objectives and Karnataka Police IT standards to streamline the innocent victim resolution workflow—from complaint intake through WhatsApp integration and Excel file processing to automated FIR generation and notice dispatch."
     specs={[
-      { label: 'Compliance Standard', value: 'IT Act 2000 & Indian Evidence Act Digital Admissibility' },
-      { label: 'Lab Setup', value: 'Forensic Hardware, Write Blockers & Faraday Isolation' },
-      { label: 'Extraction Scope', value: 'Mobile Devices, Solid-State Drives, Cloud & Network Telemetry' },
-      { label: 'Chain of Custody', value: 'Tamper-Evident SHA-256 Hashed Evidence Management' }
+      { label: 'Agency Mandate', value: 'Bangalore District Police & Karnataka State Police' },
+      { label: 'Compliance Standards', value: 'Karnataka Police IT Standards & CCTNS Integration' },
+      { label: 'Security & Encryption', value: 'AES-256 Encryption & Role-Based Access Control (RBAC)' },
+      { label: 'Performance SLA', value: '500+ Concurrent Complaints & 10k+ Excel Rows in 5 Mins' },
+      { label: 'Channel Integrations', value: 'WhatsApp Intake, Bank APIs & Judicial Channels' },
+      { label: 'Hosting Architecture', value: 'Secure Karnataka Police Infrastructure / On-Premises' }
     ]}
   >
-    <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '40px' }}>
-      <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>LAW ENFORCEMENT CYBER INFRASTRUCTURE</div>
-      <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Empowering Law Enforcement with Modern Cyber Forensic Labs</h4>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
-        Investigating advanced financial frauds, cyber intrusions, and digital crimes requires specialized, forensically sound technology environments. Vishvin delivers turnkey Cyber Crime Police Station (CCPS) installations—from dedicated hardware write-blocking stations, forensic extraction towers, and mobile decoders, to secure evidence storage repositories ensuring full chain-of-custody compliance admissible in court.
+    {/* 1. Overview & Purpose Card */}
+    <div className="corp-card" style={{ padding: '36px', marginBottom: '32px' }}>
+      <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '14px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
+        Overview & Purpose of the CCPS Application
+      </h3>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, marginBottom: '16px', textAlign: 'justify', textJustify: 'inter-word' }}>
+        This Software Requirements Specification (SRS) defines the functional and non-functional requirements for the <strong>Cyber Crime Police Station (CCPS) Application</strong>, developed in direct alignment with the Bangalore District Police’s digitization roadmap and Karnataka Police IT standards. The platform addresses the critical operational gap in handling innocent victim cases within cyber fraud investigations in Bangalore District.
+      </p>
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, margin: 0, textAlign: 'justify', textJustify: 'inter-word' }}>
+        The system transforms the current manual, fragmented process into an automated, victim-centric resolution system—streamlining complaint intake through automated WhatsApp workflows, multi-bank Excel transaction parsing, intelligent data matching, automated First Information Report (FIR) drafting, and automated notice dispatch to banks and judicial authorities.
       </p>
     </div>
 
+    {/* 2. Core Functional Modules Grid */}
+    <div style={{ marginBottom: '36px' }}>
+      <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
+        Core Functional Architecture
+      </h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+        {[
+          {
+            title: 'WhatsApp Complaint Intake & Victim Communication',
+            desc: 'Interactive automated WhatsApp intake channel allowing victims to log complaints seamlessly, submit evidentiary transaction details, and receive automated case milestone notifications and self-service status tracking.',
+            icon: <Globe size={20} strokeWidth={1.5} />
+          },
+          {
+            title: 'Bank Excel Processing & Intelligent Matching',
+            desc: 'High-speed parsing engine ingesting bank transaction spreadsheets to cross-match beneficiary accounts, IFSC codes, transaction reference numbers, and IP logs against known cyber fraud patterns.',
+            icon: <Database size={20} strokeWidth={1.5} />
+          },
+          {
+            title: 'Automated FIR Generation & CCTNS Integration',
+            desc: 'Automated drafting of First Information Reports (FIRs) populated with victim statements, fraud amounts, and statutory IPC/IT Act sections, integrated with the Crime and Criminal Tracking Network & Systems (CCTNS).',
+            icon: <FileText size={20} strokeWidth={1.5} />
+          },
+          {
+            title: 'Bank & Court Notice Dispatch Engine',
+            desc: 'Automated generation and formal digital dispatch of Section 91 CrPC notices to banking institutions, payment gateways, and judicial authorities for rapid account freezing and court proceedings.',
+            icon: <ShieldAlert size={20} strokeWidth={1.5} />
+          },
+          {
+            title: 'Role-Based Access Control (RBAC) & Security',
+            desc: 'Strict multi-tier permission matrix separating Investigating Officers (IOs), Station House Officers (SHOs), and supervisory police leadership with immutable, tamper-evident audit trails.',
+            icon: <Lock size={20} strokeWidth={1.5} />
+          },
+          {
+            title: 'IO Investigation Dashboard & Analytics',
+            desc: 'Centralized command console for investigating officers providing real-time case priority queues, document generation tools, suspect transaction path mapping, and compliance monitoring.',
+            icon: <Cpu size={20} strokeWidth={1.5} />
+          }
+        ].map((mod, idx) => (
+          <div key={idx} className="corp-card" style={{ padding: '28px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '8px', border: '1px solid var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-blue)', flexShrink: 0, background: 'var(--bg-secondary)', marginTop: '2px' }}>
+                {mod.icon}
+              </div>
+              <h4 style={{ fontSize: '17px', fontWeight: 700, margin: 0, color: 'var(--text-main)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>
+                {mod.title}
+              </h4>
+            </div>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.7, margin: 0, fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word' }}>
+              {mod.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* 3. Non-Functional Requirements & Performance Benchmarks */}
+    <div style={{ background: 'var(--bg-primary)', padding: '36px', borderRadius: '8px', border: '1px solid var(--border-light)', marginBottom: '36px' }}>
+      <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
+        Non-Functional Standards & Performance Benchmarks
+      </h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
+        {[
+          { label: 'Concurrent Capacity', val: '500+ Active Complaints', detail: 'Handles concurrent victim complaint workflows simultaneously without latency or session drops.' },
+          { label: 'Excel Parsing Speed', val: '10,000+ Rows in < 5 Mins', detail: 'High-performance batch ingestion engine parsing and validating complex multi-bank fraud spreadsheets.' },
+          { label: 'Security & Hosting', val: 'AES-256 & Police Infra', detail: 'Hosted on hardened police infrastructure with AES-256 encryption at rest and in transit.' },
+          { label: 'Inter-Agency Audits', val: 'Tamper-Evident Accountability', detail: 'Complete auditability between Bangalore CCPS, Karnataka Police HQ, banks, and judiciary.' }
+        ].map((item, idx) => (
+          <div key={idx} style={{ padding: '20px', background: 'var(--bg-secondary)', borderRadius: '8px', border: '1px solid var(--border-light)' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-blue)', marginBottom: '6px' }}>{item.label}</div>
+            <div style={{ fontSize: '17px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '8px', letterSpacing: '-0.01em' }}>{item.val}</div>
+            <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, textAlign: 'justify', textJustify: 'inter-word' }}>{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* 4. Technical Scope & Governance Matrix */}
     <SpecGrid 
-      title="CCPS Technical Scope & Capabilities" 
+      title="Implementation & Governance Deliverables" 
       items={[
-        "Turnkey setup of hardened cyber investigation workstations equipped with forensic suites",
-        "Hardware write-blockers ensuring bit-stream disk imaging without altering target evidence",
-        "Mobile forensics extraction kits decoding encrypted apps, SMS, GPS logs, and deleted media",
-        "Chain-of-custody software logging evidence handover, hashing, and examiner activity logs",
-        "Secure isolated malware analysis sandboxes running offline threat emulation",
-        "Specialized training workshops and SOP manuals for investigating officers on digital cyber evidence"
+        "End-to-end cyber fraud resolution workflows from WhatsApp complaint intake to formal notice dispatch",
+        "High-performance spreadsheet ingestion engine parsing 10,000+ bank transaction rows within 5 minutes",
+        "Automated First Information Report (FIR) generation pre-mapped to IPC and IT Act cybercrime sections",
+        "Section 91 CrPC notice dispatch system connecting police, financial intermediaries, and courts",
+        "Seamless integration with Crime and Criminal Tracking Network & Systems (CCTNS) databases",
+        "Multi-tier Role-Based Access Control (RBAC) with detailed audit logs compliant with Karnataka Police IT standards",
+        "Secure hosting architecture on dedicated police infrastructure with AES-256 encryption",
+        "Victim self-service tracking portal providing transparent, real-time case progression updates"
       ]} 
     />
   </DashboardLayout>
@@ -1026,10 +1176,10 @@ const RNASoftware = () => (
     title="RNA software (Resilient Network Architecture)" 
     tag="OT NETWORK DEFENSE" 
     image={homeItInfraImg}
-    rightTitle="Network Resilience Monitoring Across 1,474 Electrical Substations"
-    rightSubtitle="State-wide network resilience monitoring and automated configuration software actively securing and hardening Operational Technology (OT) networks across 1,474 electrical substations of KPTCL."
+    rightTitle="Network Resilience Monitoring Across Electrical Substations"
+    rightSubtitle="State-wide network resilience monitoring and automated configuration software actively securing and hardening Operational Technology (OT) networks across electrical substations of KPTCL."
     specs={[
-      { label: 'Substation Scale', value: '1,474 Electrical Substations Across Karnataka' },
+      { label: 'Substation Scale', value: 'Electrical Substations Across Karnataka' },
       { label: 'Primary Client', value: 'KPTCL (Karnataka Power Transmission Corp. Ltd.)' },
       { label: 'Ring Redundancy', value: 'Sub-Second Ethernet Ring Failover Protocols (MRP/RSTP)' },
       { label: 'OT Defense', value: 'Port-Level 802.1X MAC Lockdown & Industrial VLANs' }
@@ -1039,14 +1189,14 @@ const RNASoftware = () => (
       <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>CRITICAL OT INFRASTRUCTURE HARDENING</div>
       <h4 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Mission-Critical OT Network Resilience for Karnataka Power Grid</h4>
       <p style={{ color: 'var(--text-secondary)', fontSize: '15px', margin: 0, lineHeight: 1.8, fontWeight: 400 }}>
-        Awarded by KPTCL, this state-wide project deploys Resilient Network Architecture across 1,474 electrical substations. The RNA Software monitors communication rings, switch health, and SCADA telemetry corridors. It prevents single-point network collapses, enforces strict industrial VLAN segmentation, and locks down switch ports against rogue intrusions—ensuring uninterrupted high-voltage grid transmission across the state.
+        Awarded by KPTCL, this state-wide project deploys Resilient Network Architecture across electrical substations. The RNA Software monitors communication rings, switch health, and SCADA telemetry corridors. It prevents single-point network collapses, enforces strict industrial VLAN segmentation, and locks down switch ports against rogue intrusions—ensuring uninterrupted high-voltage grid transmission across the state.
       </p>
     </div>
 
     <SpecGrid 
       title="RNA Software Core Functions" 
       items={[
-        "Centralized topological visualizer mapping all 1,474 substation communication rings in real-time",
+        "Centralized topological visualizer mapping all substation communication rings in real-time",
         "Sub-second link redundancy failover monitoring preventing communication dropouts during physical line cuts",
         "Automated switch configuration backup and golden-configuration rollback triggers",
         "Port-security management alerting on unauthorized device connections or anomalous IP spoofing",
@@ -1060,8 +1210,10 @@ const RNASoftware = () => (
 const ServiceDetail = () => {
   const { serviceId } = useParams();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   }, [serviceId]);
 
   switch (serviceId) {

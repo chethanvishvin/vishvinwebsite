@@ -81,9 +81,6 @@ export default function PrivacyPolicy() {
           </div>
 
           <div className="reveal">
-            <div className="kicker" style={{ marginBottom: '12px' }}>
-              LEGAL & REGULATORY
-            </div>
             <h1 className="page-hero-title" style={{ marginBottom: '16px' }}>
               Privacy <span style={{ color: 'var(--accent-blue)' }}>Policy.</span>
             </h1>
@@ -126,7 +123,6 @@ export default function PrivacyPolicy() {
               <div className="corp-card" style={{ padding: '24px' }}>
                 <div style={{ 
                   fontSize: '12px', 
-                  fontFamily: "'JetBrains Mono', monospace", 
                   fontWeight: 700, 
                   letterSpacing: '0.1em', 
                   textTransform: 'uppercase', 
@@ -439,7 +435,7 @@ export default function PrivacyPolicy() {
                       <MapPin size={20} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '4px', fontFamily: "'JetBrains Mono', monospace" }}>
+                      <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '4px' }}>
                         Corporate Address
                       </div>
                       <div style={{ fontSize: '14px', color: 'var(--text-main)', lineHeight: 1.6, fontWeight: 500 }}>
@@ -456,7 +452,7 @@ export default function PrivacyPolicy() {
                         <Mail size={20} />
                       </div>
                       <div>
-                        <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '2px', fontFamily: "'JetBrains Mono', monospace" }}>
+                        <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '2px' }}>
                           Email Support
                         </div>
                         <a href="mailto:support@vishvin.com" style={{ fontSize: '14px', color: 'var(--accent-blue)', fontWeight: 600, textDecoration: 'none' }}>
@@ -470,7 +466,7 @@ export default function PrivacyPolicy() {
                         <Phone size={20} />
                       </div>
                       <div>
-                        <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '2px', fontFamily: "'JetBrains Mono', monospace" }}>
+                        <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: '2px' }}>
                           Telephone
                         </div>
                         <a href="tel:08035711232" style={{ fontSize: '14px', color: 'var(--text-main)', fontWeight: 600, textDecoration: 'none' }}>

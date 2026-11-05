@@ -79,15 +79,15 @@ const services = [
   { 
     id: 'ccps',
     icon: <ShieldAlert />, 
-    title: 'Cyber Crime Police Station (CCPS)',  
-    desc: 'Turnkey digital forensics lab integration, evidence management systems, secure forensic workstations, and cyber threat investigation infrastructure for law enforcement.',                  
-    tag: 'Digital Forensics',  
+    title: 'Cyber Crime Police Station (CCPS) Application',  
+    desc: 'Automated cyber fraud resolution platform for Bangalore District Police—featuring WhatsApp complaint intake, bank Excel parsing (10k+ rows in < 5 mins), automated FIR generation, and notice dispatch.',                  
+    tag: 'Cyber Fraud & Police IT',  
   },
   { 
     id: 'rna-software',
     icon: <Network />, 
     title: 'RNA software (Resilient Network Architecture)',  
-    desc: 'Specialized network resilience monitoring and configuration software actively securing and hardening Operational Technology (OT) networks across 1,474 electrical substations of KPTCL.',                  
+    desc: 'Specialized network resilience monitoring and configuration software actively securing and hardening Operational Technology (OT) networks across electrical substations of KPTCL.',                  
     tag: 'OT Network Defense',  
   },
 ];
@@ -176,10 +176,10 @@ const timeline = [
   },
   { 
     year: '2026', 
-    event: '1,474 Substations Resilient Network Architecture & UAS', 
+    event: 'Substations Resilient Network Architecture & UAS', 
     image: droneGeospatialImg,
     bulletPoints: [
-      'Awarded contract for implementing Resilient Network Architecture across 1,474 substations of KPTCL to secure the entire OT infrastructure of KPTCL.',
+      'Awarded contract for implementing Resilient Network Architecture across electrical substations of KPTCL to secure the entire OT infrastructure of KPTCL.',
       'Conducting comprehensive UAS/Drone-based inspections and data modeling for the Bhadra Dam (KNNL).',
       'Executing long-term hardware and network maintenance contracts.'
     ]
@@ -337,50 +337,60 @@ export default function Services() {
     <div style={{ background: 'var(--bg-primary)' }}>
 
       {/* ════ HERO ════ */}
-      <section style={{ 
-        background: 'var(--bg-primary)', 
-        overflow: 'hidden', 
-        minHeight: 'calc(100vh - 82px)',
-        height: 'calc(100vh - 82px)',
-        maxHeight: '940px',
-        display: 'flex',
-        alignItems: 'center',
-        padding: 'clamp(20px, 3vh, 40px) 0',
-        boxSizing: 'border-box'
-      }}>
-        <div className="wrap" style={{ width: '100%' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '48px', alignItems: 'center' }}>
-            <div className="reveal">
-              <div className="kicker" style={{ marginBottom: '14px' }}>
-                IT SERVICES & JOURNEY
+      <section className="dark-cinema-hero">
+        {/* Full-Bleed Atmospheric Backdrop Image */}
+        <img
+          src={servicesHeroImg}
+          alt="Technology & IT Services"
+          className="dark-cinema-backdrop"
+        />
+
+        {/* Cinematic Vignette Overlay */}
+        <div className="dark-cinema-overlay" aria-hidden="true" />
+        <div className="dark-cinema-grid" aria-hidden="true" />
+        <div className="dark-cinema-glow-blue" aria-hidden="true" />
+        <div className="dark-cinema-glow-cyan" aria-hidden="true" />
+
+        {/* Central Commanding Content */}
+        <div className="dark-cinema-container">
+          <div className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <h1 className="dark-cinema-title">
+              Mission-Critical Solutions & <br />
+              <span className="dark-cinema-title-gradient">Power Grid Engineering.</span>
+            </h1>
+
+            <p className="dark-cinema-desc">
+              From SLDC Security Operations Centers and zero-trust cybersecurity to smart telemetry, AI-driven software, and drone geospatial inspection — engineered for utility resilience where downtime is not an option.
+            </p>
+
+            {/* 4-Pillar Glass Capabilities Strip */}
+            <div className="dark-cinema-caps-strip">
+              <div className="dark-cinema-cap-item">
+                <ShieldCheck size={18} />
+                <span>Zero Trust Cyber Defense</span>
               </div>
-              <h1 className="page-hero-title">
-                Technology & <br/><span style={{ color: 'var(--accent-blue)' }}>IT Services.</span>
-              </h1>
-              <p className="page-hero-desc" style={{ maxWidth: '520px', marginBottom: '32px' }}>
-                Cost-effective, secure, and scalable enterprise applications, mobile solutions, drone diagnostics, and cybersecurity platforms — engineered to maximize mission-critical infrastructure assets.
-              </p>
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <Link to="/contact" className="btn-corp-primary">
-                  Get a Quote <ArrowRight size={14} />
-                </Link>
-                <Link to="/about" className="btn-corp-outline">
-                  About Us <ArrowRight size={14} />
-                </Link>
+              <div className="dark-cinema-cap-item">
+                <Cpu size={18} />
+                <span>IT/OT Converged SOC/NOC</span>
+              </div>
+              <div className="dark-cinema-cap-item">
+                <Radar size={18} />
+                <span>Autonomous Drone AI</span>
+              </div>
+              <div className="dark-cinema-cap-item">
+                <Network size={18} />
+                <span>Smart Metering Telemetry</span>
               </div>
             </div>
-            <div className="reveal-stagger" style={{ display: 'flex', justifyContent: 'center' }}>
-              <img 
-                src={servicesHeroImg} 
-                alt="Technology & IT Services" 
-                style={{ 
-                  borderRadius: '16px', 
-                  width: '100%', 
-                  maxHeight: 'min(380px, 44vh)', 
-                  objectFit: 'cover', 
-                  boxShadow: 'var(--shadow-lg)' 
-                }} 
-              />
+
+            {/* Actions */}
+            <div className="dark-cinema-actions">
+              <Link to="/contact" className="btn-corp-primary">
+                Get a Quote <ArrowRight size={15} />
+              </Link>
+              <Link to="/about" className="btn-corp-outline-light">
+                About Our Capabilities
+              </Link>
             </div>
           </div>
         </div>
@@ -921,13 +931,10 @@ export default function Services() {
       <section style={{ padding: '80px 0', background: 'var(--bg-dark)', color: 'var(--text-inverse)' }}>
         <div className="wrap">
           <div className="reveal" style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <div className="kicker kicker-dark" style={{ justifyContent: 'center', marginBottom: '12px' }}>
-              TECHNOLOGY PARTNERS
-            </div>
-            <h2 style={{ fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#ffffff', marginBottom: '12px' }}>
               Our Alliance Network
             </h2>
-            <p style={{ fontSize: '16px', color: 'var(--text-muted-dark)', fontWeight: 400, maxWidth: '640px', margin: '0 auto', lineHeight: 1.7 }}>
+            <p style={{ fontSize: '15.5px', color: '#cbd5e1', fontWeight: 400, maxWidth: '640px', margin: '0 auto', lineHeight: 1.7, textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center' }}>
               Authorized resellers and integrators for the world's leading enterprise technology brands.
             </p>
           </div>
@@ -974,10 +981,10 @@ export default function Services() {
           </div>
 
           <div style={{ textAlign: 'center' }} className="reveal">
-            <h3 style={{ fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '10px' }}>
+            <h3 style={{ fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '12px', color: '#ffffff' }}>
               Need a Custom Solution?
             </h3>
-            <p style={{ fontSize: '15px', color: 'var(--text-muted-dark)', marginBottom: '24px', fontWeight: 400, maxWidth: '540px', margin: '0 auto 24px' }}>
+            <p style={{ fontSize: '15px', color: '#cbd5e1', marginBottom: '24px', fontWeight: 400, maxWidth: '540px', margin: '0 auto 24px', textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center', lineHeight: 1.7 }}>
               Talk to our systems engineering team about your specific infrastructure requirements.
             </p>
             <Link to="/contact" className="btn-corp-primary">

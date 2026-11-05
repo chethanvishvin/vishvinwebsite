@@ -94,7 +94,7 @@ export default function CyberBackground() {
         // Faint cybersecurity telemetry tags
         if (this.text) {
           ctx.fillStyle = `rgba(15, 23, 42, ${this.textOpacity})`;
-          ctx.font = '7.5px "JetBrains Mono", monospace';
+          ctx.font = '7.5px "Plus Jakarta Sans", sans-serif';
           ctx.fillText(this.text, this.x + 8, this.y + 2);
         }
       }
