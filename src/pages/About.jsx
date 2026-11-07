@@ -119,7 +119,7 @@ export default function About() {
           <div className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <h1 className="dark-cinema-title">
               Engineering Resilient <br />
-              <span className="dark-cinema-title-gradient">Critical Infrastructure.</span>
+              Critical Infrastructure.
             </h1>
 
             <p className="dark-cinema-desc">

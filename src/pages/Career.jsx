@@ -51,7 +51,7 @@ export default function Career() {
           <div className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <h1 className="dark-cinema-title">
               Build The Future of <br />
-              <span className="dark-cinema-title-gradient">Critical Infrastructure.</span>
+              Critical Infrastructure.
             </h1>
 
             <p className="dark-cinema-desc">

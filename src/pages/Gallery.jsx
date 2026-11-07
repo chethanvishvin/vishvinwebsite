@@ -32,6 +32,7 @@ import droneWindmillImg from '../assets/services/drone-windmill.jpg';
 import droneSolarImg from '../assets/services/drone-solar.jpg';
 
 import meterInstallationImg from '../assets/services/meter-installation.jpg';
+import meteringBillingHomeImg from '../assets/services/metering-billing-home.jpg';
 import amiBlueImg from '../assets/services/ami-blue.jpg';
 import amiDiagramImg from '../assets/services/ami-diagram.jpg';
 
@@ -42,6 +43,7 @@ import vmsImg from '../assets/services/vms.jpg';
 import smartPolesImg from '../assets/services/smart-poles-new-1.jpg';
 import cloudIotImg from '../assets/services/home-cloud-iot.jpg';
 import networkRackImg from '../assets/services/network-integration-rack.jpg';
+import itOtSocImg from '../assets/services/it-ot-soc.jpg';
 
 const SHOWCASE_ITEMS = [
   {
@@ -101,7 +103,7 @@ const SHOWCASE_ITEMS = [
     location: 'Hubballi & Kalaburagi Circles',
     date: 'Apr 2026',
     desc: 'Turnkey field migration and replacement of electromechanical (EM) induction meters with electrostatic (ES) static smart electronic meters. Full optical calibration, consumer indexing, and AMR/AMI telemetry integration to eliminate commercial losses.',
-    images: [meterInstallationImg, amiBlueImg, amiDiagramImg],
+    images: [meteringBillingHomeImg, meterInstallationImg, amiBlueImg, amiDiagramImg],
     tags: ['Static Electronic Meters', 'HESCOM / GESCOM', 'AMR/AMI', 'Optical Calibration']
   },
   {
@@ -149,7 +151,7 @@ const SHOWCASE_ITEMS = [
     location: 'BIEC Convention Centre, Bengaluru',
     date: 'May 2026',
     desc: 'Executive symposium presenting converged SLDC SOC-NOC architectures, CEA Cyber Security in Power Sector Regulations 2026 compliance pathways, and Make-in-India OT protection hardware in collaboration with leading OEM partners.',
-    images: [aboutWhyImg, smartPolesImg, datacenterServerImg],
+    images: [itOtSocImg, aboutWhyImg, smartPolesImg],
     tags: ['CEA 2026 Mandate', 'SLDC SOC Demo', 'OEM Technology Day', 'Energy Tech']
   }
 ];
@@ -240,7 +242,7 @@ export default function Gallery() {
           <div className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <h1 className="dark-cinema-title">
               Corporate Milestones & <br />
-              <span className="dark-cinema-title-gradient">Field Deployments.</span>
+              Field Deployments.
             </h1>
 
             <p className="dark-cinema-desc">

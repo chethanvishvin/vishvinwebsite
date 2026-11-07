@@ -356,7 +356,7 @@ export default function Services() {
           <div className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <h1 className="dark-cinema-title">
               Mission-Critical Solutions & <br />
-              <span className="dark-cinema-title-gradient">Power Grid Engineering.</span>
+              Power Grid Engineering.
             </h1>
 
             <p className="dark-cinema-desc">

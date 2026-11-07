@@ -161,6 +161,54 @@ footer p,
   line-height: 1.65 !important;
 }
 
+.hero-caps-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 36px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 12px;
+  box-sizing: border-box;
+}
+.hero-caps-container::-webkit-scrollbar {
+  display: none;
+}
+.hero-caps-single-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(5px, 0.55vw, 9px) !important;
+  margin: 0 auto !important;
+  flex-shrink: 0 !important;
+}
+.hero-single-pill {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px clamp(9px, 0.75vw, 14px) !important;
+  background: rgba(15, 23, 42, 0.75) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 30px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  font-size: clamp(10.5px, 0.7vw, 12.8px) !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  flex-shrink: 0 !important;
+  transition: all 0.25s ease !important;
+}
+.hero-single-pill:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(56, 189, 248, 0.6) !important;
+  box-shadow: 0 8px 24px -2px rgba(56, 189, 248, 0.35) !important;
+}
+
 h1, h2, h3, h4, h5, h6 { 
   font-family: 'Plus Jakarta Sans', sans-serif; 
   color: var(--text-main); 
@@ -429,9 +477,10 @@ input, textarea, select { font-family: inherit; }
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85);
 }
 .dark-cinema-title-gradient {
-  background: linear-gradient(135deg, #ffffff 25%, #bfdbfe 65%, #60a5fa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
   display: inline-block;
 }
 
@@ -480,9 +529,6 @@ input, textarea, select { font-family: inherit; }
   font-weight: 800;
   color: #ffffff;
   line-height: 1.15;
-  background: linear-gradient(135deg, #ffffff 40%, #93c5fd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 .dark-cinema-hud-lbl {
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -1216,5 +1262,15 @@ nav { position: sticky; top: 0; z-index: 100; width: 100%; }
   p {
     font-size: 14.5px;
     line-height: 1.65;
+  }
+}
+
+/* Responsive Desktop Line Breaks */
+.desktop-br {
+  display: inline;
+}
+@media (max-width: 640px) {
+  .desktop-br {
+    display: none;
   }
 }

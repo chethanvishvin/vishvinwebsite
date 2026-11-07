@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Activity, Shield, Zap, Server, Database, Layers,
 
 import commandCenterVideo from '../assets/command-center.mp4';
 import datacenterImg from '../assets/datacenter-server.jpg';
+import itOtSocImg from '../assets/services/it-ot-soc.jpg';
 import shieldworkzLogo from '../assets/partners/ShieldWorkz.png';
 import smartPolesNew1Img from '../assets/services/smart-poles-new-1.jpg';
 import amiBlueImg from '../assets/services/ami-blue.jpg';
@@ -19,9 +20,10 @@ import homeItInfraImg from '../assets/services/home-it-infra.jpg';
 import digitalLibraryNewImg from '../assets/services/digital-library-new.jpg';
 import vmsImg from '../assets/services/vms.jpg';
 import meterInstallationImg from '../assets/services/meter-installation.jpg';
+import meteringBillingHomeImg from '../assets/services/metering-billing-home.jpg';
 import amiDiagramImg from '../assets/services/ami-diagram.jpg';
 
-const socNocHeroImg = datacenterImg;
+const socNocHeroImg = itOtSocImg;
 
 const serviceOrder = [
   { id: 'soc-noc', name: 'IT & OT Security Operations Center (SOC) for Energy Department', tag: 'Cybersecurity & Grid Resilience' },
@@ -197,85 +199,241 @@ const SOCNOC = () => (
       { label: 'Compliance & Audits', value: 'ISO/IEC 27001 ISMS & MITRE ATT&CK for ICS' }
     ]}
   >
-    {/* 1. Regulatory Context Card */}
-    <div className="corp-card" style={{ padding: '36px', marginBottom: '32px' }}>
-      <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '14px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
-        Why Now: CEA Regulations 2026 & Power Sector Cyber-Resilience
-      </h3>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, marginBottom: '16px', textAlign: 'justify', textJustify: 'inter-word' }}>
-        State Load Dispatch Centres (SLDCs) sit at the operational heart of India's power grid, responsible for real-time scheduling, frequency control, and inter-state power flow. As SLDCs digitize substations, control centres, SCADA, and RTU infrastructure, the attack surface widens exponentially. A single unprotected endpoint can expose trusted Operational Technology (OT) networks; a denial-of-service event can stall grid operations; malware can propagate silently across control systems if left unchecked.
-      </p>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.75, fontWeight: 400, margin: 0, textAlign: 'justify', textJustify: 'inter-word' }}>
-        The Central Electricity Authority (CEA) issued the <strong>Cyber Security in Power Sector Guidelines, 2021</strong>, now reinforced by the binding <strong>CEA (Cyber Security in Power Sector) Regulations, 2026</strong>, notified in the Gazette of India on 31 July 2026 (mandatory compliance enforceable from 1 April 2027). Vishvin Technologies proposes a unified, indigenous IT-OT Security Operations Centre (SOC) integrated with a Network Operations Centre (NOC) for SLDCs — transforming compliance into continuous operational resilience, eligible for grant funding through the <strong>Power System Development Fund (PSDF)</strong> under CERC Regulations, 2019.
-      </p>
+    {/* Converged IT/OT Architecture Visual Showcase */}
+    <div className="corp-card" style={{ padding: 0, overflow: 'hidden', marginBottom: '32px', borderRadius: '14px', border: '1px solid var(--border-light)' }}>
+      <div style={{ position: 'relative', width: '100%', maxHeight: '420px', overflow: 'hidden', background: '#0a0a0a' }}>
+        <img 
+          src={itOtSocImg} 
+          alt="Converged IT & OT Security Operations Center Architecture" 
+          style={{ width: '100%', height: '100%', maxHeight: '420px', objectFit: 'cover', display: 'block' }} 
+        />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(5,5,5,0.8) 0%, transparent 55%)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: '20px', left: '24px', right: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '10px' }}>
+          <div>
+            <span style={{ fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#38bdf8', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+              CONVERGED CYBER DEFENSE TOPOLOGY
+            </span>
+            <span style={{ fontSize: '16.5px', fontWeight: 700, color: '#ffffff', letterSpacing: '-0.01em' }}>
+              Bridging Enterprise IT Networks & Industrial OT / SCADA Control Infrastructure
+            </span>
+          </div>
+          <span style={{ fontSize: '11.5px', color: '#94a3b8', background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)', padding: '4px 10px', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.1)' }}>
+            CEA 2026 Mandate
+          </span>
+        </div>
+      </div>
     </div>
 
-    {/* 2. Core SOC Technologies */}
-    <div style={{ marginBottom: '36px' }}>
-      <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>
-        Core SOC Technologies
+    {/* 1. Integrated Cybersecurity Solutions Overview */}
+    <div className="corp-card" style={{ padding: '36px 40px', marginBottom: '36px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
+        <div style={{ fontSize: '11.5px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-blue)', fontWeight: 700 }}>
+          Centralized Visibility • Intelligent Detection • Coordinated Response
+        </div>
+        <span style={{ fontSize: '11px', color: '#38bdf8', background: 'rgba(56, 189, 248, 0.08)', padding: '4px 12px', borderRadius: '9999px', border: '1px solid rgba(56, 189, 248, 0.25)', fontWeight: 600 }}>
+          CEA Regulations 2026 Ready
+        </span>
+      </div>
+
+      <h3 style={{ fontSize: 'clamp(22px, 2.4vw, 28px)', fontWeight: 800, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
+        Integrated Cybersecurity Solutions
       </h3>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+
+      <div style={{
+        padding: '14px 20px',
+        borderRadius: '8px',
+        background: 'rgba(37, 99, 235, 0.06)',
+        borderLeft: '3px solid var(--accent-blue)',
+        marginBottom: '20px',
+        fontStyle: 'italic',
+        color: 'var(--text-main)',
+        fontSize: '14.5px',
+        fontWeight: 600
+      }}>
+        "See more. Detect earlier. Respond with confidence. Protect what matters."
+      </div>
+
+      <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: 1.8, fontWeight: 400, marginBottom: '18px', textAlign: 'justify', textJustify: 'inter-word' }}>
+        Strengthen your organization’s security visibility with an integrated approach to monitoring, analytics, automation, and data protection. Vishvin Technologies’ cybersecurity solution portfolio brings together <strong>Security Information and Event Management (SIEM)</strong>, <strong>Security Orchestration, Automation and Response (SOAR)</strong>, <strong>Network Behavior Anomaly Detection (NBAD)</strong>, <strong>User and Entity Behavior Analytics (UEBA)</strong>, and <strong>Database Activity Monitoring (DAM)</strong>. These capabilities help security teams collect and analyze relevant activity, identify unusual behavior, investigate potential threats, coordinate response workflows, and improve oversight of critical systems and data across power utilities and enterprise environments.
+      </p>
+
+      <div style={{ paddingTop: '18px', borderTop: '1px solid var(--border-light)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+        <div>
+          <h5 style={{ fontSize: '12.5px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', fontWeight: 700, marginBottom: '8px' }}>
+            Power Sector Cyber-Resilience
+          </h5>
+          <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0, textAlign: 'justify', textJustify: 'inter-word' }}>
+            State Load Dispatch Centres (SLDCs) sit at the operational heart of India's power grid. Vishvin's converged SOC/NOC safeguards control centers, substations, RTUs, and SCADA per mandatory CEA Regulations 2026.
+          </p>
+        </div>
+        <div>
+          <h5 style={{ fontSize: '12.5px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', fontWeight: 700, marginBottom: '8px' }}>
+            PSDF Grant & Indigenous Sourcing
+          </h5>
+          <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0, textAlign: 'justify', textJustify: 'inter-word' }}>
+            Eligible for PSDF grant funding under CERC Regulations 2019, strictly meeting NLDC Model BoQ Annexure-II specifications with Class-I Local Supplier indigenous content sovereignty (≥50%).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    {/* 2. Core Cybersecurity Solution Portfolio */}
+    <div style={{ marginBottom: '36px' }}>
+      <div style={{ marginBottom: '22px' }}>
+        <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '6px', fontWeight: 700 }}>
+          INTEGRATED DEFENSE PORTFOLIO
+        </div>
+        <h3 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-main)', letterSpacing: '-0.01em', margin: 0 }}>
+          Core Cybersecurity Solution Modules
+        </h3>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
         {[
           {
             name: 'SIEM — Security Information and Event Management',
-            desc: 'Collects and correlates security logs and events from supported sources such as servers, endpoints, network devices, firewalls, and applications. SIEM capabilities help analysts identify unusual patterns, consolidate alerts, investigate events, and maintain a searchable record of security activity.',
-            keywords: ['Log Collection', 'Event Correlation', 'Alerting', 'Security Dashboards', 'Investigation'],
-            icon: <Database size={20} strokeWidth={1.5} />
+            subtitle: 'Centralized Security Visibility and Intelligent Event Analysis',
+            desc: 'SIEM provides centralized collection, normalization, correlation, and analysis of security logs and events from supported sources across an organization’s IT environment. By bringing information from servers, endpoints, network devices, firewalls, applications, and other integrated systems into a unified view, SIEM helps security teams identify patterns that may otherwise remain isolated.',
+            capabilities: [
+              { title: 'Centralized Log Collection', detail: 'Collect security logs and event records from supported infrastructure, applications, and security devices.' },
+              { title: 'Log Normalization and Enrichment', detail: 'Organize event data into a consistent format and add relevant context where supported.' },
+              { title: 'Event Correlation', detail: 'Correlate related events across multiple sources to identify suspicious sequences and potential attack patterns.' },
+              { title: 'Real-Time Alerting', detail: 'Generate alerts based on configured rules, correlation logic, and defined thresholds.' },
+              { title: 'Threat Investigation', detail: 'Search and review historical event data to support incident analysis and investigation.' },
+              { title: 'Dashboards and Reporting', detail: 'Present security events, alert trends, incident summaries, and operational insights in a consolidated view.' }
+            ],
+            businessValue: 'SIEM improves security visibility, reduces fragmented log review, supports investigation, and provides a structured record of security activity. It gives security teams a common operational view for identifying and prioritizing potential threats.',
+            highlights: ['Centralized Logging', 'Event Correlation', 'Security Alerting', 'Investigation', 'Compliance Reporting'],
+            icon: <Database size={22} strokeWidth={1.5} />
           },
           {
             name: 'SOAR — Security Orchestration, Automation and Response',
-            desc: 'Connects security tools and organizes repeatable response workflows. Where integrations and approved playbooks are available, SOAR can automate selected tasks such as enrichment, ticket creation, notifications, and defined response steps. Actions that could affect business systems should follow agreed approval and escalation rules.',
-            keywords: ['Workflow Automation', 'Tool Integration', 'Playbooks', 'Case Management', 'Response Coordination'],
-            icon: <Cpu size={20} strokeWidth={1.5} />
+            subtitle: 'Streamline Security Workflows and Coordinate Response',
+            desc: 'SOAR connects security tools, organizes response processes, and automates selected repetitive tasks through defined workflows and playbooks. It helps security teams coordinate activities across integrated technologies and follow consistent procedures when responding to security alerts and incidents.',
+            capabilities: [
+              { title: 'Security Tool Integration', detail: 'Connect supported security platforms and services to coordinate information and actions.' },
+              { title: 'Automated Playbooks', detail: 'Execute predefined workflows for common alert and incident scenarios.' },
+              { title: 'Alert Enrichment', detail: 'Gather additional context from integrated tools and approved information sources to support triage.' },
+              { title: 'Incident and Case Management', detail: 'Create, assign, track, and document security cases and response activities.' },
+              { title: 'Notification and Escalation', detail: 'Route alerts and cases to designated teams or stakeholders based on configured rules.' },
+              { title: 'Response Coordination', detail: 'Support approved response actions through integrations, permissions, and defined authorization controls.' }
+            ],
+            businessValue: 'SOAR can reduce manual effort in repeatable workflows, improve consistency in incident handling, support clearer ownership and escalation, and help teams coordinate response activities. Automation should follow approved procedures and access controls.',
+            highlights: ['Workflow Automation', 'Playbook Management', 'Tool Integration', 'Case Tracking', 'Response Coordination'],
+            icon: <Cpu size={22} strokeWidth={1.5} />
           },
           {
-            name: 'EDR / XDR — Endpoint / Extended Detection and Response',
-            desc: 'EDR monitors endpoint activity to help detect suspicious behavior and support investigation. XDR can correlate signals across multiple security layers, depending on the selected platform and integrations. These capabilities can help teams understand endpoint-related threats and coordinate containment when supported.',
-            keywords: ['Endpoint Monitoring', 'Behavioral Detection', 'Threat Investigation', 'Containment Support'],
-            icon: <ShieldAlert size={20} strokeWidth={1.5} />
+            name: 'NBAD — Network Behavior Anomaly Detection',
+            subtitle: 'Identify Unusual Network Activity and Potential Threats',
+            desc: 'NBAD analyzes network traffic patterns and activity to identify deviations from established or expected behavior. By examining indicators such as traffic volume, connection patterns, protocol usage, communication frequency, and other available network telemetry, NBAD can help highlight activity that may require further security investigation.',
+            capabilities: [
+              { title: 'Network Traffic Analysis', detail: 'Review available network traffic metadata and communication patterns across monitored segments.' },
+              { title: 'Baseline Behavior Monitoring', detail: 'Establish or use expected network activity patterns to identify significant deviations.' },
+              { title: 'Anomaly Detection', detail: 'Identify unusual traffic spikes, unexpected connections, irregular communication patterns, and other configured indicators.' },
+              { title: 'Suspicious Communication Identification', detail: 'Highlight potentially risky communication between internal and external systems.' },
+              { title: 'Network Event Visualization', detail: 'Present network activity, anomalies, trends, and alerts through dashboards and reports.' },
+              { title: 'Investigation Support', detail: 'Provide contextual information to help analysts assess and investigate unusual network behavior.' }
+            ],
+            businessValue: 'NBAD adds a behavior-focused view of network security. It can help identify suspicious activity that may not be detected by examining individual events alone and can complement SIEM, firewall, IDS/IPS, and endpoint security capabilities.',
+            highlights: ['Network Visibility', 'Behavior Baselines', 'Anomaly Detection', 'Traffic Analysis', 'Investigation Support'],
+            icon: <Activity size={22} strokeWidth={1.5} />
           },
           {
-            name: 'NDR — Network Detection and Response',
-            desc: 'Analyzes network activity and traffic metadata to identify anomalies, suspicious communications, and potential intrusion patterns. NDR visibility depends on network architecture, sensor placement, data availability, and the selected solution.',
-            keywords: ['Network Visibility', 'Traffic Analysis', 'Anomaly Detection', 'Investigation'],
-            icon: <Activity size={20} strokeWidth={1.5} />
+            name: 'UEBA — User and Entity Behavior Analytics',
+            subtitle: 'Understand Behavior. Detect Risk. Protect Identities and Assets.',
+            desc: 'UEBA analyzes activity associated with users, devices, service accounts, and other entities to identify behavior that differs from established patterns. By evaluating relevant activity over time and considering contextual signals, UEBA can help security teams identify potential account compromise, misuse of privileges, insider-risk indicators, and unusual access behavior.',
+            capabilities: [
+              { title: 'Behavioral Baseline Analysis', detail: 'Build or use profiles of typical user and entity activity based on available data.' },
+              { title: 'Anomaly Identification', detail: 'Highlight deviations such as unusual login times, access locations, activity volumes, or resource usage.' },
+              { title: 'Privilege and Access Monitoring', detail: 'Identify unusual use of privileged accounts or access to sensitive resources.' },
+              { title: 'Risk-Based Prioritization', detail: 'Combine relevant behavioral signals to help prioritize users, entities, or events for review.' },
+              { title: 'Cross-Source Analytics', detail: 'Correlate identity, endpoint, application, and other supported activity to provide investigation context.' },
+              { title: 'Investigation and Reporting', detail: 'Present behavioral findings, risk indicators, and activity timelines for analyst review.' }
+            ],
+            businessValue: 'UEBA can uncover suspicious activity that appears legitimate when viewed as a single event. It adds behavioral context to security monitoring and supports risk-based investigation. Findings should be reviewed in context and are not proof of malicious intent on their own.',
+            highlights: ['User Behavior Analytics', 'Entity Monitoring', 'Insider-Risk Indicators', 'Account Anomaly Detection', 'Risk Scoring'],
+            icon: <ShieldAlert size={22} strokeWidth={1.5} />
           },
           {
-            name: 'Threat Intelligence',
-            desc: 'Adds context to investigations using relevant threat indicators and intelligence, such as malicious IP addresses, domains, file hashes, and emerging threat information. Intelligence can help analysts assess alert relevance and prioritize investigation.',
-            keywords: ['Threat Feeds', 'Indicators of Compromise', 'Threat Context', 'Risk Prioritization'],
-            icon: <Target size={20} strokeWidth={1.5} />
-          },
-          {
-            name: 'Incident Response and Digital Forensics',
-            desc: 'Supports a structured process for assessing security incidents, preserving relevant evidence, coordinating containment, supporting recovery, and documenting lessons learned. The exact scope of forensic investigation and recovery support should be agreed before service commencement.',
-            keywords: ['Incident Triage', 'Investigation', 'Evidence Handling', 'Containment', 'Recovery Support', 'RCA'],
-            icon: <FileText size={20} strokeWidth={1.5} />
+            name: 'DAM — Database Activity Monitoring Dashboard',
+            subtitle: 'Improve Visibility into Database Access and Activity',
+            desc: 'DAM provides visibility into activity across monitored database environments. It helps organizations review database access, user actions, privileged operations, and selected data-related activities to identify unusual or potentially unauthorized behavior. A DAM dashboard presents relevant database security information in a consolidated and actionable format.',
+            capabilities: [
+              { title: 'Database Activity Visibility', detail: 'Monitor supported database activity, including connections, sessions, and selected operations.' },
+              { title: 'User and Privileged Access Monitoring', detail: 'Review database access by users, administrators, service accounts, and privileged identities.' },
+              { title: 'Sensitive Data Access Oversight', detail: 'Highlight access to designated sensitive tables, records, or database objects where monitoring is configured.' },
+              { title: 'Policy-Based Alerts', detail: 'Generate alerts for configured activities, access patterns, and policy violations.' },
+              { title: 'Suspicious Activity Detection', detail: 'Identify unusual access times, unexpected query patterns, excessive access attempts, or other configured indicators.' },
+              { title: 'Audit Trail and Reporting', detail: 'Maintain searchable activity records and generate reports to support internal reviews and audit requirements.' },
+              { title: 'Dashboard Visualization', detail: 'Display database activity trends, alert summaries, user activity, privileged operations, and incident status.' }
+            ],
+            businessValue: 'DAM improves accountability and visibility over database activity, supports investigation of potentially unauthorized access, and strengthens oversight of critical data repositories. Monitoring coverage depends on database platforms, deployment method, permissions, and configured activity sources.',
+            highlights: ['Database Visibility', 'Privileged Activity Monitoring', 'Sensitive Data Access', 'Audit Trails', 'Database Alerts'],
+            icon: <Server size={22} strokeWidth={1.5} />
           }
-        ].map((tech, idx) => (
-          <div key={idx} className="corp-card" style={{ padding: '30px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '8px', border: '1px solid var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-blue)', flexShrink: 0, background: 'var(--bg-secondary)', marginTop: '2px' }}>
-                {tech.icon}
+        ].map((item, idx) => (
+          <div key={idx} className="corp-card" style={{ padding: '36px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '36px', alignItems: 'start' }}>
+              {/* LEFT COLUMN: Overview, Business Value & Highlights */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                  <div style={{ width: '44px', height: '44px', borderRadius: '10px', border: '1px solid var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-blue)', flexShrink: 0, background: 'var(--bg-secondary)' }}>
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h4 style={{ fontSize: '18px', fontWeight: 700, margin: 0, color: 'var(--text-main)', letterSpacing: '-0.01em', lineHeight: 1.3 }}>
+                      {item.name}
+                    </h4>
+                    <span style={{ fontSize: '13px', color: 'var(--accent-blue)', fontWeight: 600 }}>
+                      {item.subtitle}
+                    </span>
+                  </div>
+                </div>
+
+                <p style={{ color: 'var(--text-secondary)', fontSize: '14.5px', lineHeight: 1.75, margin: 0, fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word' }}>
+                  {item.desc}
+                </p>
+
+                {/* Business Value Callout */}
+                <div style={{ padding: '16px 20px', borderRadius: '8px', background: 'var(--bg-secondary)', border: '1px solid var(--border-light)' }}>
+                  <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-muted)', fontWeight: 700, marginBottom: '6px' }}>
+                    Business Value
+                  </div>
+                  <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0, textAlign: 'justify', textJustify: 'inter-word' }}>
+                    {item.businessValue}
+                  </p>
+                </div>
+
+                {/* Highlights Pill Badges */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
+                  {item.highlights.map((hl, hidx) => (
+                    <span key={hidx} style={{ fontSize: '11.5px', fontWeight: 600, padding: '4px 10px', borderRadius: '6px', background: 'var(--bg-secondary)', color: 'var(--text-main)', border: '1px solid var(--border-light)' }}>
+                      {hl}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <h4 style={{ fontSize: '17.5px', fontWeight: 700, margin: 0, color: 'var(--text-main)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>
-                {tech.name}
-              </h4>
-            </div>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '14.5px', lineHeight: 1.7, margin: 0, fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word', flex: 1 }}>
-              {tech.desc}
-            </p>
-            <div style={{ marginTop: 'auto', paddingTop: '14px', borderTop: '1px solid var(--border-light)' }}>
-              <div style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
-                Website Keywords:
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                {tech.keywords.map((kw, kidx) => (
-                  <span key={kidx} style={{ fontSize: '11.5px', fontWeight: 500, padding: '3px 9px', borderRadius: '4px', background: 'var(--bg-secondary)', color: 'var(--text-main)', border: '1px solid var(--border-light)' }}>
-                    {kw}
-                  </span>
-                ))}
+
+              {/* RIGHT COLUMN: Key Capabilities */}
+              <div style={{ background: 'var(--bg-secondary)', padding: '24px 28px', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+                <div style={{ fontSize: '11.5px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--accent-blue)', fontWeight: 700, marginBottom: '16px' }}>
+                  Key Capabilities
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                  {item.capabilities.map((cap, cidx) => (
+                    <div key={cidx} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                      <CheckCircle2 size={16} color="var(--accent-blue)" style={{ flexShrink: 0, marginTop: '3px' }} />
+                      <div>
+                        <strong style={{ fontSize: '13.5px', color: 'var(--text-main)', fontWeight: 600, display: 'block', marginBottom: '2px' }}>
+                          {cap.title}
+                        </strong>
+                        <span style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.55, display: 'block' }}>
+                          {cap.detail}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -818,7 +976,7 @@ const MeterInstallation = () => (
     currentId="meter-installation"
     title="Supply & Replacement of EM Meters to ES Meters" 
     tag="METERING & FIELD OPERATIONS" 
-    image={meterInstallationImg}
+    image={meteringBillingHomeImg}
     rightTitle="Certified Field Replacement Task Force"
     rightSubtitle="State-wide deployment of certified engineers executing mass replacements of electromechanical meters with advanced electronic and static smart meters."
   >

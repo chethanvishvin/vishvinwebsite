@@ -1,10 +1,11 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Cpu, Lock, Network, Layers } from 'lucide-react';
 
 // Import local assets
 import heroVideo from '../assets/Video Project 2.mp4';
 import datacenterImg from '../assets/datacenter-server.jpg';
+import itOtSocImg from '../assets/services/it-ot-soc.jpg';
 import homeItInfraImg from '../assets/services/home-it-infra.jpg';
 import homeCloudIotImg from '../assets/services/home-cloud-iot.jpg';
 import amiNewImg from '../assets/services/ami-new.jpg';
@@ -40,7 +41,7 @@ export default function Home() {
           Establishing unified, indigenous <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Security Operations Centres (SOC) and Network Operations Centres (NOC) for State Load Dispatch Centres (SLDCs)</strong> and Energy Department utilities. Engineered in accordance with <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>CEA Cyber Security Guidelines 2021 & Regulations 2026</strong>, our architecture provides 24x7 Information Security Division (ISD) oversight, Purdue-model OT/IT boundary isolation via hardware Data Diodes, automated 6-hour incident escalation to CSIRT-Power/CERT-In, and full alignment with the <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>NLDC Model BoQ (Annexure-II)</strong> under Make in India.
         </>
       ),
-      bg: datacenterImg
+      bg: itOtSocImg
     },
     {
       id: 'zero-trust',
@@ -90,7 +91,7 @@ export default function Home() {
           Comprehensive turnkey field replacement of legacy <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>electromechanical (EM) induction meters with high-precision electrostatic (ES) static energy meters</strong> for HESCOM and GESCOM. Encompassing site surveys, safe decommissioning, digital serial-key binding, live calibration, and revenue leakage plugging across urban and rural distribution zones.
         </>
       ),
-      bg: meterInstallationImg
+      bg: meteringBillingHomeImg
     },
     {
       id: 'wfms',
@@ -100,7 +101,7 @@ export default function Home() {
           Intelligent field mobility and workforce dispatching platform pairing a centralized web management console with an <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>offline-first mobile application for utility linemen and engineers</strong>. Features automated ticket dispatching, live GPS roster tracking, digital Permit-to-Work (PTW) safety sign-offs, and geo-fenced on-site audit verification.
         </>
       ),
-      bg: meteringBillingHomeImg
+      bg: meterInstallationImg
     },
     {
       id: 'ccps',
@@ -195,39 +196,29 @@ export default function Home() {
           {/* Grand Heading */}
           <h1 style={{
             fontSize: 'clamp(36px, 4.8vw, 58px)', fontWeight: 800, letterSpacing: '-0.025em', lineHeight: 1.2,
-            color: '#fff', textTransform: 'none', marginBottom: '24px',
+            color: '#ffffff', textTransform: 'none', marginBottom: '24px',
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             textShadow: '0 4px 30px rgba(0, 0, 0, 0.8)'
           }}>
             Your Secure Digital<br />
-            <span style={{
-              background: 'linear-gradient(135deg, #ffffff 30%, #bfdbfe 70%, #60a5fa 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              display: 'inline-block',
-              textTransform: 'none'
-            }}>
-              Infrastructure Partner
-            </span>
+            Infrastructure Partner
           </h1>
 
-          {/* Subtitle */}
-          <div
-            className="hero-subtitle"
-            style={{
-              fontSize: 'clamp(14px, 1.2vw, 16.5px)',
-              fontWeight: 500,
-              letterSpacing: '0.01em',
-              color: 'rgba(255, 255, 255, 0.92)',
-              width: '100%',
-              maxWidth: '1100px',
-              margin: '0 auto 36px',
-              lineHeight: 1.65,
-              textAlign: 'center',
-              textShadow: '0 2px 10px rgba(0, 0, 0, 0.75)',
-            }}
-          >
-            IT/OT Cybersecurity &nbsp;|&nbsp; Security Operations Center (SOC) &nbsp;|&nbsp; Zero Trust Architecture &nbsp;|&nbsp; Resilient Network Infrastructure &nbsp;|&nbsp; Software Products
+          {/* Individual Glass Capability Pills (Strict Single Line) */}
+          <div className="hero-caps-container">
+            <div className="hero-caps-single-row">
+              {[
+                'IT/OT Cybersecurity',
+                'Security Operations Center (SOC)',
+                'Zero Trust Architecture',
+                'Resilient Network Infrastructure',
+                'Software Products',
+              ].map((text, i) => (
+                <div key={i} className="hero-single-pill">
+                  <span>{text}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Action CTAs */}
@@ -251,13 +242,32 @@ export default function Home() {
       {/* 2. VISION SECTION (Dark Theme) */}
       <section style={{ background: '#0a0a0a', color: '#fff', padding: '80px 0' }}>
         <div className="wrap">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.08fr 0.92fr', gap: 'clamp(36px, 4.5vw, 68px)', alignItems: 'center' }}>
             <div className="reveal-left">
               <div className="kicker kicker-dark" style={{ marginBottom: '14px' }}>OUR EXPERTISE</div>
-              <h2 style={{ fontSize: 'clamp(28px, 3vw, 38px)', fontWeight: 800, lineHeight: 1.35, color: '#fff', marginBottom: '24px', letterSpacing: '-0.02em' }}>
-                We build secure, resilient, and mission-critical digital infrastructure for governments, power utilities, and large enterprises.
+              <h2 style={{
+                fontSize: 'clamp(23px, 2.2vw, 30px)',
+                fontWeight: 800,
+                lineHeight: 1.35,
+                color: '#fff',
+                marginBottom: '24px',
+                letterSpacing: '-0.02em',
+                maxWidth: '580px',
+                textAlign: 'left'
+              }}>
+                We build secure, resilient, and<br />
+                mission-critical digital infrastructure<br />
+                for utilities, governments & enterprises.
               </h2>
-              <p style={{ fontSize: '16px', color: '#cbd5e1', lineHeight: 1.8, maxWidth: '560px', textAlign: 'justify', textJustify: 'inter-word' }}>
+              <p style={{
+                fontSize: '16px',
+                color: '#cbd5e1',
+                lineHeight: 1.8,
+                maxWidth: '560px',
+                textAlign: 'justify',
+                textJustify: 'inter-word',
+                textAlignLast: 'left'
+              }}>
                 Vishvin Technologies delivers end-to-end solutions across <span style={{ color: '#fff', fontWeight: 600 }}>IT infrastructure, cybersecurity, IT/OT security, resilient network architecture, and digital infrastructure services</span>, enabling organizations to securely operate, connect, and protect their critical systems. With proven experience across the <span style={{ color: '#fff', fontWeight: 600 }}>power and critical infrastructure sectors</span>, we help our clients strengthen operational resilience, enhance cybersecurity, and build future-ready digital environments.
               </p>
             </div>
