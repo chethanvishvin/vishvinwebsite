@@ -84,54 +84,52 @@ export default function Navbar() {
     <>
       <nav>
         <div className={`navbar-wrapper${scrolled ? ' scrolled' : ''}`}>
-          <div className="wrap">
-            <div className="navbar-inner">
+          <div className="navbar-inner">
 
-              {/* Split Logo: Emblem Icon + Enlarged Text */}
-              <a href="/" onClick={handleLogoClick} className="nav-logo-wrap">
-                <img src={emblemImg} className="nav-logo-icon" alt="Vishvin Emblem" />
-                <img src={textDarkImg} className="nav-logo-text" alt="Vishvin Technologies" />
-              </a>
+            {/* Split Logo: Emblem Icon + Enlarged Text */}
+            <a href="/" onClick={handleLogoClick} className="nav-logo-wrap">
+              <img src={emblemImg} className="nav-logo-icon" alt="Vishvin Emblem" />
+              <img src={textDarkImg} className="nav-logo-text" alt="Vishvin Technologies" />
+            </a>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-                {/* Desktop Links */}
-                <div className="nav-links">
-                  {navLinks.map(l => (
-                    <NavLink
-                      key={l.to}
-                      to={l.to}
-                      end={l.end}
-                      className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-                    >
-                      {l.label}
-                    </NavLink>
-                  ))}
-                </div>
-
-                {/* Desktop CTA */}
-                <div className="nav-cta">
-                  <Link to="/contact" className="btn btn-outline btn-sm">
-                    Contact Us
-                  </Link>
-                </div>
-
-                {/* Mobile Hamburger Button */}
-                <button
-                  type="button"
-                  className="nav-mobile-btn"
-                  onClick={() => setMobileOpen(true)}
-                  aria-label="Open navigation menu"
-                  title="Menu"
-                >
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                  </svg>
-                </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+              {/* Desktop Links */}
+              <div className="nav-links">
+                {navLinks.map(l => (
+                  <NavLink
+                    key={l.to}
+                    to={l.to}
+                    end={l.end}
+                    className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                  >
+                    {l.label}
+                  </NavLink>
+                ))}
               </div>
 
+              {/* Desktop CTA */}
+              <div className="nav-cta">
+                <Link to="/contact" className="btn btn-outline btn-sm">
+                  Contact Us
+                </Link>
+              </div>
+
+              {/* Mobile Hamburger Button */}
+              <button
+                type="button"
+                className="nav-mobile-btn"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open navigation menu"
+                title="Menu"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                  <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+              </button>
             </div>
+
           </div>
         </div>
       </nav>
