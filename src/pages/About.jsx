@@ -235,6 +235,29 @@ export default function About() {
     setActiveTimelineIdx((prev) => Math.max(prev - 1, 0));
   };
 
+  // Touch Swipe Support for mobile devices
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    const deltaY = e.changedTouches[0].clientY - touchStartY.current;
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX < 0) {
+        // Swipe Left -> Next
+        setActiveTimelineIdx((prev) => Math.min(prev + 1, timeline.length - 1));
+      } else {
+        // Swipe Right -> Prev
+        setActiveTimelineIdx((prev) => Math.max(prev - 1, 0));
+      }
+    }
+  };
+
   return (
     <div className="about-page">
 
@@ -371,13 +394,15 @@ export default function About() {
             {/* Timeline Animation Container (Original UI/UX) */}
             <div
               ref={timelineCardRef}
-              className="showcase-card-compact showcase-card-inner-padding"
+              className="showcase-card-compact showcase-card-inner-padding timeline-showcase-card"
               onMouseEnter={() => {
                 isHoveringTimeline.current = true;
               }}
               onMouseLeave={() => {
                 isHoveringTimeline.current = false;
               }}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
               style={{
                 display: 'flex',
                 gap: '24px',

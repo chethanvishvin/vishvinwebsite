@@ -198,6 +198,29 @@ export default function Services() {
     };
   }, []);
 
+  // Touch Swipe Support for mobile devices
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    const deltaY = e.changedTouches[0].clientY - touchStartY.current;
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX < 0) {
+        // Swipe Left -> Next
+        setActiveSvcIdx((prev) => Math.min(prev + 1, services.length - 1));
+      } else {
+        // Swipe Right -> Prev
+        setActiveSvcIdx((prev) => Math.max(prev - 1, 0));
+      }
+    }
+  };
+
   return (
     <div style={{ background: 'var(--bg-primary)' }}>
 
@@ -300,13 +323,15 @@ export default function Services() {
             {/* Active Animated Service Card Showcase (Full-Length 1240px Responsive Split Card) */}
             <div
               ref={cardRef}
-              className="showcase-card-compact"
+              className="showcase-card-compact service-portfolio-card"
               onMouseEnter={() => {
                 isHovering.current = true;
               }}
               onMouseLeave={() => {
                 isHovering.current = false;
               }}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
               style={{
                 position: 'relative',
                 height: '480px',
@@ -322,7 +347,7 @@ export default function Services() {
                   return (
                     <div
                       key={i}
-                      className="showcase-card-inner-padding"
+                      className="showcase-card-inner-padding service-card-inner-grid"
                       style={{
                         position: 'absolute',
                         inset: 0,
@@ -491,6 +516,7 @@ export default function Services() {
 
                       {/* Right: Visual Image Preview */}
                       <div
+                        className="service-card-preview-img"
                         style={{
                           height: '100%',
                           minHeight: '340px',

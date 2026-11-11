@@ -1125,33 +1125,48 @@ nav { position: sticky; top: 0; z-index: 100; width: 100%; }
 }
 .sec-sub { font-size: 16px; color: var(--text-secondary); line-height: 1.75; max-width: 720px; margin: 0 auto; }
 
-/* GLOBAL MARQUEE ANIMATION */
+/* GLOBAL MARQUEE ANIMATION (CROSS-BROWSER HARDWARE-ACCELERATED) */
+@-webkit-keyframes marqueeScroll {
+  0% { -webkit-transform: translateX(0); transform: translateX(0); }
+  100% { -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+}
 @keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% { -webkit-transform: translateX(0); transform: translateX(0); }
+  100% { -webkit-transform: translateX(-50%); transform: translateX(-50%); }
 }
 
+@-webkit-keyframes marqueeScrollRight {
+  0% { -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+  100% { -webkit-transform: translateX(0); transform: translateX(0); }
+}
 @keyframes marqueeScrollRight {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+  0% { -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+  100% { -webkit-transform: translateX(0); transform: translateX(0); }
 }
 
 .marquee-track-right {
   display: flex !important;
   width: max-content !important;
+  -webkit-animation: marqueeScrollRight 40s linear infinite !important;
   animation: marqueeScrollRight 40s linear infinite !important;
   will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .marquee-track-right:hover {
+  -webkit-animation-play-state: paused !important;
   animation-play-state: paused !important;
 }
 
 .partner-logo-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .partner-logo-card:hover {
+  -webkit-transform: scale(1.05) translateY(-4px) !important;
   transform: scale(1.05) translateY(-4px) !important;
   box-shadow: 0 10px 28px rgba(0,0,0,0.35) !important;
 }
@@ -1217,34 +1232,65 @@ nav { position: sticky; top: 0; z-index: 100; width: 100%; }
   }
 }
 
+/* Responsive Service Showcase Card & Timeline Card */
 @media (max-width: 900px) {
-  .showcase-card-compact {
+  .service-portfolio-card {
     height: auto !important;
-    min-height: 520px;
+    min-height: 560px !important;
   }
-  div[style*="minmax(0, 1.2fr) minmax(0, 0.8fr)"] {
+  .service-card-inner-grid {
     grid-template-columns: 1fr !important;
     gap: 20px !important;
+  }
+  .service-card-preview-img {
+    height: 180px !important;
+    min-height: 180px !important;
+    order: -1 !important;
   }
 }
 
 @media (max-width: 600px) {
-  .showcase-card-compact {
-    height: 480px !important;
+  .service-portfolio-card {
+    height: auto !important;
+    min-height: 520px !important;
+  }
+  .service-card-preview-img {
+    height: 150px !important;
+    min-height: 150px !important;
+  }
+  .timeline-showcase-card {
+    height: auto !important;
+    min-height: 470px !important;
+    padding: 24px 16px !important;
+    gap: 16px !important;
   }
   .showcase-card-inner-padding {
-    padding: 24px 20px !important;
+    padding: 20px 16px !important;
   }
   .showcase-ruler-col {
-    width: 110px !important;
-    padding-right: 8px !important;
+    width: 95px !important;
+    padding-right: 6px !important;
   }
   .showcase-ruler-digits {
-    left: 24px !important;
-    width: 80px !important;
+    left: 18px !important;
+    width: 70px !important;
   }
   .showcase-ruler-digit-text {
-    font-size: 26px !important;
+    font-size: 24px !important;
+  }
+  /* Alliance Network Marquee Mobile Sizing */
+  .marquee-track-right {
+    gap: 16px !important;
+  }
+  .marquee-track-right .partner-logo-card {
+    width: 150px !important;
+    height: 90px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+  }
+  .marquee-track-right .partner-logo-card img {
+    max-width: 110px !important;
+    max-height: 42px !important;
   }
 }
 
