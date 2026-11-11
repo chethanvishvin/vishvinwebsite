@@ -328,11 +328,6 @@ input, textarea, select { font-family: inherit; }
 
 
 /* ==== Accessibility & UI tweaks ==== */
-/* Navbar scrolled background and shadow */
-.navbar-wrapper.scrolled {
-  background: var(--bg-primary);
-  box-shadow: var(--shadow-sm);
-}
 /* Enlarge mobile hamburger tap target */
 .nav-mobile-btn {
   padding: 8px; /* minimum 44x44 dp */
@@ -870,21 +865,21 @@ input, textarea, select { font-family: inherit; }
 nav { position: sticky; top: 0; z-index: 100; width: 100%; }
 .navbar-wrapper { 
   padding: 6px 0; 
-  background: rgba(255, 255, 255, 0.72); 
-  backdrop-filter: blur(16px) saturate(180%); 
-  -webkit-backdrop-filter: blur(16px) saturate(180%); 
-  border-bottom: 1px solid rgba(15, 23, 42, 0.06); 
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.95); 
+  backdrop-filter: blur(28px) saturate(190%); 
+  -webkit-backdrop-filter: blur(28px) saturate(190%); 
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08); 
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.05);
   transition: all 0.35s var(--ease-out); 
   position: relative;
 }
 .navbar-wrapper.scrolled { 
   padding: 4px 0; 
-  background: rgba(255, 255, 255, 0.82); 
-  backdrop-filter: blur(20px) saturate(190%); 
-  -webkit-backdrop-filter: blur(20px) saturate(190%); 
-  border-bottom: 1px solid rgba(15, 23, 42, 0.09); 
-  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.07);
+  background: rgba(255, 255, 255, 0.98); 
+  backdrop-filter: blur(32px) saturate(200%); 
+  -webkit-backdrop-filter: blur(32px) saturate(200%); 
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1); 
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.08);
 }
 .navbar-inner { 
   display: flex; 
