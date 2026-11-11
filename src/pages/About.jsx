@@ -1,10 +1,80 @@
-import React from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Shield, Activity, Award, Cpu, Globe } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import ceoImg from '../assets/ceo.jpg';
 import cfoImg from '../assets/cfo.avif';
 import itInfraImg from '../assets/services/home-it-infra.jpg';
 import './About.css';
+
+const timeline = [
+  { 
+    year: '2017', 
+    event: 'Commenced Operations & Facility Management Services', 
+    bulletPoints: ['Provided skilled manpower for operating Any Time Payment machines at BESCOM.', 'Commenced initial operations across O&M divisions in September 2017.']
+  },
+  { 
+    year: '2018', 
+    event: 'Expanded Manpower Services for Utility Metering', 
+    bulletPoints: ['Secured a 3-year contract with BESCOM.', 'Provided manpower for spot meter reading and energy bill issuance in RAPDRP areas.', 'Handled the Build, Own, Operate & Maintain (BOOM) basis for ATP machines.']
+  },
+  { 
+    year: '2019', 
+    event: 'Scaling Operations & System Integrations', 
+    bulletPoints: ['Expanded utility support services across multiple new districts.', 'Began integrating modernized data logging systems for field operations.']
+  },
+  { 
+    year: '2020', 
+    event: 'Hardware Infrastructure & Enterprise Services', 
+    bulletPoints: ['Supplied and commissioned IT hardware and office infrastructure for field offices.', 'Partnered with KPTCL to provide comprehensive corporate office manpower services.']
+  },
+  { 
+    year: '2021', 
+    event: 'Facility Management & GIS Maintenance', 
+    bulletPoints: ['Delivered Facility Management Services (FMS) for 21 RAPDRP towns under CESCOM.', 'Provided manpower services for the maintenance of GIS systems at BWSSB.', 'Extended IPDS IT Phase-II implementation services to BESCOM.']
+  },
+  { 
+    year: '2022', 
+    event: 'Statewide IT Hardware Commissioning', 
+    bulletPoints: ['Supplied and installed IT hardware for Customer Care Centres under IPDS Phase-II for BESCOM.', 'Provided FMS across GESCOM, MESCOM, and CESCOM IPDS towns.', 'Managed ticketing systems and resolution for thousands of IT assets.']
+  },
+  { 
+    year: '2023', 
+    event: 'Smart Metering & Drone Inspections', 
+    bulletPoints: ['Executed replacement of electromechanical meters with electrostatic meters for HESCOM.', 'Conducted aerial inspections of EHV Transmission lines using Unmanned Aviation Systems (UAS/Drones) for KPTCL.', 'Supplied IT infrastructure to the Department of Public Library across Karnataka.']
+  },
+  { 
+    year: '2024', 
+    event: 'Zero Trust Network & Application Security', 
+    bulletPoints: [
+      'Awarded & successfully implemented Zero Trust Network Architecture for securing internet users of KPTCL, inaugurated by the Hon\'ble Minister of Energy, Government of Karnataka.',
+      'Deployed Application Access Control Systems and Secured Structured Cabling for KPTCL networks.',
+      'Implemented scalable web software for power requirements decision-making at KPTCL.'
+    ]
+  },
+  { 
+    year: '2025', 
+    event: 'Cloud Solutions & Metering Overhauls', 
+    bulletPoints: ['Replacing existing meters with new Static Meters across Kalaburagi O&M Zone for GESCOM.', 'Implementing an Enterprise Office Suite and Email Cloud solution for KPTCL.', 'Supplying and commissioning extensive desktop hardware for multiple client divisions.']
+  },
+  { 
+    year: '2026', 
+    event: 'Substations Resilient Network Architecture & UAS', 
+    bulletPoints: [
+      'Awarded contract for implementing Resilient Network Architecture across electrical substations of KPTCL to secure the entire OT infrastructure of KPTCL.',
+      'Conducting comprehensive UAS/Drone-based inspections and data modeling for the Bhadra Dam (KNNL).',
+      'Executing long-term hardware and network maintenance contracts.'
+    ]
+  },
+  { 
+    year: '2027', 
+    event: 'Next-Gen IT-OT SOC & NOC for Grid Cyber-Resilience', 
+    bulletPoints: [
+      'Proposing unified indigenous IT-OT SOC & NOC for State Load Dispatch Centres (SLDCs) aligning with CEA Guidelines 2021 & Regulations 2026.',
+      'Deploying NG-SIEM, SOAR, NBAD, UEBA, Data Diodes, and 24x7 Information Security Division (ISD) aligned with NLDC Model BoQ (Annexure-II) under PSDF funding.',
+      'Delivering Class-I Make in India cybersecurity solutions (≥50% indigenous content) in partnership with domestic OT-security leaders such as Shieldworkz.'
+    ]
+  },
+];
 
 export default function About() {
   const capabilities = [
@@ -95,6 +165,75 @@ export default function About() {
       ]
     }
   ];
+
+  const timelineCardRef = useRef(null);
+  const [activeTimelineIdx, setActiveTimelineIdx] = useState(0);
+  const activeTimelineIdxRef = useRef(0);
+  const lastWheelTimeTimeline = useRef(0);
+  const isHoveringTimeline = useRef(false);
+
+  useEffect(() => {
+    activeTimelineIdxRef.current = activeTimelineIdx;
+  }, [activeTimelineIdx]);
+
+  // Auto-advance timeline when not hovered
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (!isHoveringTimeline.current) {
+        setActiveTimelineIdx((prev) => (prev + 1) % timeline.length);
+      }
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Smooth wheel handler for Timeline Card - locks scroll inside component until complete
+  useEffect(() => {
+    const el = timelineCardRef.current;
+    if (!el) return;
+
+    const handleWheel = (e) => {
+      const maxIdx = timeline.length - 1;
+      if (e.deltaY > 0) {
+        // User scrolling DOWN
+        if (activeTimelineIdxRef.current < maxIdx) {
+          e.preventDefault();
+          e.stopPropagation();
+          const now = Date.now();
+          if (now - lastWheelTimeTimeline.current >= 200) {
+            lastWheelTimeTimeline.current = now;
+            setActiveTimelineIdx((prev) => Math.min(prev + 1, maxIdx));
+          }
+        }
+        // When at maxIdx, do NOT call preventDefault -> page scrolls down to next section!
+      } else if (e.deltaY < 0) {
+        // User scrolling UP
+        if (activeTimelineIdxRef.current > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          const now = Date.now();
+          if (now - lastWheelTimeTimeline.current >= 200) {
+            lastWheelTimeTimeline.current = now;
+            setActiveTimelineIdx((prev) => Math.max(prev - 1, 0));
+          }
+        }
+        // When at 0, do NOT call preventDefault -> page scrolls up to previous section!
+      }
+    };
+
+    el.addEventListener('wheel', handleWheel, { passive: false });
+
+    return () => {
+      el.removeEventListener('wheel', handleWheel);
+    };
+  }, []);
+
+  const nextMilestone = () => {
+    setActiveTimelineIdx((prev) => Math.min(prev + 1, timeline.length - 1));
+  };
+
+  const prevMilestone = () => {
+    setActiveTimelineIdx((prev) => Math.max(prev - 1, 0));
+  };
 
   return (
     <div className="about-page">
@@ -187,6 +326,339 @@ export default function About() {
                     <p>{item.desc}</p>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════ 3. COMPANY HISTORY & TIMELINE: OUR JOURNEY ════ */}
+      <section className="about-timeline-section" style={{ padding: '80px 0', background: 'var(--bg-secondary)' }}>
+        <div className="wrap">
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '36px' }}>
+            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '8px' }}>
+              COMPANY HISTORY
+            </div>
+            <h2
+              style={{
+                fontSize: 'clamp(28px, 2.6vw, 38px)',
+                fontWeight: 800,
+                letterSpacing: '-0.02em',
+                color: 'var(--text-main)',
+                margin: 0,
+                lineHeight: 1.2,
+              }}
+            >
+              Our <span style={{ color: 'var(--accent-blue)' }}>Journey</span>
+            </h2>
+            <p
+              style={{
+                fontSize: '15.5px',
+                color: 'var(--text-secondary)',
+                maxWidth: '640px',
+                margin: '12px auto 0',
+                lineHeight: 1.7,
+                textAlign: 'justify',
+                textJustify: 'inter-word',
+                textAlignLast: 'center',
+              }}
+            >
+              A decade of pioneering critical digital infrastructure, state power utility modernization, and sovereign cyber resilience across Karnataka.
+            </p>
+          </div>
+
+          <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+            {/* Timeline Animation Container (Original UI/UX) */}
+            <div
+              ref={timelineCardRef}
+              className="showcase-card-compact showcase-card-inner-padding"
+              onMouseEnter={() => {
+                isHoveringTimeline.current = true;
+              }}
+              onMouseLeave={() => {
+                isHoveringTimeline.current = false;
+              }}
+              style={{
+                display: 'flex',
+                gap: '24px',
+                alignItems: 'center',
+                height: '460px',
+                background: 'var(--bg-primary)',
+                borderRadius: '20px',
+                border: '1px solid var(--border-light)',
+                padding: '38px 32px',
+                boxShadow: '0 12px 40px rgba(0,0,0,0.25)',
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+            >
+              {/* Left Ruler & Animated Vertical Sliding Year Indicator */}
+              <div
+                className="showcase-ruler-col"
+                style={{
+                  width: '180px',
+                  height: '100%',
+                  flexShrink: 0,
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  overflow: 'hidden',
+                  borderRight: '1px solid var(--border-light)',
+                  paddingRight: '14px',
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
+                  maskImage:
+                    'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
+                }}
+              >
+                {/* Fake Ruler */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: '8px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
+                  }}
+                >
+                  {timeline.map((_, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        width: i === activeTimelineIdx ? '16px' : '8px',
+                        height: i === activeTimelineIdx ? '2px' : '1px',
+                        background:
+                          i === activeTimelineIdx
+                            ? 'var(--accent-blue)'
+                            : 'var(--text-muted)',
+                        transition: 'all 0.3s ease',
+                      }}
+                    />
+                  ))}
+                </div>
+
+                {/* Big Animated Sliding Year Digits (No Truncation) */}
+                <div
+                  className="showcase-ruler-digits"
+                  style={{
+                    position: 'absolute',
+                    left: '34px',
+                    top: '50%',
+                    width: '130px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    transition:
+                      'transform 0.5s cubic-bezier(0.2, 1, 0.3, 1)',
+                    transform: `translateY(calc(-32px - (64px * ${activeTimelineIdx})))`,
+                    zIndex: 1,
+                  }}
+                >
+                  {timeline.map((item, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        height: '64px',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <div
+                        className="showcase-ruler-digit-text"
+                        style={{
+                          fontSize: 'clamp(32px, 3vw, 42px)',
+                          fontWeight: 800,
+                          lineHeight: 1,
+                          color:
+                            i === activeTimelineIdx
+                              ? 'var(--accent-blue)'
+                              : 'var(--border-medium)',
+                          transition:
+                            'color 0.3s ease, transform 0.3s ease',
+                          transform:
+                            i === activeTimelineIdx
+                              ? 'scale(1.1)'
+                              : 'scale(0.9)',
+                          fontFamily: "'Plus Jakarta Sans', sans-serif",
+                          letterSpacing: '0.02em',
+                        }}
+                      >
+                        {item.year}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Event Details with Smooth Transition */}
+              <div
+                style={{
+                  flex: 1,
+                  height: '100%',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  paddingLeft: '4px',
+                }}
+              >
+                {timeline.map((item, i) => {
+                  const isActive = i === activeTimelineIdx;
+                  return (
+                    <div
+                      key={i}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'center',
+                        gap: '14px',
+                        opacity: isActive ? 1 : 0,
+                        transform: isActive
+                          ? 'translateY(0) scale(1)'
+                          : i < activeTimelineIdx
+                          ? 'translateY(-25px) scale(0.95)'
+                          : 'translateY(25px) scale(0.95)',
+                        pointerEvents: isActive ? 'auto' : 'none',
+                        transition:
+                          'all 0.5s cubic-bezier(0.2, 1, 0.3, 1)',
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <span
+                          className="mono-text"
+                          style={{
+                            fontSize: '11px',
+                            color: 'var(--accent-blue)',
+                            fontWeight: 600,
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.15em',
+                          }}
+                        >
+                          JANUARY {item.year}
+                        </span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <span
+                            style={{
+                              fontSize: '11px',
+                              color: 'var(--text-muted)',
+                            }}
+                          >
+                            Milestone {i + 1}/{timeline.length}
+                          </span>
+                          <button
+                            type="button"
+                            aria-label="Previous Milestone"
+                            onClick={prevMilestone}
+                            disabled={activeTimelineIdx === 0}
+                            style={{
+                              border: '1px solid var(--border-light)',
+                              background: 'transparent',
+                              borderRadius: '6px',
+                              padding: '3px 5px',
+                              cursor: activeTimelineIdx === 0 ? 'not-allowed' : 'pointer',
+                              color: activeTimelineIdx === 0 ? 'var(--border-medium)' : 'var(--text-main)',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                            }}
+                          >
+                            <ChevronLeft size={12} />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Next Milestone"
+                            onClick={nextMilestone}
+                            disabled={activeTimelineIdx === timeline.length - 1}
+                            style={{
+                              border: '1px solid var(--border-light)',
+                              background: 'transparent',
+                              borderRadius: '6px',
+                              padding: '3px 5px',
+                              cursor: activeTimelineIdx === timeline.length - 1 ? 'not-allowed' : 'pointer',
+                              color: activeTimelineIdx === timeline.length - 1 ? 'var(--border-medium)' : 'var(--text-main)',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                            }}
+                          >
+                            <ChevronRight size={12} />
+                          </button>
+                        </div>
+                      </div>
+
+                      <h3
+                        style={{
+                          fontSize: 'clamp(18px, 1.6vw, 22px)',
+                          fontWeight: 700,
+                          lineHeight: 1.35,
+                          color: 'var(--text-main)',
+                          margin: 0,
+                          letterSpacing: '-0.01em',
+                        }}
+                      >
+                        {item.event}
+                      </h3>
+
+                      {item.bulletPoints && (
+                        <ul
+                          style={{
+                            margin: 0,
+                            paddingLeft: '18px',
+                            color: 'var(--text-secondary)',
+                            fontSize: '14px',
+                            lineHeight: 1.6,
+                            fontWeight: 400,
+                            textAlign: 'justify',
+                            textJustify: 'inter-word',
+                          }}
+                        >
+                          {item.bulletPoints.map((bp, idx) => (
+                            <li key={idx} style={{ marginBottom: '6px' }}>
+                              {bp}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bottom Year Indicator Bar */}
+            <div
+              style={{
+                display: 'flex',
+                gap: '8px',
+                justifyContent: 'center',
+                marginTop: '16px',
+                flexShrink: 0,
+              }}
+            >
+              {timeline.map((item, i) => (
+                <div
+                  key={i}
+                  onClick={() => setActiveTimelineIdx(i)}
+                  title={item.year}
+                  style={{
+                    width: i === activeTimelineIdx ? '28px' : '8px',
+                    height: '8px',
+                    borderRadius: '4px',
+                    background:
+                      i === activeTimelineIdx
+                        ? 'var(--accent-blue)'
+                        : 'var(--border-medium)',
+                    transition: 'all 0.3s ease',
+                    cursor: 'pointer',
+                  }}
+                />
               ))}
             </div>
           </div>
