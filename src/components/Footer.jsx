@@ -29,10 +29,10 @@ export default function Footer() {
     <footer style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-light)', padding: '44px 0 24px' }}>
       <div className="wrap">
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '32px 40px', marginBottom: '28px', alignItems: 'start' }}>
+        <div className="footer-grid">
           
           {/* Col 1: Brand */}
-          <div style={{ maxWidth: '340px' }}>
+          <div className="footer-col footer-col-brand">
             <Link to="/" style={{ display: 'inline-block', marginBottom: '14px' }}>
               <img src={logoImg} alt="Vishvin Technologies" style={{ height: '38px', objectFit: 'contain' }} />
             </Link>
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
 
           {/* Col 2: Navigation */}
-          <div>
+          <div className="footer-col footer-col-company">
             <div style={{ fontSize: '11.5px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '14px' }}>Company</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {navLinks.map(l => (
@@ -54,11 +54,11 @@ export default function Footer() {
           </div>
 
           {/* Col 3: Services */}
-          <div>
+          <div className="footer-col footer-col-services">
             <div style={{ fontSize: '11.5px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '14px' }}>Core Solutions</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {serviceLinks.map(s => (
-                <Link key={s.id} to={`/services/${s.id}`} className="footer-link" style={{ fontSize: '13.5px', color: 'var(--text-secondary)', transition: 'color 0.2s ease', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <Link key={s.id} to={`/services/${s.id}`} className="footer-link" style={{ fontSize: '13.5px', color: 'var(--text-secondary)', transition: 'color 0.2s ease', lineHeight: 1.45 }}>
                   {s.name}
                 </Link>
               ))}
@@ -66,7 +66,7 @@ export default function Footer() {
           </div>
 
           {/* Col 4: Contact */}
-          <div>
+          <div className="footer-col footer-col-contact">
             <div style={{ fontSize: '11.5px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-main)', marginBottom: '14px' }}>Headquarters</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>

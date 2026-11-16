@@ -165,7 +165,7 @@ export default function Career() {
                   <>
                     {currentJobs.map((job) => (
                       <div key={job.id} className="reveal-stagger corp-card" style={{ padding: '36px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
-                        <div style={{ flex: 1, minWidth: '300px' }}>
+                        <div style={{ flex: 1, minWidth: 'min(300px, 100%)' }}>
                           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '18px' }}>
                             <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                               <Folder size={12} /> {job.department}
@@ -236,48 +236,47 @@ export default function Career() {
             </p>
           </div>
 
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-            gap: '20px',
-            marginBottom: '60px'
-          }}>
+          <div className="career-perks-single-line">
             {[
-              { icon: <Rocket size={22} />, title: 'Cutting-Edge Projects', desc: 'Work on state-wide smart grid deployments, autonomous drone systems, and Azure IoT platforms.' },
-              { icon: <Globe size={22} />, title: 'Real Impact', desc: 'Your work directly modernizes Karnataka\'s critical utility infrastructure for millions of citizens.' },
-              { icon: <TrendingUp size={22} />, title: 'Career Growth', desc: 'Structured pathways from graduate engineer to systems architect with certified technical training.' },
-              { icon: <Handshake size={22} />, title: 'Collaborative Culture', desc: '500+ professionals working across IoT, cloud, cybersecurity, and drone divisions.' },
-              { icon: <ShieldCheck size={22} />, title: 'Job Security', desc: 'Government and enterprise long-term contracts providing stable, mission-critical engagements.' },
-              { icon: <Trophy size={22} />, title: 'Institutional Recognition', desc: 'CMMI Level 3 and ISO-certified environment with industry-recognized engineering practices.' },
+              { icon: <Rocket size={20} />, title: 'Cutting-Edge Projects', desc: 'Work on state-wide smart grid deployments, autonomous drone systems, and Azure IoT platforms.' },
+              { icon: <Globe size={20} />, title: 'Real Impact', desc: 'Your work directly modernizes Karnataka\'s critical utility infrastructure for millions of citizens.' },
+              { icon: <TrendingUp size={20} />, title: 'Career Growth', desc: 'Structured pathways from graduate engineer to systems architect with certified technical training.' },
+              { icon: <Handshake size={20} />, title: 'Collaborative Culture', desc: '500+ professionals working across IoT, cloud, cybersecurity, and drone divisions.' },
+              { icon: <ShieldCheck size={20} />, title: 'Job Security', desc: 'Government and enterprise long-term contracts providing stable, mission-critical engagements.' },
+              { icon: <Trophy size={20} />, title: 'Institutional Recognition', desc: 'CMMI Level 3 and ISO-certified environment with industry-recognized engineering practices.' },
             ].map((b, i) => (
               <div 
                 key={i} 
-                className="reveal-stagger" 
+                className="reveal-stagger career-perk-card" 
                 style={{ 
-                  padding: '32px 28px', 
+                  padding: '24px 20px', 
                   background: 'rgba(255, 255, 255, 0.03)', 
                   border: '1px solid rgba(255, 255, 255, 0.08)',
-                  borderRadius: '12px',
+                  borderRadius: '14px',
                   display: 'flex',
                   flexDirection: 'column',
-                  transition: 'all 0.3s ease'
+                  transition: 'all 0.3s ease',
+                  boxSizing: 'border-box',
+                  height: '100%',
                 }}
                 onMouseOver={e => {
                   e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
                   e.currentTarget.style.borderColor = 'var(--accent-blue)';
+                  e.currentTarget.style.transform = 'translateY(-4px)';
                 }}
                 onMouseOut={e => {
                   e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
                   e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                  e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
-                <div style={{ color: 'var(--accent-blue)', marginBottom: '18px', display: 'inline-flex' }}>
-                  <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: 'var(--accent-blue-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(37, 99, 235, 0.25)' }}>
-                    {React.cloneElement(b.icon, { strokeWidth: 1.5, size: 22 })}
+                <div style={{ color: 'var(--accent-blue)', marginBottom: '16px', display: 'inline-flex' }}>
+                  <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'var(--accent-blue-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(37, 99, 235, 0.25)' }}>
+                    {React.cloneElement(b.icon, { strokeWidth: 1.5, size: 20 })}
                   </div>
                 </div>
-                <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '10px', letterSpacing: '-0.01em', color: '#fff', lineHeight: 1.35 }}>{b.title}</h3>
-                <p style={{ fontSize: '14px', color: 'var(--text-muted-dark)', lineHeight: 1.65, margin: 0, fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word' }}>{b.desc}</p>
+                <h3 style={{ fontSize: '15.5px', fontWeight: 700, marginBottom: '8px', letterSpacing: '-0.01em', color: '#fff', lineHeight: 1.3 }}>{b.title}</h3>
+                <p style={{ fontSize: '13px', color: 'var(--text-muted-dark)', lineHeight: 1.6, margin: 0, fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word' }}>{b.desc}</p>
               </div>
             ))}
           </div>

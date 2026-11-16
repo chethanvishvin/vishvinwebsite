@@ -84,7 +84,7 @@ export default function Navbar() {
     <>
       <nav>
         <div className={`navbar-wrapper${scrolled ? ' scrolled' : ''}`}>
-          <div className="navbar-inner">
+          <div className="navbar-inner" style={{ width: '100%', maxWidth: '100%', padding: '0 24px', boxSizing: 'border-box' }}>
 
             {/* Split Logo: Emblem Icon + Enlarged Text */}
             <a href="/" onClick={handleLogoClick} className="nav-logo-wrap">

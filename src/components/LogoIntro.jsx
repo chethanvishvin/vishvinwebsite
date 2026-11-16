@@ -44,8 +44,20 @@ export default function LogoIntro({ onComplete }) {
   const taglineRef = useRef(null);
   const textContainerRef = useRef(null);
   const shineRef = useRef(null);
+  const tlRef = useRef(null);
 
   const [isFinished, setIsFinished] = useState(false);
+
+  // Keyboard shortcut listener to skip (Esc / Space / Enter)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        handleSkip();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isFinished]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -76,6 +88,7 @@ export default function LogoIntro({ onComplete }) {
           handleFinish();
         }
       });
+      tlRef.current = tl;
 
       // 1. Smooth & Relaxed Convergence of Emblem Shards (Slower pace)
       tl.to([topPieceRef.current, bottomPieceRef.current, leftPieceRef.current, rightPieceRef.current], {
@@ -172,6 +185,30 @@ export default function LogoIntro({ onComplete }) {
     }
   };
 
+  // Skip handler triggered when user clicks anywhere on the screen
+  const handleSkip = () => {
+    if (isFinished) return;
+    setIsFinished(true);
+
+    // Stop active GSAP timeline immediately
+    if (tlRef.current) {
+      tlRef.current.kill();
+    }
+
+    if (containerRef.current) {
+      gsap.killTweensOf([containerRef.current, brandLockupRef.current]);
+      gsap.to(containerRef.current, {
+        opacity: 0,
+        duration: 0.3,
+        ease: 'power2.out',
+        onComplete: () => {
+          if (onComplete) onComplete();
+        },
+      });
+    } else {
+      if (onComplete) onComplete();
+    }
+  };
 
   const letterImages = [
     letter1Img, // v
@@ -186,6 +223,7 @@ export default function LogoIntro({ onComplete }) {
   return (
     <div
       ref={containerRef}
+      onClick={handleSkip}
       style={{
         position: 'fixed',
         inset: 0,
@@ -197,6 +235,7 @@ export default function LogoIntro({ onComplete }) {
         overflow: 'hidden',
         userSelect: 'none',
         WebkitFontSmoothing: 'antialiased',
+        cursor: 'default',
         pointerEvents: isFinished ? 'none' : 'auto',
       }}
     >

@@ -13,6 +13,8 @@ import droneGeospatialImg from '../assets/services/drone-geospatial.png';
 import meteringBillingHomeImg from '../assets/services/metering-billing-home.jpg';
 import digitalLibraryImg from '../assets/services/digital-library-new.jpg';
 import meterInstallationImg from '../assets/services/meter-installation.jpg';
+import networkRackImg from '../assets/services/network-integration-rack.jpg';
+import vmsImg from '../assets/services/vms.jpg';
 import logoKreis from '../assets/services/07 KREIS.avif';
 import logoGok from '../assets/services/08 GOK.avif';
 import logoTribal from '../assets/services/09 Department of tribal welfare.avif';
@@ -38,7 +40,7 @@ export default function Home() {
       title: 'IT & OT Security Operations Center (SOC) for Energy Department',
       desc: (
         <>
-          Establishing unified, indigenous <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Security Operations Centres (SOC) and Network Operations Centres (NOC) for State Load Dispatch Centres (SLDCs)</strong> and Energy Department utilities. Engineered in accordance with <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>CEA Cyber Security Guidelines 2021 & Regulations 2026</strong>, our architecture provides 24x7 Information Security Division (ISD) oversight, Purdue-model OT/IT boundary isolation via hardware Data Diodes, automated 6-hour incident escalation to CSIRT-Power/CERT-In, and full alignment with the <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>NLDC Model BoQ (Annexure-II)</strong> under Make in India.
+          Establishing unified, indigenous <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Security Operations Centres (SOC) and Network Operations Centres (NOC) for State Load Dispatch Centres (SLDCs)</strong> and Energy Department utilities. Engineered in accordance with <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>CEA Cyber Security Guidelines 2021 & Regulations 2026</strong>, our architecture provides 24x7 Information Security Division (ISD) oversight, Purdue-model OT/IT boundary isolation via hardware Data Diodes, automated 6-hour incident escalation to CSIRT-Power/CERT-In, and strict adherence to Make in India Class-I local supplier standards.
         </>
       ),
       bg: itOtSocImg
@@ -51,7 +53,7 @@ export default function Home() {
           Turnkey deployment and successful implementation of <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Zero Trust Network Architecture (ZTNA)</strong> securing internet and corporate application users across <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Karnataka Power Transmission Corporation Limited (KPTCL)</strong>. Officially inaugurated by the Hon'ble Minister of Energy, Government of Karnataka, this deployment enforces granular Least Privilege access, identity federation, and outbound SSL inspection powered by Zscaler technology.
         </>
       ),
-      bg: homeCloudIotImg
+      bg: datacenterImg
     },
     {
       id: 'ai-ml-software',
@@ -111,7 +113,7 @@ export default function Home() {
           Streamlining innocent victim cyber fraud resolution workflows for Bangalore District Police in line with Karnataka Police IT standards. Features <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>automated WhatsApp complaint intake, high-speed bank Excel parsing (10k+ rows in &lt; 5 mins), intelligent data matching, automated FIR drafting</strong>, and bank/court notice dispatch on secure police infrastructure.
         </>
       ),
-      bg: datacenterImg
+      bg: vmsImg
     },
     {
       id: 'rna-software',
@@ -121,7 +123,7 @@ export default function Home() {
           Specialized network resilience monitoring and automated configuration software actively deployed to secure and harden <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Operational Technology (OT) networks across electrical substations of KPTCL</strong>. Delivers sub-second Ethernet ring failover, port-level MAC defense, and industrial VLAN isolation for zero-downtime grid telemetry.
         </>
       ),
-      bg: homeItInfraImg
+      bg: networkRackImg
     },
   ];
 
@@ -242,22 +244,22 @@ export default function Home() {
       {/* 2. VISION SECTION (Dark Theme) */}
       <section style={{ background: '#0a0a0a', color: '#fff', padding: '80px 0' }}>
         <div className="wrap">
-          <div style={{ display: 'grid', gridTemplateColumns: '1.08fr 0.92fr', gap: 'clamp(36px, 4.5vw, 68px)', alignItems: 'center' }}>
+          <div className="home-vision-grid">
             <div className="reveal-left">
               <div className="kicker kicker-dark" style={{ marginBottom: '14px' }}>OUR EXPERTISE</div>
               <h2 style={{
-                fontSize: 'clamp(23px, 2.2vw, 30px)',
+                fontSize: 'clamp(21px, 2.1vw, 29px)',
                 fontWeight: 800,
                 lineHeight: 1.35,
                 color: '#fff',
                 marginBottom: '24px',
                 letterSpacing: '-0.02em',
-                maxWidth: '580px',
+                maxWidth: '680px',
                 textAlign: 'left'
               }}>
-                We build secure, resilient, and<br />
-                mission-critical digital infrastructure<br />
-                for utilities, governments & enterprises.
+                <span style={{ display: 'block' }}>We build secure, resilient, and</span>
+                <span style={{ display: 'block' }}>mission-critical infrastructure for</span>
+                <span style={{ display: 'block' }}>governments, utilities & enterprises.</span>
               </h2>
               <p style={{
                 fontSize: '16px',
@@ -294,7 +296,7 @@ export default function Home() {
             {services.map((svc, i) => {
               const isEven = i % 2 === 0;
               return (
-                <div key={i} className="corp-card" style={{ padding: '36px 40px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'center' }}>
+                <div key={i} className="corp-card home-service-row">
                   {/* TEXT */}
                   <div className={isEven ? "reveal-left" : "reveal-right"} style={{ order: isEven ? 1 : 2, display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <h3 style={{ fontSize: '22px', fontWeight: 700, letterSpacing: '-0.01em', margin: 0, lineHeight: 1.35, color: 'var(--text-main)' }}>

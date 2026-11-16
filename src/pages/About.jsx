@@ -70,7 +70,7 @@ const timeline = [
     event: 'Next-Gen IT-OT SOC & NOC for Grid Cyber-Resilience', 
     bulletPoints: [
       'Proposing unified indigenous IT-OT SOC & NOC for State Load Dispatch Centres (SLDCs) aligning with CEA Guidelines 2021 & Regulations 2026.',
-      'Deploying NG-SIEM, SOAR, NBAD, UEBA, Data Diodes, and 24x7 Information Security Division (ISD) aligned with NLDC Model BoQ (Annexure-II) under PSDF funding.',
+      'Deploying NG-SIEM, SOAR, NBAD, UEBA, Data Diodes, and 24x7 Information Security Division (ISD) operations adhering to national power grid security frameworks.',
       'Delivering Class-I Make in India cybersecurity solutions (≥50% indigenous content) in partnership with domestic OT-security leaders such as Shieldworkz.'
     ]
   },
@@ -124,20 +124,6 @@ export default function About() {
       title: 'Accountability on the Ground',
       desc: 'Taking full ownership of technical challenges through transparent collaboration, agile field deployment, and unwavering adherence to government and enterprise utility regulations.'
     }
-  ];
-
-  const partners = [
-    'DELL Technologies',
-    'Cisco Systems',
-    'Fortinet',
-    'Hewlett Packard Enterprise',
-    'Red Hat',
-    'Vertiv',
-    'Sophos',
-    'Zscaler',
-    'Shieldworkz (OT Security)',
-    'EnGenius',
-    'D-Link'
   ];
 
   const leaders = [
@@ -225,6 +211,21 @@ export default function About() {
     return () => {
       el.removeEventListener('wheel', handleWheel);
     };
+  }, []);
+
+  // Helper for scroll reveal animations on About page
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal, .reveal-stagger, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+        }
+      });
+    }, { threshold: 0.08 });
+
+    els.forEach(el => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   const nextMilestone = () => {
@@ -768,32 +769,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* ════ 6. ENTERPRISE OEM ECOSYSTEM ════ */}
-      <section className="about-partners-section">
-        <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '36px' }}>
-            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
-              TECHNOLOGY ECOSYSTEM
-            </div>
-            <h2 className="sec-title">
-              Enterprise Technology Partners
-            </h2>
-            <p className="sec-desc" style={{ margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word' }}>
-              We integrate proven, enterprise-grade hardware and software stacks from the world's leading technology brands.
-            </p>
-          </div>
-
-          <div className="about-partners-grid reveal-stagger">
-            {partners.map((p, idx) => (
-              <div key={idx} className="partner-badge">
-                {p}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════ 7. EXECUTIVE CTA BANNER ════ */}
+      {/* ════ 6. EXECUTIVE CTA BANNER ════ */}
       <section className="about-cta-banner">
         <div className="wrap">
           <div className="about-cta-inner reveal" style={{ maxWidth: '760px', margin: '0 auto', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
