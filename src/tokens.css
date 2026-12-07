@@ -1,0 +1,70 @@
+/* ============================================================================
+   VISHVIN TECHNOLOGIES — PRECISION TELEMETRY & GRID INFRASTRUCTURE TOKENS
+   ============================================================================ */
+
+:root {
+  /* Single Global Font Family */
+  --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Locked Uniform Typography Scale */
+  --fs-h1: clamp(2.25rem, 1.8rem + 2.1vw, 3.375rem);   /* 36px -> 54px */
+  --lh-h1: 1.1;
+  --ls-h1: -0.03em;
+
+  --fs-h2: clamp(1.75rem, 1.45rem + 1.35vw, 2.5rem);   /* 28px -> 40px */
+  --lh-h2: 1.15;
+  --ls-h2: -0.025em;
+
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);  /* 22px -> 28px */
+  --lh-h3: 1.25;
+  --ls-h3: -0.02em;
+
+  --fs-h4: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem); /* 18px -> 20px */
+  --lh-h4: 1.35;
+  --ls-h4: -0.01em;
+
+  --fs-h5: 1.0625rem;                                  /* 17px fixed */
+  --lh-h5: 1.4;
+  --ls-h5: -0.005em;
+
+  --fs-h6: 0.9375rem;                                  /* 15px fixed */
+  --lh-h6: 1.45;
+  --ls-h6: 0.01em;
+
+  --fs-body: 1rem;                                     /* 16px fixed */
+  --lh-body: 1.65;
+
+  --fs-body-sm: 0.875rem;                              /* 14px fixed */
+  --lh-body-sm: 1.55;
+
+  --fs-caption: 0.75rem;                               /* 12px fixed */
+  --lh-caption: 1.4;
+  --ls-caption: 0.08em;
+
+  /* Precision Enterprise Color System */
+  --bg-obsidian: #060a12;
+  --bg-slate-dark: #0d1424;
+  --bg-elevated-dark: #131c31;
+  --bg-alabaster: #f8fafc;
+  --bg-surface-light: #ffffff;
+
+  --accent-cyan: #00e5ff;
+  --accent-cyan-dim: rgba(0, 229, 255, 0.14);
+  --accent-amber: #f59e0b;
+  --accent-amber-dim: rgba(245, 158, 11, 0.14);
+
+  --text-on-dark: #f8fafc;
+  --text-muted-dark: #94a3b8;
+  --text-on-light: #0f172a;
+  --text-muted-light: #475569;
+
+  --border-dark: rgba(255, 255, 255, 0.09);
+  --border-light: #e2e8f0;
+
+  /* Precision Motion Curves & Spacing */
+  --ease-precision: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-max: 1280px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}

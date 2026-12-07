@@ -1,17 +1,22 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Gauge, Radar, Network, Library, ShieldAlert, ShieldCheck, Lock, Cpu, Users, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Gauge, Radar, Network, Library, ShieldAlert, ShieldCheck, Lock, Cpu, Users } from 'lucide-react';
 import servicesHeroImg from '../assets/about-hero-banner.jpg';
+import TelemetryGridCanvas from '../components/motion/TelemetryGridCanvas';
+import SpotlightCard from '../components/motion/SpotlightCard';
+import MagneticButton from '../components/motion/MagneticButton';
+import ServiceSchematicIcon from '../components/motion/ServiceSchematicIcon';
 
 // Import service visuals
 import itOtSocImg from '../assets/services/it-ot-soc.jpg';
-import homeCloudIotImg from '../assets/services/home-cloud-iot.jpg';
-import homeItInfraImg from '../assets/services/home-it-infra.jpg';
+import zeroTrustImg from '../assets/services/zero-trust-ztna.jpg';
+import aiMlSoftwareImg from '../assets/services/ai-ml-software.jpg';
 import droneGeospatialImg from '../assets/services/drone-geospatial.png';
 import digitalLibraryImg from '../assets/services/digital-library-new.jpg';
 import meterInstallationImg from '../assets/services/meter-installation.jpg';
 import meteringBillingHomeImg from '../assets/services/metering-billing-home.jpg';
-import datacenterImg from '../assets/datacenter-server.jpg';
+import amiNewImg from '../assets/services/ami-new.jpg';
 import networkRackImg from '../assets/services/network-integration-rack.jpg';
 import vmsImg from '../assets/services/vms.jpg';
 
@@ -53,7 +58,7 @@ const itInfrastructure = [
     title: 'Zero Trust Cyber Security System (Zscaler)',          
     desc: 'Turnkey Zero Trust Network Architecture deployed for securing KPTCL and Energy Department internet users, officially inaugurated by the Hon\'ble Minister of Energy, Government of Karnataka.',        
     tag: 'Zero Trust / SASE',
-    bg: datacenterImg,
+    bg: zeroTrustImg,
   },
   { 
     id: 'drone',
@@ -89,7 +94,7 @@ const products = [
     title: 'Web Enabled Software Development & Deployment by using AI & ML',          
     desc: 'High-availability enterprise web portals, predictive power demand-forecasting models, automated workflow approvals, and deep learning analytics for power utility governance.',        
     tag: 'AI & Enterprise Web',
-    bg: homeItInfraImg,
+    bg: aiMlSoftwareImg,
   },
   { 
     id: 'wfms',
@@ -114,6 +119,14 @@ const products = [
     desc: 'Specialized network resilience monitoring and configuration software actively securing and hardening Operational Technology (OT) networks across electrical substations of KPTCL.',                  
     tag: 'OT Network Defense',  
     bg: networkRackImg,
+  },
+  { 
+    id: 'meter-replacement-software',
+    icon: <Gauge />, 
+    title: 'Meter Replacement Software',  
+    desc: 'Field tracking and audit software for old-to-new meter replacements—logging consumer account details, old meter serial & final reading, new meter serial binding, GPS location, and photo proof.',                  
+    tag: 'Meter Replacement Tracking',  
+    bg: amiNewImg,
   },
 ];
 
@@ -140,410 +153,71 @@ const partners = [
   { name: 'Check Point', src: logoCheckPoint, category: 'Security' },
 ];
 
-// Reusable Modular Showcase Card Component for Distinct Divisions
-function ShowcaseCarouselCard({
-  items,
-  activeIdx,
-  setActiveIdx,
-  navigate,
-  cardRef,
-  isHoveringRef,
-}) {
-  const touchStartX = useRef(0);
-  const touchStartY = useRef(0);
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e) => {
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    const deltaY = e.changedTouches[0].clientY - touchStartY.current;
-    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-      if (deltaX < 0) {
-        setActiveIdx((prev) => Math.min(prev + 1, items.length - 1));
-      } else {
-        setActiveIdx((prev) => Math.max(prev - 1, 0));
-      }
-    }
-  };
-
+// Reusable Compact Horizontal Portfolio Row Card (All items visible at once, Blue-only corporate theme)
+function PortfolioItemCard({ svc, index, navigate, shouldReduceMotion, variant = 'service' }) {
+  const isProduct = variant === 'product';
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <div
-        ref={cardRef}
-        className="showcase-card-compact"
-        onMouseEnter={() => {
-          isHoveringRef.current = true;
-        }}
-        onMouseLeave={() => {
-          isHoveringRef.current = false;
-        }}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        style={{
-          position: 'relative',
-          height: '570px',
-          borderRadius: '20px',
-          border: '1px solid var(--border-light)',
-          background: 'var(--bg-primary)',
-          boxShadow: '0 12px 36px rgba(0,0,0,0.08)',
-          overflow: 'hidden',
-          transition: 'box-shadow 0.3s ease, border-color 0.3s ease',
-        }}
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{
+        duration: 0.45,
+        delay: Math.min(index * 0.05, 0.2),
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      style={{ display: 'flex', flex: 1 }}
+    >
+      <SpotlightCard
+        as="article"
+        variant="light"
+        className={`services-horizontal-card${isProduct ? ' services-horizontal-card-product' : ''}`}
+        onClick={() => navigate(`/services/${svc.id}`)}
       >
-        {items.map((svc, i) => {
-          const isActive = i === activeIdx;
-          return (
-            <div
-              key={i}
-              style={{
-                position: 'absolute',
-                inset: 0,
-                padding: '24px 26px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                opacity: isActive ? 1 : 0,
-                transform: isActive
-                  ? 'translateY(0) scale(1)'
-                  : i < activeIdx
-                  ? 'translateY(-24px) scale(0.97)'
-                  : 'translateY(24px) scale(0.97)',
-                pointerEvents: isActive ? 'auto' : 'none',
-                transition: 'all 0.5s cubic-bezier(0.2, 1, 0.3, 1)',
-              }}
-            >
-              {/* Top Visual Image Banner with Tag & Icon Overlay */}
-              <div
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  height: '190px',
-                  borderRadius: '14px',
-                  overflow: 'hidden',
-                  background: '#090d16',
-                  boxShadow: '0 6px 20px rgba(0,0,0,0.12)',
-                  flexShrink: 0,
-                  cursor: 'pointer',
-                }}
-                onClick={() => navigate(`/services/${svc.id}`)}
-              >
-                <img
-                  src={svc.bg}
-                  alt={svc.title}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    display: 'block',
-                    transition: 'transform 0.5s ease',
-                  }}
-                  onMouseOver={(e) => (e.currentTarget.style.transform = 'scale(1.04)')}
-                  onMouseOut={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                />
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background:
-                      'linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%)',
-                  }}
-                />
-
-                {/* Floating Tag Badge */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '12px',
-                    left: '12px',
-                    background: 'rgba(15, 23, 42, 0.85)',
-                    backdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    padding: '4px 12px',
-                    borderRadius: '20px',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: '#60a5fa',
-                  }}
-                >
-                  {svc.tag}
-                </div>
-
-                {/* Floating Icon Badge */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    bottom: '12px',
-                    right: '12px',
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '50%',
-                    background: 'rgba(37, 99, 235, 0.9)',
-                    backdropFilter: 'blur(8px)',
-                    border: '1px solid rgba(255, 255, 255, 0.3)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#ffffff',
-                    boxShadow: '0 4px 12px rgba(37,99,235,0.4)',
-                  }}
-                >
-                  {React.cloneElement(svc.icon, {
-                    size: 20,
-                    strokeWidth: 2,
-                  })}
-                </div>
-              </div>
-
-              {/* Middle: Title & Justified Description */}
-              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '16px 2px 8px' }}>
-                <h3
-                  onClick={() => navigate(`/services/${svc.id}`)}
-                  style={{
-                    fontSize: 'clamp(18px, 1.35vw, 21px)',
-                    fontWeight: 700,
-                    marginBottom: '10px',
-                    color: 'var(--text-main)',
-                    letterSpacing: '-0.015em',
-                    lineHeight: 1.3,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {svc.title}
-                </h3>
-                <p
-                  style={{
-                    fontSize: '14px',
-                    color: 'var(--text-secondary)',
-                    lineHeight: 1.68,
-                    margin: 0,
-                    fontWeight: 400,
-                    textAlign: 'justify',
-                    textJustify: 'inter-word',
-                  }}
-                >
-                  {svc.desc}
-                </p>
-              </div>
-
-              {/* Bottom: Action Buttons & Navigation Controls */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  borderTop: '1px solid var(--border-light)',
-                  paddingTop: '16px',
-                  marginTop: 'auto',
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => navigate(`/services/${svc.id}`)}
-                  className="btn-corp-primary"
-                  style={{ padding: '9px 20px', fontSize: '12.5px', minHeight: '40px' }}
-                >
-                  Explore Details <ArrowRight size={14} strokeWidth={2} />
-                </button>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <button
-                    type="button"
-                    aria-label="Previous Project"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveIdx((prev) => Math.max(prev - 1, 0));
-                    }}
-                    disabled={activeIdx === 0}
-                    style={{
-                      border: '1px solid var(--border-light)',
-                      background: 'var(--bg-secondary)',
-                      borderRadius: '8px',
-                      padding: '7px 11px',
-                      cursor: activeIdx === 0 ? 'not-allowed' : 'pointer',
-                      color: activeIdx === 0 ? 'var(--border-medium)' : 'var(--text-main)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      transition: 'all 0.2s ease',
-                    }}
-                  >
-                    <ChevronLeft size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next Project"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveIdx((prev) => Math.min(prev + 1, items.length - 1));
-                    }}
-                    disabled={activeIdx === items.length - 1}
-                    style={{
-                      border: '1px solid var(--border-light)',
-                      background: 'var(--bg-secondary)',
-                      borderRadius: '8px',
-                      padding: '7px 11px',
-                      cursor: activeIdx === items.length - 1 ? 'not-allowed' : 'pointer',
-                      color: activeIdx === items.length - 1 ? 'var(--border-medium)' : 'var(--text-main)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      transition: 'all 0.2s ease',
-                    }}
-                  >
-                    <ChevronRight size={16} />
-                  </button>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Bottom Dot Progress Bar */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '8px',
-          marginTop: '16px',
-        }}
-      >
-        {items.map((_, i) => (
-          <div
-            key={i}
-            onClick={() => setActiveIdx(i)}
-            style={{
-              width: i === activeIdx ? '28px' : '8px',
-              height: '7px',
-              borderRadius: '4px',
-              background:
-                i === activeIdx
-                  ? 'var(--accent-blue)'
-                  : 'var(--border-medium)',
-              transition: 'all 0.3s ease',
-              cursor: 'pointer',
-            }}
+        {/* Left Thumbnail */}
+        <div className="services-horizontal-thumb">
+          <img
+            src={svc.bg}
+            alt={svc.title}
+            className="services-portfolio-item-img"
           />
-        ))}
-      </div>
-    </div>
+          <div className="services-horizontal-icon">
+            {React.cloneElement(svc.icon, {
+              size: 15,
+              strokeWidth: 2.2,
+            })}
+          </div>
+        </div>
+
+        {/* Right Content */}
+        <div className="services-horizontal-body">
+          <div className="services-horizontal-meta">
+            <span className="services-horizontal-tag" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <ServiceSchematicIcon variant={svc.id} size={13} color="var(--accent-blue)" />
+              {svc.tag}
+            </span>
+            <span className="services-horizontal-num">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </div>
+
+          <h4 className="services-horizontal-title">{svc.title}</h4>
+
+          <p className="services-horizontal-desc">{svc.desc}</p>
+
+          <div className="services-horizontal-cta">
+            <span>Explore Details</span>
+            <ArrowRight size={13} strokeWidth={2.3} />
+          </div>
+        </div>
+      </SpotlightCard>
+    </motion.div>
   );
 }
 
 export default function Services() {
   const navigate = useNavigate();
-
-  // 1. Products Carousel State & Wheel Listener
-  const productCardRef = useRef(null);
-  const [activeProductIdx, setActiveProductIdx] = useState(0);
-  const activeProductIdxRef = useRef(0);
-  const isHoveringProduct = useRef(false);
-  const lastWheelTimeProduct = useRef(0);
-
-  useEffect(() => {
-    activeProductIdxRef.current = activeProductIdx;
-  }, [activeProductIdx]);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      if (!isHoveringProduct.current) {
-        setActiveProductIdx((prev) => (prev + 1) % products.length);
-      }
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    const el = productCardRef.current;
-    if (!el) return;
-
-    const handleWheel = (e) => {
-      const maxIdx = products.length - 1;
-      if (e.deltaY > 0) {
-        if (activeProductIdxRef.current < maxIdx) {
-          e.preventDefault();
-          e.stopPropagation();
-          const now = Date.now();
-          if (now - lastWheelTimeProduct.current >= 200) {
-            lastWheelTimeProduct.current = now;
-            setActiveProductIdx((prev) => Math.min(prev + 1, maxIdx));
-          }
-        }
-      } else if (e.deltaY < 0) {
-        if (activeProductIdxRef.current > 0) {
-          e.preventDefault();
-          e.stopPropagation();
-          const now = Date.now();
-          if (now - lastWheelTimeProduct.current >= 200) {
-            lastWheelTimeProduct.current = now;
-            setActiveProductIdx((prev) => Math.max(prev - 1, 0));
-          }
-        }
-      }
-    };
-
-    el.addEventListener('wheel', handleWheel, { passive: false });
-    return () => el.removeEventListener('wheel', handleWheel);
-  }, []);
-
-  // 2. IT Infrastructure Carousel State & Wheel Listener
-  const infraCardRef = useRef(null);
-  const [activeInfraIdx, setActiveInfraIdx] = useState(0);
-  const activeInfraIdxRef = useRef(0);
-  const isHoveringInfra = useRef(false);
-  const lastWheelTimeInfra = useRef(0);
-
-  useEffect(() => {
-    activeInfraIdxRef.current = activeInfraIdx;
-  }, [activeInfraIdx]);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      if (!isHoveringInfra.current) {
-        setActiveInfraIdx((prev) => (prev + 1) % itInfrastructure.length);
-      }
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    const el = infraCardRef.current;
-    if (!el) return;
-
-    const handleWheel = (e) => {
-      const maxIdx = itInfrastructure.length - 1;
-      if (e.deltaY > 0) {
-        if (activeInfraIdxRef.current < maxIdx) {
-          e.preventDefault();
-          e.stopPropagation();
-          const now = Date.now();
-          if (now - lastWheelTimeInfra.current >= 200) {
-            lastWheelTimeInfra.current = now;
-            setActiveInfraIdx((prev) => Math.min(prev + 1, maxIdx));
-          }
-        }
-      } else if (e.deltaY < 0) {
-        if (activeInfraIdxRef.current > 0) {
-          e.preventDefault();
-          e.stopPropagation();
-          const now = Date.now();
-          if (now - lastWheelTimeInfra.current >= 200) {
-            lastWheelTimeInfra.current = now;
-            setActiveInfraIdx((prev) => Math.max(prev - 1, 0));
-          }
-        }
-      }
-    };
-
-    el.addEventListener('wheel', handleWheel, { passive: false });
-    return () => el.removeEventListener('wheel', handleWheel);
-  }, []);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div style={{ background: 'var(--bg-primary)' }}>
@@ -560,6 +234,7 @@ export default function Services() {
         {/* Cinematic Vignette Overlay */}
         <div className="dark-cinema-overlay" aria-hidden="true" />
         <div className="dark-cinema-grid" aria-hidden="true" />
+        <TelemetryGridCanvas opacity={0.55} style={{ zIndex: 2 }} />
         <div className="dark-cinema-glow-blue" aria-hidden="true" />
         <div className="dark-cinema-glow-cyan" aria-hidden="true" />
 
@@ -597,9 +272,11 @@ export default function Services() {
 
             {/* Actions */}
             <div className="dark-cinema-actions">
-              <Link to="/contact" className="btn-corp-primary">
-                Get a Quote <ArrowRight size={15} />
-              </Link>
+              <MagneticButton>
+                <Link to="/contact" className="btn-corp-primary">
+                  Get a Quote <ArrowRight size={15} />
+                </Link>
+              </MagneticButton>
               <Link to="/about" className="btn-corp-outline-light">
                 About Our Capabilities
               </Link>
@@ -608,10 +285,10 @@ export default function Services() {
         </div>
       </section>
 
-      {/* ════ SERVICE PORTFOLIO ANIMATED SHOWCASE ════ */}
+      {/* ════ SERVICE PORTFOLIO (SIDE-BY-SIDE FULL VISIBILITY — BLUE ONLY) ════ */}
       <section
         style={{
-          padding: '80px 0',
+          padding: '48px 0',
           position: 'relative',
           background: 'var(--bg-secondary)',
           borderTop: '1px solid var(--border-light)',
@@ -619,148 +296,95 @@ export default function Services() {
           width: '100%',
         }}
       >
-        <div className="wrap" style={{ width: '100%', maxWidth: '1560px', margin: '0 auto', padding: '0 clamp(20px, 3.5vw, 48px)', boxSizing: 'border-box' }}>
-          
+        <div className="wrap" style={{ boxSizing: 'border-box' }}>
           {/* Main Section Header */}
-          <div style={{ marginBottom: '40px', textAlign: 'center' }}>
+          <div style={{ marginBottom: '32px', textAlign: 'center' }}>
             <div className="kicker" style={{ justifyContent: 'center', marginBottom: '8px' }}>
               ENTERPRISE CAPABILITIES
             </div>
             <h2
               style={{
-                fontSize: 'clamp(28px, 2.6vw, 38px)',
                 fontWeight: 800,
-                letterSpacing: '-0.02em',
                 color: 'var(--text-main)',
-                margin: '0 0 20px 0',
-                lineHeight: 1.2,
+                margin: 0,
               }}
             >
               Our Service <span style={{ color: 'var(--accent-blue)' }}>Portfolio</span>
             </h2>
-
           </div>
 
-          {/* Side-by-Side Parallel Grid: IT Infrastructure / Services on the Left & Our Products on the Right */}
-          <div
-            className="services-side-by-side-grid"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              gap: '32px',
-              alignItems: 'stretch',
-              width: '100%',
-            }}
-          >
-            {/* 1. IT INFRASTRUCTURE & SERVICES DIVISION */}
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '12px',
-                  marginBottom: '20px',
-                }}
-              >
+          {/* Side-by-Side 2-Column Division Panels: All items visible immediately */}
+          <div className="services-side-by-side-grid services-two-col-panels">
+            {/* LEFT COLUMN: IT INFRASTRUCTURE / SERVICES (5) */}
+            <div className="services-division-panel services-division-panel-services">
+              <div className="services-division-header">
                 <div>
-                  <div
-                    style={{
-                      fontSize: '11px',
-                      letterSpacing: '0.14em',
-                      textTransform: 'uppercase',
-                      color: 'var(--accent-blue)',
-                      fontWeight: 700,
-                      marginBottom: '4px',
-                    }}
-                  >
-                    MISSION-CRITICAL SYSTEMS & FIELD INTEGRATION
+                  <div className="services-division-kicker">
+                    MISSION-CRITICAL SYSTEMS &amp; FIELD INTEGRATION
                   </div>
-                  <h3
-                    style={{
-                      fontSize: 'clamp(22px, 2vw, 26px)',
-                      fontWeight: 800,
-                      color: 'var(--text-main)',
-                      letterSpacing: '-0.015em',
-                      margin: 0,
-                    }}
-                  >
+                  <h3 className="services-division-title">
                     IT Infrastructure / Services
                   </h3>
                 </div>
+                <span className="services-division-count services-division-count-solid">
+                  {String(itInfrastructure.length).padStart(2, '0')} Solutions
+                </span>
               </div>
 
-              <ShowcaseCarouselCard
-                items={itInfrastructure}
-                activeIdx={activeInfraIdx}
-                setActiveIdx={setActiveInfraIdx}
-                navigate={navigate}
-                cardRef={infraCardRef}
-                isHoveringRef={isHoveringInfra}
-              />
+              <div className="services-division-stack">
+                {itInfrastructure.map((svc, idx) => (
+                  <PortfolioItemCard
+                    key={svc.id}
+                    svc={svc}
+                    index={idx}
+                    navigate={navigate}
+                    shouldReduceMotion={shouldReduceMotion}
+                    variant="service"
+                  />
+                ))}
+              </div>
             </div>
 
-            {/* 2. OUR PRODUCTS DIVISION */}
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '12px',
-                  marginBottom: '20px',
-                }}
-              >
+            {/* RIGHT COLUMN: OUR PRODUCTS (4) */}
+            <div className="services-division-panel services-division-panel-products">
+              <div className="services-division-header">
                 <div>
-                  <div
-                    style={{
-                      fontSize: '11px',
-                      letterSpacing: '0.14em',
-                      textTransform: 'uppercase',
-                      color: 'var(--accent-blue)',
-                      fontWeight: 700,
-                      marginBottom: '4px',
-                    }}
-                  >
+                  <div className="services-division-kicker">
                     PROPRIETARY DIGITAL PLATFORMS
                   </div>
-                  <h3
-                    style={{
-                      fontSize: 'clamp(22px, 2vw, 26px)',
-                      fontWeight: 800,
-                      color: 'var(--text-main)',
-                      letterSpacing: '-0.015em',
-                      margin: 0,
-                    }}
-                  >
-                    Our Products
+                  <h3 className="services-division-title">
+                    Software Products
                   </h3>
                 </div>
+                <span className="services-division-count services-division-count-solid">
+                  {String(products.length).padStart(2, '0')} Platforms
+                </span>
               </div>
 
-              <ShowcaseCarouselCard
-                items={products}
-                activeIdx={activeProductIdx}
-                setActiveIdx={setActiveProductIdx}
-                navigate={navigate}
-                cardRef={productCardRef}
-                isHoveringRef={isHoveringProduct}
-              />
+              <div className="services-division-stack">
+                {products.map((svc, idx) => (
+                  <PortfolioItemCard
+                    key={svc.id}
+                    svc={svc}
+                    index={idx}
+                    navigate={navigate}
+                    shouldReduceMotion={shouldReduceMotion}
+                    variant="product"
+                  />
+                ))}
+              </div>
             </div>
           </div>
-
         </div>
       </section>
 
       {/* ════ TECH PARTNERS (OUR ALLIANCE NETWORK) ════ */}
-      <section style={{ padding: '80px 0', background: 'var(--bg-dark)', color: 'var(--text-inverse)', width: '100%', overflow: 'hidden' }}>
+      <section style={{ padding: '48px 0', background: 'var(--bg-dark)', color: 'var(--text-inverse)', width: '100%', overflow: 'hidden' }}>
         
         {/* Section Header */}
-        <div className="wrap" style={{ width: '100%', maxWidth: '1560px', margin: '0 auto', padding: '0 clamp(20px, 3.5vw, 48px)' }}>
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 42px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#ffffff', marginBottom: '14px' }}>
+        <div className="wrap">
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '32px' }}>
+            <h2 style={{ fontWeight: 800, color: '#ffffff', marginBottom: '14px' }}>
               Our Alliance Network
             </h2>
             <p style={{ fontSize: '15.5px', color: '#cbd5e1', fontWeight: 400, maxWidth: '680px', margin: '0 auto', lineHeight: 1.7, textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center' }}>
@@ -824,17 +448,19 @@ export default function Services() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="wrap" style={{ width: '100%', maxWidth: '1560px', margin: '0 auto', padding: '0 clamp(20px, 3.5vw, 48px)' }}>
+        <div className="wrap">
           <div style={{ textAlign: 'center' }} className="reveal">
-            <h3 style={{ fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '12px', color: '#ffffff' }}>
+            <h3 style={{ fontWeight: 800, marginBottom: '12px', color: '#ffffff' }}>
               Need a Custom Solution?
             </h3>
             <p style={{ fontSize: '15px', color: '#cbd5e1', marginBottom: '24px', fontWeight: 400, maxWidth: '540px', margin: '0 auto 24px', textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center', lineHeight: 1.7 }}>
               Talk to our systems engineering team about your specific infrastructure requirements.
             </p>
-            <Link to="/contact" className="btn-corp-primary">
-              Contact Our Team <ArrowRight size={14} />
-            </Link>
+            <MagneticButton>
+              <Link to="/contact" className="btn-corp-primary">
+                Contact Our Team <ArrowRight size={14} />
+              </Link>
+            </MagneticButton>
           </div>
         </div>
       </section>

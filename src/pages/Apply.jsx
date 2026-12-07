@@ -1,12 +1,16 @@
 import { Check } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import SpotlightCard from '../components/motion/SpotlightCard';
+import MagneticButton from '../components/motion/MagneticButton';
+import '../components/motion/motion.css';
 
 export default function Apply() {
   const [searchParams] = useSearchParams();
   const initialType = searchParams.get('type') || 'graduate';
   const jobTitle = searchParams.get('jobTitle') || '';
 
+  const [syncedParamType, setSyncedParamType] = useState(initialType);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -21,9 +25,10 @@ export default function Apply() {
   const [submitting, setSubmitting] = useState(false);
   const [formErrors, setFormErrors] = useState({});
 
-  useEffect(() => {
-    setFormData((prev) => ({ ...prev, roleType: searchParams.get('type') || 'graduate' }));
-  }, [searchParams]);
+  if (initialType !== syncedParamType) {
+    setSyncedParamType(initialType);
+    setFormData((prev) => ({ ...prev, roleType: initialType }));
+  }
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -124,11 +129,11 @@ export default function Apply() {
           </p>
         </div>
 
-        <div className="reveal corp-card" style={{ padding: '44px 40px', maxWidth: '860px', margin: '0 auto' }}>
+        <SpotlightCard variant="light" className="reveal corp-card" style={{ padding: '44px 40px', maxWidth: '860px', margin: '0 auto' }}>
 
             <div style={{ marginBottom: '36px' }}>
               <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '10px', fontWeight: 600 }}>{formData.roleType.toUpperCase()} PATHWAY</div>
-              <h2 style={{ fontSize: '26px', fontWeight: 800, marginBottom: '8px', color: 'var(--text-main)', letterSpacing: '-0.02em' }}>
+              <h2 style={{ fontWeight: 800, marginBottom: '8px', color: 'var(--text-main)' }}>
                 {jobTitle ? `Apply for ${jobTitle}` : 'Career Application Form'}
               </h2>
               <p style={{ fontSize: '15px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6, textAlign: 'justify', textJustify: 'inter-word' }}>
@@ -142,15 +147,17 @@ export default function Apply() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={labelStyle}>Full Name</label>
                   <input required type="text" name="name" value={formData.name} onChange={handleChange}
+                    className="precision-input"
                     placeholder="e.g. Rahul Sharma" 
-                    style={{ ...inputStyle, borderColor: formErrors.name ? 'var(--status-error)' : 'var(--border-medium)' }} />
+                    style={{ ...inputStyle, borderColor: formErrors.name ? 'var(--status-error)' : 'var(--border-light)' }} />
                   {formErrors.name && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.name}</span>}
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={labelStyle}>Phone Number</label>
                   <input required type="tel" name="phone" value={formData.phone} onChange={handleChange}
+                    className="precision-input"
                     placeholder="+91 9876543210" 
-                    style={{ ...inputStyle, borderColor: formErrors.phone ? 'var(--status-error)' : 'var(--border-medium)' }} />
+                    style={{ ...inputStyle, borderColor: formErrors.phone ? 'var(--status-error)' : 'var(--border-light)' }} />
                   {formErrors.phone && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.phone}</span>}
                 </div>
               </div>
@@ -159,13 +166,14 @@ export default function Apply() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={labelStyle}>Email Address</label>
                   <input required type="email" name="email" value={formData.email} onChange={handleChange}
+                    className="precision-input"
                     placeholder="rahul@example.com" 
-                    style={{ ...inputStyle, borderColor: formErrors.email ? 'var(--status-error)' : 'var(--border-medium)' }} />
+                    style={{ ...inputStyle, borderColor: formErrors.email ? 'var(--status-error)' : 'var(--border-light)' }} />
                   {formErrors.email && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.email}</span>}
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={labelStyle}>Application Pathway</label>
-                  <select name="roleType" value={formData.roleType} onChange={handleChange} style={{ ...inputStyle, WebkitAppearance: 'none', background: 'var(--bg-secondary)' }}>
+                  <select name="roleType" value={formData.roleType} onChange={handleChange} className="precision-input" style={{ ...inputStyle, WebkitAppearance: 'none', background: 'var(--bg-secondary)' }}>
                     <option value="internship">Students / Internships</option>
                     <option value="graduate">Graduates</option>
                     <option value="professional">Experienced Professionals</option>
@@ -177,16 +185,18 @@ export default function Apply() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={labelStyle}>College & Year of Study</label>
                   <input required type="text" name="qualification" value={formData.qualification} onChange={handleChange}
+                    className="precision-input"
                     placeholder="e.g. RV College of Engineering, 3rd Year" 
-                    style={{ ...inputStyle, borderColor: formErrors.qualification ? 'var(--status-error)' : 'var(--border-medium)' }} />
+                    style={{ ...inputStyle, borderColor: formErrors.qualification ? 'var(--status-error)' : 'var(--border-light)' }} />
                   {formErrors.qualification && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.qualification}</span>}
                 </div>
               ) : formData.roleType === 'graduate' ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={labelStyle}>Degree & Graduation Year</label>
                   <input required type="text" name="qualification" value={formData.qualification} onChange={handleChange}
+                    className="precision-input"
                     placeholder="e.g. B.E. Computer Science, Class of 2025" 
-                    style={{ ...inputStyle, borderColor: formErrors.qualification ? 'var(--status-error)' : 'var(--border-medium)' }} />
+                    style={{ ...inputStyle, borderColor: formErrors.qualification ? 'var(--status-error)' : 'var(--border-light)' }} />
                   {formErrors.qualification && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.qualification}</span>}
                 </div>
               ) : (
@@ -194,15 +204,17 @@ export default function Apply() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <label style={labelStyle}>Current / Last Job Title</label>
                     <input required type="text" name="qualification" value={formData.qualification} onChange={handleChange}
+                      className="precision-input"
                       placeholder="e.g. Senior Network Engineer" 
-                      style={{ ...inputStyle, borderColor: formErrors.qualification ? 'var(--status-error)' : 'var(--border-medium)' }} />
-                    {formErrors.qualification && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.qualification}</span>}
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <label style={labelStyle}>Years of Experience</label>
-                    <input required type="number" name="experience" value={formData.experience} onChange={handleChange}
-                      placeholder="e.g. 5" min="0" 
-                      style={{ ...inputStyle, borderColor: formErrors.experience ? 'var(--status-error)' : 'var(--border-medium)' }} />
+                      style={{ ...inputStyle, borderColor: formErrors.qualification ? 'var(--status-error)' : 'var(--border-light)' }} />
+                  {formErrors.qualification && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.qualification}</span>}
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <label style={labelStyle}>Years of Experience</label>
+                  <input required type="number" name="experience" value={formData.experience} onChange={handleChange}
+                    className="precision-input"
+                    placeholder="e.g. 5" min="0" 
+                    style={{ ...inputStyle, borderColor: formErrors.experience ? 'var(--status-error)' : 'var(--border-light)' }} />
                     {formErrors.experience && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.experience}</span>}
                   </div>
                 </div>
@@ -211,25 +223,29 @@ export default function Apply() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <label style={labelStyle}>Upload Resume (PDF format)</label>
                 <input required type="file" name="resumeFile" onChange={handleChange} accept=".pdf"
-                  style={{ ...inputStyle, borderColor: formErrors.resumeFile ? 'var(--status-error)' : 'var(--border-medium)', background: 'var(--bg-secondary)', padding: '12px' }} />
+                  className="precision-input"
+                  style={{ ...inputStyle, borderColor: formErrors.resumeFile ? 'var(--status-error)' : 'var(--border-light)', background: 'var(--bg-secondary)', padding: '12px' }} />
                 {formErrors.resumeFile && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.resumeFile}</span>}
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <label style={labelStyle}>Write your CV / Cover Letter</label>
                 <textarea required name="coverLetter" value={formData.coverLetter} onChange={handleChange}
+                  className="precision-input"
                   placeholder="Paste your complete CV details or write your cover letter statement here..."
                   rows="6" 
-                  style={{ ...inputStyle, resize: 'vertical', borderColor: formErrors.coverLetter ? 'var(--status-error)' : 'var(--border-medium)' }} />
+                  style={{ ...inputStyle, resize: 'vertical', borderColor: formErrors.coverLetter ? 'var(--status-error)' : 'var(--border-light)' }} />
                 {formErrors.coverLetter && <span style={{ color: 'var(--status-error)', fontSize: '12px' }}>{formErrors.coverLetter}</span>}
               </div>
 
-              <button type="submit" className="btn-corp-primary" style={{ alignSelf: 'flex-start', marginTop: '16px', opacity: submitting ? 0.7 : 1, cursor: submitting ? 'wait' : 'pointer' }} disabled={submitting}>
-                {submitting ? 'Submitting...' : 'Submit Application'}
-              </button>
+              <MagneticButton style={{ alignSelf: 'flex-start', marginTop: '16px' }}>
+                <button type="submit" className="btn-corp-primary" style={{ opacity: submitting ? 0.7 : 1, cursor: submitting ? 'wait' : 'pointer' }} disabled={submitting}>
+                  {submitting ? 'Submitting...' : 'Submit Application'}
+                </button>
+              </MagneticButton>
             </form>
 
-          </div>
+          </SpotlightCard>
         </div>
 
       {/* Success Modal */}
@@ -240,7 +256,7 @@ export default function Apply() {
               <Check size={28} strokeWidth={2} />
             </div>
             <div>
-              <h3 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '10px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>Application Submitted</h3>
+              <h3 style={{ fontWeight: 800, marginBottom: '10px', color: 'var(--text-main)' }}>Application Submitted</h3>
               <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>Your details have been successfully registered in our recruitment system. Our talent team will evaluate your profile and reach out shortly.</p>
             </div>
             <button onClick={() => {

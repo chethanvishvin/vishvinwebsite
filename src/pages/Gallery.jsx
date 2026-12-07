@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Calendar, 
@@ -8,14 +8,11 @@ import {
   X, 
   ArrowRight, 
   MapPin, 
-  Building2, 
-  ShieldCheck, 
-  Sparkles, 
-  Layers, 
-  Award,
-  CheckCircle2,
-  ExternalLink
+  Building2
 } from 'lucide-react';
+import TelemetryGridCanvas from '../components/motion/TelemetryGridCanvas';
+import SpotlightCard from '../components/motion/SpotlightCard';
+import MagneticButton from '../components/motion/MagneticButton';
 import './Gallery.css';
 
 // Authentic Assets
@@ -96,7 +93,7 @@ const SHOWCASE_ITEMS = [
   },
   {
     id: 'g-meters',
-    title: 'Mass Smart Meter Migration (EM to ES Static Retrofits)',
+    title: 'Supply & Replacement of EM Meters to ES Meters',
     badge: 'Metering Modernization',
     category: 'Utility & Grid Deployments',
     client: 'HESCOM & GESCOM, Karnataka',
@@ -192,6 +189,12 @@ const UPCOMING_EVENTS = [
 export default function Gallery() {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [activeImgIdx, setActiveImgIdx] = useState(0);
+  const [expandedCards, setExpandedCards] = useState({});
+
+  const toggleCardAbout = (e, id) => {
+    e.stopPropagation();
+    setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   // Lightbox keyboard navigation
   const handleKeyDown = useCallback((e) => {
@@ -235,6 +238,7 @@ export default function Gallery() {
 
         <div className="dark-cinema-overlay" aria-hidden="true" />
         <div className="dark-cinema-grid" aria-hidden="true" />
+        <TelemetryGridCanvas opacity={0.5} style={{ zIndex: 2 }} />
         <div className="dark-cinema-glow-blue" aria-hidden="true" />
         <div className="dark-cinema-glow-cyan" aria-hidden="true" />
 
@@ -276,9 +280,12 @@ export default function Gallery() {
       <section className="gallery-grid-section">
         <div className="wrap">
           <div className="gallery-cards-grid">
-            {SHOWCASE_ITEMS.map((item) => (
-              <div
+            {SHOWCASE_ITEMS.map((item) => {
+              const isExpanded = Boolean(expandedCards[item.id]);
+              return (
+              <SpotlightCard
                 key={item.id}
+                variant="light"
                 onClick={() => {
                   setSelectedEvent(item);
                   setActiveImgIdx(0);
@@ -312,13 +319,21 @@ export default function Gallery() {
                     <span>{item.location}</span>
                   </div>
 
-                  <h3 className="gallery-card-title">
+                  <h4 className="gallery-card-title">
                     {item.title}
-                  </h3>
+                  </h4>
 
-                  <p className="gallery-card-desc">
+                  <p className={`gallery-card-desc${isExpanded ? '' : ' is-minimized'}`}>
                     {item.desc}
                   </p>
+                  <button
+                    type="button"
+                    className="gallery-card-toggle-btn"
+                    onClick={(e) => toggleCardAbout(e, item.id)}
+                    aria-expanded={isExpanded}
+                  >
+                    {isExpanded ? 'Minimize about ▴' : 'Read about ▾'}
+                  </button>
 
                   {/* Tags */}
                   <div className="gallery-card-tags">
@@ -341,8 +356,9 @@ export default function Gallery() {
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              </SpotlightCard>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -351,7 +367,7 @@ export default function Gallery() {
       <section className="gallery-events-section">
         <div className="wrap">
           <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-main)', marginBottom: '12px' }}>
+            <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '12px' }}>
               Industry Conclaves & Symposia
             </h2>
             <p style={{ fontSize: '15.5px', color: 'var(--text-secondary)', maxWidth: '640px', margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center', lineHeight: 1.7 }}>
@@ -361,7 +377,7 @@ export default function Gallery() {
 
           <div className="gallery-events-grid">
             {UPCOMING_EVENTS.map((ev, i) => (
-              <div key={i} className="gallery-event-item reveal-stagger">
+              <SpotlightCard key={i} variant="light" className="gallery-event-item reveal-stagger">
                 <div className="gallery-event-header">
                   <div className="gallery-event-calendar-box">
                     <span className="gallery-event-cal-month">{ev.month}</span>
@@ -369,7 +385,7 @@ export default function Gallery() {
                   </div>
                   <div>
                     <div className="gallery-event-badge">{ev.category}</div>
-                    <h3 className="gallery-event-title">{ev.title}</h3>
+                    <h4 className="gallery-event-title">{ev.title}</h4>
                   </div>
                 </div>
 
@@ -384,7 +400,7 @@ export default function Gallery() {
                   <span>•</span>
                   <span>{ev.tag}</span>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>
@@ -394,16 +410,18 @@ export default function Gallery() {
       <section style={{ padding: '85px 0', background: '#050505', color: '#ffffff', borderTop: '1px solid #1a1a1a', textAlign: 'center' }}>
         <div className="wrap">
           <div style={{ maxWidth: '760px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }} className="reveal">
-            <h2 style={{ fontSize: 'clamp(28px, 3.2vw, 38px)', fontWeight: 800, letterSpacing: '-0.02em', color: '#ffffff', margin: '0 0 14px', lineHeight: 1.25 }}>
+            <h2 style={{ fontWeight: 800, color: '#ffffff', margin: '0 0 14px' }}>
               Partner With Our Engineering Division
             </h2>
             <p style={{ fontSize: '15px', color: '#cbd5e1', maxWidth: '640px', margin: '0 auto 28px', lineHeight: 1.75, textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center' }}>
               From state utility smart grid rollouts and 24x7 SOC deployments to high-precision UAS drone diagnostics — explore collaboration scopes with our technical leadership.
             </p>
             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <Link to="/contact" className="btn-corp-primary">
-                Contact Systems Team <ArrowRight size={14} />
-              </Link>
+              <MagneticButton>
+                <Link to="/contact" className="btn-corp-primary">
+                  Contact Systems Team <ArrowRight size={14} />
+                </Link>
+              </MagneticButton>
               <Link 
                 to="/services" 
                 style={{
@@ -443,7 +461,7 @@ export default function Gallery() {
           {/* Top Bar */}
           <div className="gallery-modal-topbar" onClick={e => e.stopPropagation()}>
             <div className="gallery-modal-title-group">
-              <h2>{selectedEvent.title}</h2>
+              <div className="gallery-modal-title" role="heading" aria-level={2}>{selectedEvent.title}</div>
               <div className="gallery-modal-title-meta">
                 <span style={{ color: '#60a5fa', fontWeight: 600 }}>{selectedEvent.badge}</span>
                 <span>•</span>

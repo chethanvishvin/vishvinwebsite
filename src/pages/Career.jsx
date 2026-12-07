@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { cloneElement, useState, useEffect } from 'react';
 import { ArrowRight, Folder, MapPin, Zap, Briefcase, Users, GraduationCap, Rocket, Globe, TrendingUp, Handshake, ShieldCheck, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import TelemetryGridCanvas from '../components/motion/TelemetryGridCanvas';
+import SpotlightCard from '../components/motion/SpotlightCard';
+import MagneticButton from '../components/motion/MagneticButton';
 
-const PATHWAY_COLOR = { internship: 'var(--accent-blue)', graduate: '#3b82f6', professional: '#1d4ed8' };
 const PATHWAY_LABEL = { internship: 'Internship', graduate: 'Graduate', professional: 'Professional' };
 
 const DEFAULT_JOBS = [
@@ -18,14 +20,17 @@ const pathwayTracks = [
 ];
 
 export default function Career() {
-  const [jobs, setJobs] = useState([]);
+  const [jobs] = useState(() => {
+    const stored = localStorage.getItem('posted_jobs');
+    return stored ? JSON.parse(stored) : DEFAULT_JOBS;
+  });
   const [currentPage, setCurrentPage] = useState(1);
   const jobsPerPage = 2;
 
   useEffect(() => {
-    const stored = localStorage.getItem('posted_jobs');
-    if (stored) setJobs(JSON.parse(stored));
-    else { localStorage.setItem('posted_jobs', JSON.stringify(DEFAULT_JOBS)); setJobs(DEFAULT_JOBS); }
+    if (!localStorage.getItem('posted_jobs')) {
+      localStorage.setItem('posted_jobs', JSON.stringify(DEFAULT_JOBS));
+    }
   }, []);
 
   return (
@@ -43,6 +48,7 @@ export default function Career() {
         {/* Cinematic Vignette Overlay */}
         <div className="dark-cinema-overlay" aria-hidden="true" />
         <div className="dark-cinema-grid" aria-hidden="true" />
+        <TelemetryGridCanvas opacity={0.5} style={{ zIndex: 2 }} />
         <div className="dark-cinema-glow-blue" aria-hidden="true" />
         <div className="dark-cinema-glow-cyan" aria-hidden="true" />
 
@@ -80,9 +86,11 @@ export default function Career() {
 
             {/* Actions */}
             <div className="dark-cinema-actions">
-              <a href="#vacancies" className="btn-corp-primary">
-                View Open Roles <ArrowRight size={15} />
-              </a>
+              <MagneticButton>
+                <a href="#vacancies" className="btn-corp-primary">
+                  View Open Roles <ArrowRight size={15} />
+                </a>
+              </MagneticButton>
               <Link to="/apply" className="btn-corp-outline-light">
                 Submit General Application
               </Link>
@@ -97,12 +105,12 @@ export default function Career() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        padding: '80px 0', 
+        padding: '48px 0', 
         background: 'var(--bg-secondary)',
         boxSizing: 'border-box'
       }}>
         <div className="wrap" style={{ width: '100%' }}>
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '32px' }}>
             <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               CAREER TRACKS
             </div>
@@ -116,14 +124,14 @@ export default function Career() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px' }}>
             {pathwayTracks.map((p, i) => (
-              <div key={i} className="reveal-stagger corp-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+              <SpotlightCard key={i} variant="light" className="reveal-stagger corp-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ height: '200px', overflow: 'hidden' }}>
                   <img src={p.bg} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div style={{ padding: '32px', flex: 1, display: 'flex', flexDirection: 'column' }}>
                   <div style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-blue)', marginBottom: '12px', fontWeight: 600 }}>{p.tag}</div>
-                  <div style={{ color: 'var(--accent-blue)', marginBottom: '12px' }}>{React.cloneElement(p.icon, { strokeWidth: 1.5, size: 30 })}</div>
-                  <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>{p.title}</h3>
+                  <div style={{ color: 'var(--accent-blue)', marginBottom: '12px' }}>{cloneElement(p.icon, { strokeWidth: 1.5, size: 30 })}</div>
+                  <h4 style={{ fontWeight: 700, marginBottom: '10px', color: 'var(--text-main)' }}>{p.title}</h4>
                   <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '20px', flex: 1, textAlign: 'justify', textJustify: 'inter-word' }}>{p.desc}</p>
                   <div>
                     <Link to={`/apply?type=${p.type}`} className="btn-corp-outline" style={{ display: 'inline-flex' }}>
@@ -131,16 +139,16 @@ export default function Career() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* ════ VACANCIES ════ */}
-      <section id="vacancies" style={{ padding: '80px 0', background: 'var(--bg-primary)' }}>
+      <section id="vacancies" style={{ padding: '48px 0', background: 'var(--bg-primary)' }}>
         <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '60px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '32px' }}>
             <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               ACTIVE VACANCIES
             </div>
@@ -164,7 +172,7 @@ export default function Career() {
                 return (
                   <>
                     {currentJobs.map((job) => (
-                      <div key={job.id} className="reveal-stagger corp-card" style={{ padding: '36px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
+                      <SpotlightCard key={job.id} variant="light" className="reveal-stagger corp-card" style={{ padding: '36px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
                         <div style={{ flex: 1, minWidth: 'min(300px, 100%)' }}>
                           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '18px' }}>
                             <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -177,18 +185,20 @@ export default function Career() {
                               <Zap size={12} /> {PATHWAY_LABEL[job.pathway]}
                             </span>
                           </div>
-                          <h3 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>{job.title}</h3>
+                          <h3 style={{ fontWeight: 700, marginBottom: '12px', color: 'var(--text-main)' }}>{job.title}</h3>
                           <p style={{ fontSize: '15px', color: 'var(--text-secondary)', marginBottom: '20px', lineHeight: 1.7, textAlign: 'justify', textJustify: 'inter-word' }}>{job.description}</p>
                           <div style={{ fontSize: '14px', paddingTop: '16px', borderTop: '1px solid var(--border-light)', lineHeight: 1.6, textAlign: 'justify', textJustify: 'inter-word' }}>
                             <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Requirements: </strong><span style={{ color: 'var(--text-secondary)' }}>{job.requirements}</span>
                           </div>
                         </div>
                         <div style={{ display: 'flex', alignSelf: 'center' }}>
-                          <Link to={`/apply?type=${job.pathway}&jobTitle=${encodeURIComponent(job.title)}`} className="btn-corp-primary" style={{ display: 'inline-flex' }}>
-                            Apply Now <ArrowRight size={14} />
-                          </Link>
+                          <MagneticButton>
+                            <Link to={`/apply?type=${job.pathway}&jobTitle=${encodeURIComponent(job.title)}`} className="btn-corp-primary" style={{ display: 'inline-flex' }}>
+                              Apply Now <ArrowRight size={14} />
+                            </Link>
+                          </MagneticButton>
                         </div>
-                      </div>
+                      </SpotlightCard>
                     ))}
                     {totalPages > 1 && (
                       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', marginTop: '40px', width: '100%' }}>
@@ -222,13 +232,13 @@ export default function Career() {
       </section>
 
       {/* ════ WHY JOIN US ════ */}
-      <section style={{ padding: '80px 0', background: 'var(--bg-dark)', color: 'var(--text-inverse)' }}>
+      <section style={{ padding: '48px 0', background: 'var(--bg-dark)', color: 'var(--text-inverse)' }}>
         <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '32px' }}>
             <div className="kicker kicker-dark" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               WHY JOIN US
             </div>
-            <h2 style={{ fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-inverse)', marginBottom: '12px' }}>
+            <h2 style={{ fontWeight: 800, color: 'var(--text-inverse)', marginBottom: '12px' }}>
               Perks & Benefits
             </h2>
             <p style={{ fontSize: '16px', color: 'var(--text-muted-dark)', fontWeight: 400, maxWidth: '640px', margin: '0 auto', lineHeight: 1.7, textAlign: 'justify', textJustify: 'inter-word' }}>
@@ -245,12 +255,13 @@ export default function Career() {
               { icon: <ShieldCheck size={20} />, title: 'Job Security', desc: 'Government and enterprise long-term contracts providing stable, mission-critical engagements.' },
               { icon: <Trophy size={20} />, title: 'Institutional Recognition', desc: 'CMMI Level 3 and ISO-certified environment with industry-recognized engineering practices.' },
             ].map((b, i) => (
-              <div 
-                key={i} 
-                className="reveal-stagger career-perk-card" 
-                style={{ 
-                  padding: '24px 20px', 
-                  background: 'rgba(255, 255, 255, 0.03)', 
+              <SpotlightCard
+                key={i}
+                variant="dark"
+                className="reveal-stagger career-perk-card"
+                style={{
+                  padding: '24px 20px',
+                  background: 'rgba(255, 255, 255, 0.03)',
                   border: '1px solid rgba(255, 255, 255, 0.08)',
                   borderRadius: '14px',
                   display: 'flex',
@@ -272,12 +283,12 @@ export default function Career() {
               >
                 <div style={{ color: 'var(--accent-blue)', marginBottom: '16px', display: 'inline-flex' }}>
                   <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'var(--accent-blue-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(37, 99, 235, 0.25)' }}>
-                    {React.cloneElement(b.icon, { strokeWidth: 1.5, size: 20 })}
+                    {cloneElement(b.icon, { strokeWidth: 1.5, size: 20 })}
                   </div>
                 </div>
-                <h3 style={{ fontSize: '15.5px', fontWeight: 700, marginBottom: '8px', letterSpacing: '-0.01em', color: '#fff', lineHeight: 1.3 }}>{b.title}</h3>
+                <h6 style={{ fontWeight: 700, marginBottom: '8px', color: '#fff' }}>{b.title}</h6>
                 <p style={{ fontSize: '13px', color: 'var(--text-muted-dark)', lineHeight: 1.6, margin: 0, fontWeight: 400, textAlign: 'justify', textJustify: 'inter-word' }}>{b.desc}</p>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
 
@@ -285,15 +296,17 @@ export default function Career() {
             <div className="kicker kicker-dark" style={{ justifyContent: 'center', marginBottom: '12px' }}>
               OPEN APPLICATION
             </div>
-            <h3 style={{ fontSize: 'clamp(22px, 2.4vw, 28px)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '12px', color: '#fff' }}>
+            <h3 style={{ fontWeight: 800, marginBottom: '12px', color: '#fff' }}>
               Don't See the Right Fit?
             </h3>
             <p style={{ fontSize: '15px', color: '#aaa', marginBottom: '28px', fontWeight: 400, maxWidth: '480px', margin: '0 auto 28px', lineHeight: 1.7 }}>
               We're always looking for ambitious engineers, cloud developers, and drone systems specialists.
             </p>
-            <Link to="/apply" className="btn-corp-primary" style={{ display: 'inline-flex', padding: '13px 32px' }}>
-              Submit Open Application <ArrowRight size={14} />
-            </Link>
+            <MagneticButton>
+              <Link to="/apply" className="btn-corp-primary" style={{ display: 'inline-flex', padding: '13px 32px' }}>
+                Submit Open Application <ArrowRight size={14} />
+              </Link>
+            </MagneticButton>
           </div>
         </div>
       </section>

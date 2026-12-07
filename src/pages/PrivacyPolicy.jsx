@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Calendar, MapPin, Mail, Phone, ChevronRight, ArrowLeft } from 'lucide-react';
 
@@ -182,7 +182,7 @@ export default function PrivacyPolicy() {
               {/* 1. GENERAL */}
               <div id="general" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 01</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   1. General
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -204,7 +204,7 @@ export default function PrivacyPolicy() {
               {/* 2. HOW WE COLLECT INFORMATION */}
               <div id="collection" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 02</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   2. How We Collect the Information
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -228,7 +228,7 @@ export default function PrivacyPolicy() {
               {/* 3. INFORMATION WE COLLECT */}
               <div id="info-collected" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 03</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   3. Information We Collect
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -253,7 +253,7 @@ export default function PrivacyPolicy() {
               {/* 4. HOW WE USE INFORMATION */}
               <div id="how-we-use" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 04</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   4. How We Use Information
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -281,7 +281,7 @@ export default function PrivacyPolicy() {
               {/* 5. DATA TRANSFER */}
               <div id="data-transfer" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 05</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   5. Data Transfer
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -306,7 +306,7 @@ export default function PrivacyPolicy() {
               {/* 6. DATA SECURITY */}
               <div id="data-security" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 06</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   6. Data Security
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -334,7 +334,7 @@ export default function PrivacyPolicy() {
               {/* 7. LINKS TO THIRD PARTY SITES */}
               <div id="third-party" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 07</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   7. Links to Third Party Sites/Apps
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -347,7 +347,7 @@ export default function PrivacyPolicy() {
               {/* 8. SHARING OF PERSONAL INFORMATION */}
               <div id="sharing" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 08</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   8. Sharing of Personal Information
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -377,7 +377,7 @@ export default function PrivacyPolicy() {
               {/* 9. CHILDREN */}
               <div id="children" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 09</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   9. Children
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -390,7 +390,7 @@ export default function PrivacyPolicy() {
               {/* 10. YOUR CHOICES */}
               <div id="choices" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 10</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   10. Your Information Choices and Changes
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -406,7 +406,7 @@ export default function PrivacyPolicy() {
               {/* 11. POLICY CHANGES */}
               <div id="policy-changes" className="corp-card" style={{ padding: '40px' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>SECTION 11</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '20px' }}>
                   11. Changes to This Policy
                 </h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
@@ -422,7 +422,7 @@ export default function PrivacyPolicy() {
               {/* 12. OFFICIAL CONTACT DETAILS */}
               <div id="contact" className="corp-card" style={{ padding: '40px', borderLeft: '4px solid var(--accent-blue)', background: 'var(--bg-primary)' }}>
                 <div className="kicker" style={{ marginBottom: '12px' }}>GRIEVANCE OFFICER & CONTACT</div>
-                <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '16px', letterSpacing: '-0.02em' }}>
+                <h2 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '16px' }}>
                   Vishvin Technologies Pvt. Ltd.
                 </h2>
                 <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '24px' }}>

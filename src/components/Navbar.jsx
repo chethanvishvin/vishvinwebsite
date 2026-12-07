@@ -3,6 +3,8 @@ import { Link, NavLink } from 'react-router-dom';
 import emblemImg from '../assets/logo-slices/navbar-emblem.png';
 import textDarkImg from '../assets/logo-slices/navbar-text-dark.png';
 import textWhiteImg from '../assets/logo-slices/navbar-text-white.png';
+import MagneticButton from './motion/MagneticButton';
+import './motion/motion.css';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -27,6 +29,7 @@ export default function Navbar() {
     const onResize = () => {
       if (window.innerWidth > 1024) {
         setMobileOpen(false);
+        setServicesAccordion(false);
       }
     };
     window.addEventListener('resize', onResize);
@@ -39,7 +42,6 @@ export default function Navbar() {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
-      setServicesAccordion(false);
     }
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
@@ -84,7 +86,7 @@ export default function Navbar() {
     <>
       <nav>
         <div className={`navbar-wrapper${scrolled ? ' scrolled' : ''}`}>
-          <div className="navbar-inner" style={{ width: '100%', maxWidth: '100%', padding: '0 24px', boxSizing: 'border-box' }}>
+          <div className="navbar-inner" style={{ width: '100%', maxWidth: '100%', padding: '0 clamp(16px, 2vw, 28px)', boxSizing: 'border-box' }}>
 
             {/* Split Logo: Emblem Icon + Enlarged Text */}
             <a href="/" onClick={handleLogoClick} className="nav-logo-wrap">
@@ -109,9 +111,11 @@ export default function Navbar() {
 
               {/* Desktop CTA */}
               <div className="nav-cta">
-                <Link to="/contact" className="btn btn-outline btn-sm">
-                  Contact Us
-                </Link>
+                <MagneticButton>
+                  <Link to="/contact" className="btn btn-outline btn-sm">
+                    Contact Us
+                  </Link>
+                </MagneticButton>
               </div>
 
               {/* Mobile Hamburger Button */}
@@ -137,7 +141,7 @@ export default function Navbar() {
       {/* Clean, Simple Mobile Menu Drawer */}
       <div className={`dark-drawer-overlay${mobileOpen ? ' open' : ''}`} role="dialog" aria-modal="true">
         <div className="drawer-shell">
-          
+
           {/* Top Bar: Brand Logo (Left) | Close (Right) */}
           <div className="drawer-top-bar">
             {/* Vishvin Brand */}
@@ -158,7 +162,7 @@ export default function Navbar() {
 
           {/* Simple Navigation Links (Small, Sleek, Refined Typography) */}
           <div className="drawer-simple-nav">
-            
+
             {/* 1. Home */}
             <Link to="/" onClick={close} className="drawer-nav-item">
               <span>Home</span>
@@ -166,7 +170,7 @@ export default function Navbar() {
 
             {/* 2. Services & Products (Expandable) */}
             <div className="drawer-nav-group">
-              <div 
+              <div
                 className={`drawer-nav-item has-arrow${servicesAccordion ? ' active' : ''}`}
                 onClick={() => setServicesAccordion(!servicesAccordion)}
               >
@@ -182,10 +186,10 @@ export default function Navbar() {
                     View All Services Portfolio →
                   </Link>
                   {servicesList.map((srv) => (
-                    <Link 
-                      key={srv.slug} 
-                      to={`/services/${srv.slug}`} 
-                      onClick={close} 
+                    <Link
+                      key={srv.slug}
+                      to={`/services/${srv.slug}`}
+                      onClick={close}
                       className="drawer-subnav-item"
                     >
                       <span>{srv.title}</span>

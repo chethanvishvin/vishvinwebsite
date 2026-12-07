@@ -313,10 +313,6 @@ export default function CyberWorld3D({ scrollProgress = 0 }) {
         metalness: 0.85
       });
 
-      const glassBlue = new THREE.MeshPhysicalMaterial({
-        color: 0x00d2ff, roughness: 0.05, metalness: 0.9, transmission: 0.5, transparent: true, opacity: 0.8, ior: 1.55
-      });
-      
       const metalFrame = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.25, metalness: 0.8 });
       const darkMetal = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5, metalness: 0.7 });
       

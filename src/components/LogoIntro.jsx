@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
 // Import the 4 authentic emblem shards
@@ -30,16 +30,8 @@ export default function LogoIntro({ onComplete }) {
   const bottomPieceRef = useRef(null);
   const leftPieceRef = useRef(null);
 
-  // 7 Letter Refs
-  const letterRefs = [
-    useRef(null), // v
-    useRef(null), // ı
-    useRef(null), // s
-    useRef(null), // h
-    useRef(null), // v
-    useRef(null), // ı
-    useRef(null), // n
-  ];
+  // 7 Letter DOM Nodes
+  const letterNodesRef = useRef([]);
 
   const taglineRef = useRef(null);
   const textContainerRef = useRef(null);
@@ -47,6 +39,63 @@ export default function LogoIntro({ onComplete }) {
   const tlRef = useRef(null);
 
   const [isFinished, setIsFinished] = useState(false);
+  const isFinishedRef = useRef(false);
+
+  const handleFinish = useCallback(() => {
+    if (isFinishedRef.current) return;
+    isFinishedRef.current = true;
+    setIsFinished(true);
+
+    if (containerRef.current) {
+      // ── Seamless Merging Transition with Home Page ──
+      // The assembled logo and dark backdrop smoothly melt and diffuse into the live Home page
+      gsap.to(brandLockupRef.current, {
+        scale: 1.04,
+        opacity: 0,
+        y: -18,
+        filter: 'blur(8px)',
+        duration: 1.5,
+        ease: 'power2.inOut',
+      });
+
+      gsap.to(containerRef.current, {
+        opacity: 0,
+        duration: 1.6,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          if (onComplete) onComplete();
+        },
+      });
+    } else if (onComplete) {
+      onComplete();
+    }
+  }, [onComplete]);
+
+  // Skip handler triggered when user clicks anywhere on the screen
+  const handleSkip = useCallback(() => {
+    if (isFinishedRef.current) return;
+    isFinishedRef.current = true;
+    setIsFinished(true);
+
+    // Stop active GSAP timeline immediately
+    if (tlRef.current) {
+      tlRef.current.kill();
+    }
+
+    if (containerRef.current) {
+      gsap.killTweensOf([containerRef.current, brandLockupRef.current]);
+      gsap.to(containerRef.current, {
+        opacity: 0,
+        duration: 0.3,
+        ease: 'power2.out',
+        onComplete: () => {
+          if (onComplete) onComplete();
+        },
+      });
+    } else if (onComplete) {
+      onComplete();
+    }
+  }, [onComplete]);
 
   // Keyboard shortcut listener to skip (Esc / Space / Enter)
   useEffect(() => {
@@ -57,7 +106,7 @@ export default function LogoIntro({ onComplete }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isFinished]);
+  }, [handleSkip]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -68,8 +117,9 @@ export default function LogoIntro({ onComplete }) {
       gsap.set(rightPieceRef.current, { x: 240, opacity: 0, scale: 1.15, force3D: true });
 
       // ── Initial State for 7 Sequential Letters ──
-      letterRefs.forEach((ref) => {
-        gsap.set(ref.current, {
+      const letters = letterNodesRef.current.filter(Boolean);
+      letters.forEach((node) => {
+        gsap.set(node, {
           x: 28,
           y: 0,
           scale: 0.96,
@@ -114,8 +164,8 @@ export default function LogoIntro({ onComplete }) {
       }, 2.05);
 
       // 3. Graceful Left-to-Right Sequential Letter Reveal (v -> ı -> s -> h -> v -> ı -> n)
-      letterRefs.forEach((ref, idx) => {
-        tl.to(ref.current, {
+      letters.forEach((node, idx) => {
+        tl.to(node, {
           x: 0,
           scale: 1,
           opacity: 1,
@@ -154,61 +204,7 @@ export default function LogoIntro({ onComplete }) {
     return () => {
       ctx.revert();
     };
-  }, []);
-
-  const handleFinish = () => {
-    if (isFinished) return;
-    setIsFinished(true);
-
-    if (containerRef.current) {
-      // ── Seamless Merging Transition with Home Page ──
-      // The assembled logo and dark backdrop smoothly melt and diffuse into the live Home page
-      gsap.to(brandLockupRef.current, {
-        scale: 1.04,
-        opacity: 0,
-        y: -18,
-        filter: 'blur(8px)',
-        duration: 1.5,
-        ease: 'power2.inOut',
-      });
-
-      gsap.to(containerRef.current, {
-        opacity: 0,
-        duration: 1.6,
-        ease: 'power2.inOut',
-        onComplete: () => {
-          if (onComplete) onComplete();
-        },
-      });
-    } else {
-      if (onComplete) onComplete();
-    }
-  };
-
-  // Skip handler triggered when user clicks anywhere on the screen
-  const handleSkip = () => {
-    if (isFinished) return;
-    setIsFinished(true);
-
-    // Stop active GSAP timeline immediately
-    if (tlRef.current) {
-      tlRef.current.kill();
-    }
-
-    if (containerRef.current) {
-      gsap.killTweensOf([containerRef.current, brandLockupRef.current]);
-      gsap.to(containerRef.current, {
-        opacity: 0,
-        duration: 0.3,
-        ease: 'power2.out',
-        onComplete: () => {
-          if (onComplete) onComplete();
-        },
-      });
-    } else {
-      if (onComplete) onComplete();
-    }
-  };
+  }, [handleFinish]);
 
   const letterImages = [
     letter1Img, // v
@@ -351,7 +347,7 @@ export default function LogoIntro({ onComplete }) {
           {letterImages.map((src, idx) => (
             <img
               key={idx}
-              ref={letterRefs[idx]}
+              ref={(el) => { letterNodesRef.current[idx] = el; }}
               src={src}
               alt={`Letter ${idx + 1}`}
               style={{

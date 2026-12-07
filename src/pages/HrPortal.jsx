@@ -1,6 +1,7 @@
-import { Lock, Folder, MapPin, Zap, Calendar, Trash2, Plus, Check, X, Edit3, Eye, ExternalLink, ArrowRight, Briefcase } from 'lucide-react';
-import React, { useState, useEffect } from 'react';
+import { Lock, Folder, MapPin, Calendar, Trash2, Check, X, Edit3, Eye, ExternalLink, ArrowRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import '../components/motion/motion.css';
 
 const DEFAULT_GALLERY = [
   {
@@ -63,13 +64,13 @@ const inputStyle = {
   width: '100%',
   padding: '14px 16px',
   background: 'var(--bg-primary)',
-  border: '1px solid var(--border-medium)',
+  border: '1px solid var(--border-light)',
   borderRadius: '12px',
   color: 'var(--text-main)',
   fontSize: '15px',
   fontFamily: 'inherit',
   outline: 'none',
-  transition: 'border-color 0.2s',
+  transition: 'border-color 0.2s, box-shadow 0.2s',
 };
 
 const labelStyle = {
@@ -83,16 +84,22 @@ const labelStyle = {
 };
 
 export default function HrPortal() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(() => sessionStorage.getItem('hr_authenticated') === 'true');
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
   
   // Job CMS states
-  const [jobs, setJobs] = useState([]);
+  const [jobs, setJobs] = useState(() => {
+    const storedJobs = localStorage.getItem('posted_jobs');
+    return storedJobs ? JSON.parse(storedJobs) : DEFAULT_JOBS;
+  });
   const [formData, setFormData] = useState({ title: '', department: 'Cybersecurity', location: 'Bengaluru', pathway: 'graduate', description: '', requirements: '' });
   const [editingJobId, setEditingJobId] = useState(null);
   
   // Gallery CMS states
-  const [gallery, setGallery] = useState([]);
+  const [gallery, setGallery] = useState(() => {
+    const storedGallery = localStorage.getItem('company_gallery');
+    return storedGallery ? JSON.parse(storedGallery) : DEFAULT_GALLERY;
+  });
   const [galleryFormData, setGalleryFormData] = useState({ title: '', category: 'Event', date: '', img: '', desc: '' });
   const [editingGalleryId, setEditingGalleryId] = useState(null);
   
@@ -105,23 +112,11 @@ export default function HrPortal() {
   const [highlightFormErrors, setHighlightFormErrors] = useState({});
 
   useEffect(() => {
-    const auth = sessionStorage.getItem('hr_authenticated');
-    if (auth === 'true') setIsLoggedIn(true);
-    
-    const storedJobs = localStorage.getItem('posted_jobs');
-    if (storedJobs) {
-      setJobs(JSON.parse(storedJobs));
-    } else {
+    if (!localStorage.getItem('posted_jobs')) {
       localStorage.setItem('posted_jobs', JSON.stringify(DEFAULT_JOBS));
-      setJobs(DEFAULT_JOBS);
     }
-
-    const storedGallery = localStorage.getItem('company_gallery');
-    if (storedGallery) {
-      setGallery(JSON.parse(storedGallery));
-    } else {
+    if (!localStorage.getItem('company_gallery')) {
       localStorage.setItem('company_gallery', JSON.stringify(DEFAULT_GALLERY));
-      setGallery(DEFAULT_GALLERY);
     }
   }, []);
 
@@ -274,7 +269,7 @@ export default function HrPortal() {
             {isSuccess ? <Check size={28} /> : <X size={28} />}
           </div>
           <div>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, letterSpacing: '-0.01em', marginBottom: '8px', color: 'var(--text-main)' }}>{isSuccess ? 'Success' : 'Error'}</h3>
+            <h4 style={{ fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)' }}>{isSuccess ? 'Success' : 'Error'}</h4>
             <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, fontWeight: 400 }}>{popup.message}</p>
           </div>
           <button onClick={() => setPopup({ ...popup, show: false })} style={{ width: '100%', padding: '12px 24px', borderRadius: '40px', background: 'var(--text-main)', color: 'var(--bg-primary)', border: 'none', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.15em', cursor: 'pointer' }}>
@@ -311,16 +306,16 @@ export default function HrPortal() {
                 <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', border: '1px solid var(--border-light)', padding: '4px 10px', borderRadius: '4px' }}>{data.location || 'Location'}</span>
                 <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-main)', border: '1px solid var(--border-medium)', padding: '4px 10px', borderRadius: '4px' }}>{data.pathway || 'graduate'}</span>
               </div>
-              <h2 style={{ fontSize: '28px', fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)', letterSpacing: '-0.02em' }}>{data.title || 'Untitled Job Position'}</h2>
+              <h2 style={{ fontWeight: 700, marginBottom: '20px', color: 'var(--text-main)' }}>{data.title || 'Untitled Job Position'}</h2>
               
               <div style={{ marginBottom: '24px' }}>
-                <h4 style={{ fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>Description</h4>
+                <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>Description</div>
                 <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 400 }}>{data.description || 'No description provided.'}</p>
               </div>
 
               {data.requirements && (
                 <div style={{ marginBottom: '32px' }}>
-                  <h4 style={{ fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>Requirements</h4>
+                  <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px' }}>Requirements</div>
                   <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 400 }}>{data.requirements}</p>
                 </div>
               )}
@@ -340,7 +335,7 @@ export default function HrPortal() {
                 <span style={{ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{data.category || 'Event'}</span>
                 <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{data.date || 'Date'}</span>
               </div>
-              <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)', letterSpacing: '-0.01em' }}>{data.title || 'Untitled Event'}</h2>
+              <h2 style={{ fontWeight: 700, marginBottom: '16px', color: 'var(--text-main)' }}>{data.title || 'Untitled Event'}</h2>
               <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: 1.8, fontWeight: 400 }}>{data.desc || 'No description provided.'}</p>
             </div>
           )}
@@ -358,7 +353,7 @@ export default function HrPortal() {
             <div style={{ margin: '0 auto 16px', width: '64px', height: '64px', borderRadius: '50%', background: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-main)', border: '1px solid var(--border-light)' }}>
               <Lock size={32} strokeWidth={1.5} />
             </div>
-            <h2 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>ADMINISTRATOR ACCESS</h2>
+            <h4 style={{ fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)', textTransform: 'uppercase' }}>ADMINISTRATOR ACCESS</h4>
             <p style={{ fontSize: '14px', color: 'var(--text-secondary)', fontWeight: 400 }}>HR Management Portal — restricted access only.</p>
           </div>
           <form onSubmit={handleLoginSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -429,7 +424,7 @@ export default function HrPortal() {
             <div className="kicker" style={{ marginBottom: '10px' }}>
               CONTROL CENTER
             </div>
-            <h1 style={{ fontSize: 'clamp(28px, 3vw, 36px)', fontWeight: 800, marginBottom: '8px', letterSpacing: '-0.02em', color: 'var(--text-main)' }}>HR Management & CMS</h1>
+            <h1 style={{ fontWeight: 800, marginBottom: '8px', color: 'var(--text-main)' }}>HR Management & CMS</h1>
             <p style={{ color: 'var(--text-secondary)', fontWeight: 400, margin: 0, fontSize: '15px' }}>Full controls to publish, edit, preview, and manage job openings and company achievements.</p>
           </div>
         </div>
@@ -442,9 +437,9 @@ export default function HrPortal() {
             {/* ── POST / EDIT JOB FORM ── */}
             <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 400, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                <h4 style={{ fontWeight: 400, color: 'var(--text-main)', textTransform: 'uppercase' }}>
                   {editingJobId ? 'Edit Active Job Position' : 'Post a New Job Role'}
-                </h3>
+                </h4>
                 {editingJobId && (
                   <span style={{ fontSize: '10px', background: '#3b82f6', color: '#fff', padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Editing Mode</span>
                 )}
@@ -511,9 +506,9 @@ export default function HrPortal() {
             {/* ── ACTIVE JOB LISTINGS ── */}
             <div>
               <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 400, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)' }}>
+                <h4 style={{ fontWeight: 400, textTransform: 'uppercase', color: 'var(--text-main)' }}>
                   Active Job Positions <span style={{ color: 'var(--text-muted)', fontSize: '14px' }}>({jobs.length})</span>
-                </h3>
+                </h4>
                 <Link to="/career" target="_blank" rel="noopener noreferrer" style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   View Live <ExternalLink size={12} />
                 </Link>
@@ -527,7 +522,7 @@ export default function HrPortal() {
                     <div key={job.id} style={{ background: 'var(--bg-primary)', padding: '28px', borderRadius: '12px', border: editingJobId === job.id ? '1px solid #3b82f6' : '1px solid var(--border-light)', transition: 'all 0.2s' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
                         <div>
-                          <h4 style={{ fontSize: '17px', fontWeight: 400, marginBottom: '12px', color: 'var(--text-main)', letterSpacing: '0.02em', textTransform: 'uppercase' }}>{job.title}</h4>
+                          <h5 style={{ fontWeight: 400, marginBottom: '12px', color: 'var(--text-main)', textTransform: 'uppercase' }}>{job.title}</h5>
                           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
                             <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}><Folder size={12} /> {job.department}</span>
                             <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}><MapPin size={12} /> {job.location}</span>
@@ -562,7 +557,7 @@ export default function HrPortal() {
             <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px', display: 'inline-block', borderLeft: '1px solid var(--border-medium)', paddingLeft: '14px' }}>
               GALLERY & EVENTS CMS
             </div>
-            <h2 style={{ fontSize: '28px', fontWeight: 700, color: 'var(--text-main)', letterSpacing: '-0.02em' }}>Manage Visual Records & Achievements</h2>
+            <h2 style={{ fontWeight: 700, color: 'var(--text-main)' }}>Manage Visual Records & Achievements</h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '48px', alignItems: 'start' }}>
@@ -570,9 +565,9 @@ export default function HrPortal() {
             {/* ── POST / EDIT EVENT FORM ── */}
             <div style={{ background: 'var(--bg-primary)', padding: '40px', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 400, color: 'var(--text-main)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                <h4 style={{ fontWeight: 400, color: 'var(--text-main)', textTransform: 'uppercase' }}>
                   {editingGalleryId ? 'Edit Event / Highlight' : 'Post Event / Achievement'}
-                </h3>
+                </h4>
                 {editingGalleryId && (
                   <span style={{ fontSize: '10px', background: '#3b82f6', color: '#fff', padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Editing Mode</span>
                 )}
@@ -631,9 +626,9 @@ export default function HrPortal() {
             {/* ── ACTIVE GALLERY HIGHLIGHTS ── */}
             <div>
               <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 400, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-main)' }}>
+                <h4 style={{ fontWeight: 400, textTransform: 'uppercase', color: 'var(--text-main)' }}>
                   Active Highlights <span style={{ color: 'var(--text-muted)', fontSize: '14px' }}>({gallery.length})</span>
-                </h3>
+                </h4>
                 <Link to="/gallery" target="_blank" rel="noopener noreferrer" style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   View Live <ExternalLink size={12} />
                 </Link>
@@ -648,7 +643,7 @@ export default function HrPortal() {
                       <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
                         <img src={item.img} alt={item.title} style={{ width: '80px', height: '60px', borderRadius: '4px', objectFit: 'cover' }} />
                         <div style={{ flex: 1 }}>
-                          <h4 style={{ fontSize: '15px', fontWeight: 400, margin: '0 0 6px', color: 'var(--text-main)', textTransform: 'uppercase' }}>{item.title}</h4>
+                          <h6 style={{ fontWeight: 400, margin: '0 0 6px', color: 'var(--text-main)', textTransform: 'uppercase' }}>{item.title}</h6>
                           <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
                             <span style={{ fontSize: '10px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{item.category}</span>
                             <span style={{ fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}><Calendar size={12} strokeWidth={1.5} /> {item.date}</span>

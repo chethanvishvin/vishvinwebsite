@@ -1,14 +1,18 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, Cpu, Lock, Network, Layers } from 'lucide-react';
+import { ArrowRight, Award, Building2, Users, Activity } from 'lucide-react';
+import TelemetryGridCanvas from '../components/motion/TelemetryGridCanvas';
+import SpotlightCard from '../components/motion/SpotlightCard';
+import MagneticButton from '../components/motion/MagneticButton';
+import ServiceSchematicIcon from '../components/motion/ServiceSchematicIcon';
 
 // Import local assets
 import heroVideo from '../assets/Video Project 2.mp4';
 import datacenterImg from '../assets/datacenter-server.jpg';
+import expertiseInfraImg from '../assets/expertise-infrastructure.jpg';
 import itOtSocImg from '../assets/services/it-ot-soc.jpg';
-import homeItInfraImg from '../assets/services/home-it-infra.jpg';
-import homeCloudIotImg from '../assets/services/home-cloud-iot.jpg';
-import amiNewImg from '../assets/services/ami-new.jpg';
+import zeroTrustImg from '../assets/services/zero-trust-ztna.jpg';
+import aiMlSoftwareImg from '../assets/services/ai-ml-software.jpg';
 import droneGeospatialImg from '../assets/services/drone-geospatial.png';
 import meteringBillingHomeImg from '../assets/services/metering-billing-home.jpg';
 import digitalLibraryImg from '../assets/services/digital-library-new.jpg';
@@ -27,11 +31,38 @@ import logoCims from '../assets/services/15 Cimscrnagara Karnataka.avif';
 import certifiedBgImg from '../assets/certified-bg.jpg';
 
 export default function Home() {
+  const [isClientsPaused, setIsClientsPaused] = useState(false);
+  const [expandedCards, setExpandedCards] = useState({});
+
+  const toggleCardAbout = (key) => {
+    setExpandedCards((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
   const stats = [
-    { num: '75+', label: 'Years Combined Experience' },
-    { num: '25+', label: 'Enterprise Clients' },
-    { num: '500+', label: 'Skilled Professionals' },
-    { num: '99.9%', label: 'Network Uptime SLA' },
+    {
+      num: '75+',
+      label: 'Years Combined Experience',
+      sub: 'Leadership & Grid Execution',
+      icon: <Award size={20} strokeWidth={1.8} />,
+    },
+    {
+      num: '25+',
+      label: 'Enterprise Clients',
+      sub: 'State Utilities & Government',
+      icon: <Building2 size={20} strokeWidth={1.8} />,
+    },
+    {
+      num: '500+',
+      label: 'Skilled Professionals',
+      sub: 'Engineers, Analysts & Field Ops',
+      icon: <Users size={20} strokeWidth={1.8} />,
+    },
+    {
+      num: '99.9%',
+      label: 'Network Uptime SLA',
+      sub: '24×7 SOC & SLDC Reliability',
+      icon: <Activity size={20} strokeWidth={1.8} />,
+    },
   ];
 
   const services = [
@@ -53,7 +84,7 @@ export default function Home() {
           Turnkey deployment and successful implementation of <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Zero Trust Network Architecture (ZTNA)</strong> securing internet and corporate application users across <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Karnataka Power Transmission Corporation Limited (KPTCL)</strong>. Officially inaugurated by the Hon'ble Minister of Energy, Government of Karnataka, this deployment enforces granular Least Privilege access, identity federation, and outbound SSL inspection powered by Zscaler technology.
         </>
       ),
-      bg: datacenterImg
+      bg: zeroTrustImg
     },
     {
       id: 'ai-ml-software',
@@ -63,7 +94,7 @@ export default function Home() {
           Custom high-availability enterprise web applications, real-time power analytics, and deep learning neural pipelines built to optimize energy management, decision-making, and consumer operations. Engineered for <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>state utility dispatchers and executives</strong>, our software platforms transform raw electrical datasets into predictive power requirement models and automated operational intelligence.
         </>
       ),
-      bg: homeItInfraImg
+      bg: aiMlSoftwareImg
     },
     {
       id: 'drone',
@@ -166,6 +197,7 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <section style={{
         position: 'relative', height: 'calc(100vh - 82px)', minHeight: '640px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+        paddingBottom: 'clamp(76px, 11vh, 116px)', boxSizing: 'border-box',
         color: '#fff', overflow: 'hidden', background: '#020617'
       }}>
         {/* Hero Video */}
@@ -188,6 +220,9 @@ export default function Home() {
           opacity: 1,
         }} />
 
+        {/* Subtle Architectural Telemetry Grid behind hero content */}
+        <TelemetryGridCanvas opacity={0.75} style={{ zIndex: 2 }} />
+
         {/* Hero Content — Smoothly emerges after binary intro */}
         <div className="wrap" style={{
           position: 'relative', zIndex: 3, textAlign: 'center', maxWidth: '1100px', margin: '0 auto',
@@ -197,16 +232,14 @@ export default function Home() {
         }}>
           {/* Grand Heading */}
           <h1 style={{
-            fontSize: 'clamp(36px, 4.8vw, 58px)', fontWeight: 800, letterSpacing: '-0.025em', lineHeight: 1.2,
-            color: '#ffffff', textTransform: 'none', marginBottom: '24px',
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            fontWeight: 800, color: '#ffffff', textTransform: 'none', marginBottom: '24px',
             textShadow: '0 4px 30px rgba(0, 0, 0, 0.8)'
           }}>
             Your Secure Digital<br />
             Infrastructure Partner
           </h1>
 
-          {/* Individual Glass Capability Pills (Strict Single Line) */}
+          {/* Capability Descriptor Strip (Non-Interactive Text) */}
           <div className="hero-caps-container">
             <div className="hero-caps-single-row">
               {[
@@ -215,22 +248,27 @@ export default function Home() {
                 'Zero Trust Architecture',
                 'Resilient Network Infrastructure',
                 'Software Products',
-              ].map((text, i) => (
-                <div key={i} className="hero-single-pill">
+              ].map((text, i, arr) => (
+                <span key={i} className="hero-single-pill">
                   <span>{text}</span>
-                </div>
+                  {i < arr.length - 1 && (
+                    <span className="hero-cap-sep" aria-hidden="true">·</span>
+                  )}
+                </span>
               ))}
             </div>
           </div>
 
           {/* Action CTAs */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <a
-              href="#services"
-              className="btn-corp-primary"
-            >
-              Explore Solutions <ArrowRight size={16} />
-            </a>
+            <MagneticButton>
+              <a
+                href="#services"
+                className="btn-corp-primary"
+              >
+                Explore Solutions <ArrowRight size={16} />
+              </a>
+            </MagneticButton>
             <Link
               to="/contact"
               className="btn-corp-outline-light"
@@ -242,80 +280,84 @@ export default function Home() {
       </section>
 
       {/* 2. VISION SECTION (Dark Theme) */}
-      <section style={{ background: '#0a0a0a', color: '#fff', padding: '80px 0' }}>
+      <section style={{ background: '#0a0a0a', color: '#fff', padding: '48px 0' }}>
         <div className="wrap">
           <div className="home-vision-grid">
             <div className="reveal-left">
               <div className="kicker kicker-dark" style={{ marginBottom: '14px' }}>OUR EXPERTISE</div>
               <h2 style={{
-                fontSize: 'clamp(21px, 2.1vw, 29px)',
                 fontWeight: 800,
-                lineHeight: 1.35,
                 color: '#fff',
-                marginBottom: '24px',
-                letterSpacing: '-0.02em',
-                maxWidth: '680px',
+                marginBottom: '20px',
                 textAlign: 'left'
               }}>
-                <span style={{ display: 'block' }}>We build secure, resilient, and</span>
-                <span style={{ display: 'block' }}>mission-critical infrastructure for</span>
-                <span style={{ display: 'block' }}>governments, utilities & enterprises.</span>
+                We build secure, resilient, and mission-critical infrastructure for governments, utilities &amp; enterprises.
               </h2>
               <p style={{
                 fontSize: '16px',
                 color: '#cbd5e1',
                 lineHeight: 1.8,
-                maxWidth: '560px',
-                textAlign: 'justify',
-                textJustify: 'inter-word',
-                textAlignLast: 'left'
+                margin: 0,
+                textAlign: 'left',
+                textJustify: 'auto'
               }}>
                 Vishvin Technologies delivers end-to-end solutions across <span style={{ color: '#fff', fontWeight: 600 }}>IT infrastructure, cybersecurity, IT/OT security, resilient network architecture, and digital infrastructure services</span>, enabling organizations to securely operate, connect, and protect their critical systems. With proven experience across the <span style={{ color: '#fff', fontWeight: 600 }}>power and critical infrastructure sectors</span>, we help our clients strengthen operational resilience, enhance cybersecurity, and build future-ready digital environments.
               </p>
             </div>
             <div className="reveal-right">
-              <img src={datacenterImg} alt="Mission-Critical Secure Digital Infrastructure and Power Utilities" style={{ width: '100%', height: 'auto', maxHeight: '520px', objectFit: 'cover', borderRadius: '12px', filter: 'brightness(0.95)', boxShadow: '0 20px 40px -15px rgba(0,0,0,0.5)' }} />
+              <img src={expertiseInfraImg} alt="Mission-Critical Secure Digital Infrastructure and Power Utilities" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover', borderRadius: '12px', boxShadow: '0 20px 40px -15px rgba(0,0,0,0.5)' }} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. SERVICES SECTION (Alternating Rows) */}
-      <section style={{ background: 'var(--bg-primary)', padding: '80px 0' }} id="services">
+      {/* 3. SERVICES SECTION (Balanced 3x3 Grid) */}
+      <section style={{ background: 'var(--bg-primary)', padding: '48px 0' }} id="services">
         <div className="wrap">
-          <div className="reveal" style={{ textAlign: 'center', marginBottom: '56px' }}>
-            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '12px' }}>
+          <div className="reveal" style={{ textAlign: 'center', marginBottom: '32px' }}>
+            <div className="kicker" style={{ justifyContent: 'center', marginBottom: '10px' }}>
               OUR SERVICES
             </div>
-            <h2 className="sec-title" style={{ textAlign: 'center' }}>
+            <h2 className="sec-title" style={{ textAlign: 'center', marginBottom: 0 }}>
               We deliver exceptional products and services around the state.
             </h2>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '36px', maxWidth: '1240px', margin: '0 auto' }}>
+          <div className="home-services-grid">
             {services.map((svc, i) => {
-              const isEven = i % 2 === 0;
+              const cardKey = svc.id || i;
+              const isExpanded = Boolean(expandedCards[cardKey]);
               return (
-                <div key={i} className="corp-card home-service-row">
-                  {/* TEXT */}
-                  <div className={isEven ? "reveal-left" : "reveal-right"} style={{ order: isEven ? 1 : 2, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <h3 style={{ fontSize: '22px', fontWeight: 700, letterSpacing: '-0.01em', margin: 0, lineHeight: 1.35, color: 'var(--text-main)' }}>
-                      {svc.title}
-                    </h3>
-                    <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.75, margin: 0, marginBottom: '20px', maxWidth: '540px', textAlign: 'justify', textJustify: 'inter-word' }}>
-                      {svc.desc}
-                    </p>
-                    <div>
-                      <Link to={`/services/${svc.id}`} className="btn-corp-outline">
-                        Explore Details <ArrowRight size={14} />
-                      </Link>
-                    </div>
+                <SpotlightCard key={cardKey} variant="light" className="corp-card home-service-card reveal-stagger">
+                  <div className="home-service-card-thumb">
+                    <img src={svc.bg} alt={svc.title} />
                   </div>
-                  {/* IMAGE */}
-                  <div className={isEven ? "reveal-right" : "reveal-left"} style={{ order: isEven ? 2 : 1, textAlign: isEven ? 'right' : 'left' }}>
-                    <img src={svc.bg} alt={svc.title} style={{ width: '100%', maxWidth: '500px', aspectRatio: '16/10', objectFit: 'cover', borderRadius: '12px', boxShadow: 'var(--shadow-md)' }} />
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: 'var(--fs-caption)', fontWeight: 700, letterSpacing: 'var(--ls-caption)', color: 'var(--accent-blue)', textTransform: 'uppercase' }}>
+                      <ServiceSchematicIcon variant={svc.id} size={17} color="var(--accent-blue)" />
+                      SOLUTION {String(i + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                </div>
+                  <h4 style={{ fontWeight: 700, margin: '0 0 8px 0', color: 'var(--text-main)' }}>
+                    {svc.title}
+                  </h4>
+                  <p className={`home-service-card-desc${isExpanded ? '' : ' is-minimized'}`}>
+                    {svc.desc}
+                  </p>
+                  <button
+                    type="button"
+                    className="home-service-toggle-btn"
+                    onClick={() => toggleCardAbout(cardKey)}
+                    aria-expanded={isExpanded}
+                  >
+                    {isExpanded ? 'Minimize about ▴' : 'Read about ▾'}
+                  </button>
+                  <div style={{ marginTop: 'auto', paddingTop: '14px', borderTop: '1px solid var(--border-light)' }}>
+                    <Link to={`/services/${svc.id}`} className="btn-corp-outline" style={{ minHeight: '42px', padding: '9px 20px', fontSize: '12.5px' }}>
+                      Explore Details <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -324,37 +366,59 @@ export default function Home() {
 
       {/* 4. THE SYSTEM (Full width img + left card) */}
       <section style={{
-        position: 'relative', height: '80vh', minHeight: '560px',
+        position: 'relative', minHeight: '560px', padding: '56px 0',
         backgroundImage: `url(${certifiedBgImg})`,
         backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'scroll',
         display: 'flex', alignItems: 'center'
       }}>
         <div className="wrap" style={{ width: '100%' }}>
-          <div style={{
-            background: 'var(--bg-card-dark)', color: 'var(--text-inverse)', padding: '48px 40px',
-            maxWidth: '500px', borderRadius: '14px', borderLeft: '3px solid var(--accent-blue)',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.6)'
-          }}>
-            <div className="kicker kicker-dark" style={{ marginBottom: '14px' }}>
-              CERTIFIED EXCELLENCE
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '28px' }}>
+            <SpotlightCard
+              variant="dark"
+              style={{
+                background: 'var(--bg-card-dark)', color: 'var(--text-inverse)', padding: '44px 38px',
+                maxWidth: '500px', borderRadius: '14px', borderLeft: '3px solid var(--accent-blue)',
+                boxShadow: '0 20px 40px rgba(0,0,0,0.6)'
+              }}
+            >
+              <div className="kicker kicker-dark" style={{ marginBottom: '14px' }}>
+                CERTIFIED EXCELLENCE
+              </div>
+              <h2 style={{ fontWeight: 800, marginBottom: '18px', color: '#fff' }}>
+                Setting the benchmark for secure digital infrastructure.
+              </h2>
+              <p style={{ fontSize: '16px', color: 'var(--text-sub-dark)', lineHeight: 1.75, marginBottom: '28px', textAlign: 'justify', textJustify: 'inter-word' }}>
+                Operating at the highest levels of compliance and process-driven engineering, we leverage our ISO 9001, 27001, and CMMI Level 3 certifications to build robust and scalable systems for government domains.
+              </p>
+              <MagneticButton>
+                <Link to="/about" className="btn-corp-primary">
+                  Read More <ArrowRight size={14} />
+                </Link>
+              </MagneticButton>
+            </SpotlightCard>
+
+            <div className="accreditation-grid" style={{ flex: '1 1 420px', maxWidth: '680px', marginTop: 0 }}>
+              {[
+                { code: 'ISO 9001:2015', label: 'Quality Management' },
+                { code: 'ISO 27001', label: 'Information Security' },
+                { code: 'ISO 20001', label: 'IT Service Management' },
+                { code: 'ISO 45001', label: 'Occupational Safety' },
+                { code: 'CMMI L3', label: 'Process Maturity' },
+              ].map((acc) => (
+                <SpotlightCard key={acc.code} variant="dark" className="accreditation-badge-card">
+                  <span className="accreditation-badge-code">{acc.code}</span>
+                  <span className="accreditation-badge-label">{acc.label}</span>
+                </SpotlightCard>
+              ))}
             </div>
-            <h2 style={{ fontSize: '26px', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.3, marginBottom: '18px', color: '#fff' }}>
-              Setting the benchmark for secure digital infrastructure.
-            </h2>
-            <p style={{ fontSize: '16px', color: 'var(--text-sub-dark)', lineHeight: 1.75, marginBottom: '28px', textAlign: 'justify', textJustify: 'inter-word' }}>
-              Operating at the highest levels of compliance and process-driven engineering, we leverage our ISO 9001, 27001, and CMMI Level 3 certifications to build robust and scalable systems for government domains.
-            </p>
-            <Link to="/about" className="btn-corp-primary">
-              Read More <ArrowRight size={14} />
-            </Link>
           </div>
         </div>
       </section>
 
       {/* 5. METRICS / NUMBERS SECTION */}
-      <section style={{ background: 'var(--bg-primary)', padding: '80px 0' }}>
+      <section style={{ background: 'var(--bg-primary)', padding: '48px 0' }}>
         <div className="wrap">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'center' }}>
             <div className="reveal-left">
               <img src={datacenterImg} alt="Engineering Capacity at Scale" style={{ width: '100%', borderRadius: '12px', boxShadow: 'var(--shadow-md)' }} />
             </div>
@@ -363,16 +427,20 @@ export default function Home() {
               <h2 className="sec-title" style={{ marginBottom: '28px' }}>
                 Engineering Capacity at Scale
               </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
+              <div className="kpi-precision-grid">
                 {stats.map((stat, i) => (
-                  <div key={i} style={{ borderBottom: '1px solid var(--border-light)', paddingBottom: '18px' }}>
-                    <div style={{ fontSize: '44px', fontWeight: 800, color: 'var(--accent-blue)', marginBottom: '6px', letterSpacing: '-0.02em', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                      {stat.num}
+                  <SpotlightCard key={i} variant="light" className="kpi-metric-card">
+                    <div className="kpi-metric-top">
+                      <div className="kpi-metric-num">{stat.num}</div>
+                      <div className="kpi-metric-icon" aria-hidden="true">
+                        {stat.icon}
+                      </div>
                     </div>
-                    <div className="mono-text" style={{ fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                      {stat.label}
+                    <div className="kpi-metric-footer">
+                      <div className="kpi-metric-label">{stat.label}</div>
+                      <div className="kpi-metric-sub">{stat.sub}</div>
                     </div>
-                  </div>
+                  </SpotlightCard>
                 ))}
               </div>
             </div>
@@ -380,50 +448,161 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. INDUSTRY PARTNERS SECTION */}
-      <section style={{ background: '#050505', padding: '80px 0', overflow: 'hidden' }}>
-        <div className="wrap">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '80px', alignItems: 'center' }}>
-            <div className="reveal-left">
-              <div className="kicker kicker-dark" style={{ marginBottom: '12px' }}>INSTITUTIONAL CLIENTS</div>
-              <h2 style={{ fontSize: '32px', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', marginBottom: '18px', lineHeight: 1.25 }}>
-                Trusted By State Utilities & Enterprises
-              </h2>
-              <p style={{ fontSize: '15px', color: '#cbd5e1', lineHeight: 1.75, maxWidth: '300px', textAlign: 'justify', textJustify: 'inter-word' }}>
-                Established as a preferred integration partner for bolstering digital growth across state utilities.
+      {/* 6. INDUSTRY PARTNERS SECTION (Fixed at bottom on Home) */}
+      <section
+        aria-label="Our Clients"
+        className="home-clients-fixed-bar"
+        style={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 90,
+          background: 'rgba(5, 5, 5, 0.94)',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
+          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 -10px 30px rgba(0, 0, 0, 0.55)',
+          padding: '8px 0',
+          overflow: 'visible',
+        }}
+      >
+        <div style={{ width: '100%', padding: '0 clamp(16px, 2vw, 28px)', boxSizing: 'border-box' }}>
+          <div className="home-clients-fixed-grid">
+            <div className="home-clients-fixed-copy" style={{ position: 'relative', zIndex: 30 }}>
+              <div className="kicker kicker-dark" style={{ marginBottom: '3px', fontSize: '10px' }}>
+                OUR CLIENTS
+              </div>
+              <div
+                role="heading"
+                aria-level={2}
+                style={{
+                  fontSize: 'clamp(13.5px, 1.15vw, 16.5px)',
+                  fontWeight: 800,
+                  letterSpacing: '-0.02em',
+                  color: '#fff',
+                  marginBottom: '2px',
+                  lineHeight: 1.2,
+                }}
+              >
+                Trusted By State Utilities &amp; Enterprises
+              </div>
+              <p
+                className="home-clients-fixed-desc"
+                style={{
+                  fontSize: '11px',
+                  color: '#cbd5e1',
+                  lineHeight: 1.35,
+                  maxWidth: '340px',
+                  margin: 0,
+                  textAlign: 'left',
+                  textJustify: 'auto',
+                }}
+              >
+                Preferred technology and systems integration partner for critical public infrastructure and utilities.
               </p>
             </div>
 
-            <div style={{
-              overflow: 'hidden',
-              width: '100%',
-              position: 'relative',
-              maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)'
-            }}>
+            <div
+              className="home-clients-marquee-viewport"
+              onMouseEnter={() => setIsClientsPaused(true)}
+              onMouseLeave={() => setIsClientsPaused(false)}
+              style={{
+                minWidth: 0,
+                overflow: 'visible',
+                clipPath: 'inset(-90px 0px -12px 0px)',
+                WebkitClipPath: 'inset(-90px 0px -12px 0px)',
+                width: '100%',
+                position: 'relative',
+              }}
+            >
+              {/* Left & Right edge fades (behind hovered items at zIndex 40) */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  width: '48px',
+                  background: 'linear-gradient(to right, rgba(5, 5, 5, 0.96), transparent)',
+                  pointerEvents: 'none',
+                  zIndex: 5,
+                }}
+              />
+              <div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  bottom: 0,
+                  right: 0,
+                  width: '48px',
+                  background: 'linear-gradient(to left, rgba(5, 5, 5, 0.96), transparent)',
+                  pointerEvents: 'none',
+                  zIndex: 5,
+                }}
+              />
+
               <div
                 className="marquee-track"
                 style={{
                   display: 'flex',
-                  gap: '48px',
+                  gap: '32px',
                   width: 'max-content',
-                  animation: 'marqueeScroll 40s linear infinite',
-                  padding: '20px 0' // extra padding for hover scale
+                  animation: 'marqueeScroll 36s linear infinite',
+                  animationPlayState: isClientsPaused ? 'paused' : 'running',
+                  padding: '4px 0',
                 }}
               >
                 {[...clients, ...clients].map((c, i) => (
-                  <div key={i} style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', width: '140px', flexShrink: 0 }}>
-                    <div style={{
-                      background: '#fff', borderRadius: '50%',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      width: '140px', height: '140px', transition: 'all 0.3s',
-                      boxShadow: '0 8px 30px rgba(0,0,0,0.6)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      overflow: 'hidden'
-                    }} onMouseOver={e => e.currentTarget.style.transform = 'scale(1.1) translateY(-8px)'} onMouseOut={e => e.currentTarget.style.transform = 'scale(1) translateY(0)'}>
-                      <img src={c.src} alt={c.name} style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+                  <div
+                    key={i}
+                    className="home-clients-item"
+                    onMouseEnter={() => setIsClientsPaused(true)}
+                    style={{
+                      textAlign: 'center',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      minWidth: '72px',
+                      flexShrink: 0,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <div
+                      className="home-clients-orb"
+                      style={{
+                        background: '#fff',
+                        borderRadius: '50%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '42px',
+                        height: '42px',
+                        transition: 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease',
+                        boxShadow: '0 4px 14px rgba(0,0,0,0.55)',
+                        border: '1px solid rgba(255,255,255,0.14)',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <img src={c.src} alt={c.name} style={{ width: '82%', height: '82%', objectFit: 'contain' }} />
                     </div>
-                    <div style={{ fontSize: '13px', color: '#cbd5e1', marginTop: '16px', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>{c.name}</div>
+                    <div
+                      className="home-clients-label"
+                      style={{
+                        fontSize: '10px',
+                        color: '#cbd5e1',
+                        marginTop: '6px',
+                        letterSpacing: '0.05em',
+                        textTransform: 'uppercase',
+                        fontWeight: 600,
+                        whiteSpace: 'nowrap',
+                        transition: 'color 0.22s ease, transform 0.22s ease',
+                      }}
+                    >
+                      {c.name}
+                    </div>
                   </div>
                 ))}
               </div>

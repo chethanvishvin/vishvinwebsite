@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { MapPin, Mail, Phone, Globe, Check } from 'lucide-react';
 import mapImg from '../assets/map.png';
+import SpotlightCard from '../components/motion/SpotlightCard';
+import MagneticButton from '../components/motion/MagneticButton';
+import '../components/motion/motion.css';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', company: '', subject: '', message: '' });
@@ -26,12 +29,12 @@ export default function Contact() {
   const inputStyle = (field) => ({
     width: '100%', padding: '10px 14px',
     background: 'var(--bg-primary)',
-    border: focused === field ? '1px solid var(--accent-blue)' : '1px solid var(--border-medium)',
+    border: focused === field ? '1px solid var(--accent-cyan)' : '1px solid var(--border-light)',
     borderRadius: '10px', color: 'var(--text-main)',
     fontSize: '14px', fontFamily: 'inherit',
     outline: 'none',
     transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
-    boxShadow: focused === field ? '0 0 0 3px var(--accent-blue-light)' : 'none',
+    boxShadow: focused === field ? '0 0 0 3px var(--accent-cyan-dim)' : 'none',
   });
 
   const labelStyle = {
@@ -53,7 +56,7 @@ export default function Contact() {
       <section style={{ padding: '24px 0 32px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', boxSizing: 'border-box' }}>
         <div className="wrap" style={{ width: '100%' }}>
           <div className="reveal" style={{ textAlign: 'center', marginBottom: '20px' }}>
-            <h1 className="page-hero-title" style={{ fontSize: 'clamp(26px, 2.6vw, 34px)', marginBottom: '8px' }}>
+            <h1 className="page-hero-title" style={{ marginBottom: '8px' }}>
               Let's Start a <span style={{ color: 'var(--accent-blue)' }}>Conversation.</span>
             </h1>
             <p className="page-hero-desc" style={{ fontSize: '14px', maxWidth: '600px', margin: '0 auto', textAlign: 'justify', textJustify: 'inter-word', textAlignLast: 'center' }}>
@@ -64,9 +67,9 @@ export default function Contact() {
           <div className="contact-split-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '24px', maxWidth: '1080px', margin: '0 auto', alignItems: 'stretch' }}>
 
             {/* ── FORM ── */}
-            <div className="reveal corp-card" style={{ padding: '26px 28px', display: 'flex', flexDirection: 'column', height: '100%' }}>
+            <SpotlightCard variant="light" className="reveal corp-card" style={{ padding: '26px 28px', display: 'flex', flexDirection: 'column', height: '100%' }}>
               <div style={{ marginBottom: '16px' }}>
-                <h2 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '4px', color: 'var(--text-main)', letterSpacing: '-0.02em' }}>Send Us a Message</h2>
+                <h4 style={{ fontWeight: 800, marginBottom: '4px', color: 'var(--text-main)' }}>Send Us a Message</h4>
                 <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.4, textAlign: 'justify', textJustify: 'inter-word' }}>Our technical team will respond within one business day.</p>
               </div>
 
@@ -75,7 +78,7 @@ export default function Contact() {
                   <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: 'var(--accent-blue-light)', color: 'var(--accent-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', border: '1px solid var(--accent-blue)' }}>
                     <Check size={24} strokeWidth={2} />
                   </div>
-                  <h3 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px', letterSpacing: '-0.01em' }}>Message Sent!</h3>
+                  <h4 style={{ fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px' }}>Message Sent!</h4>
                   <p style={{ fontSize: '14px', color: 'var(--text-secondary)', margin: 0 }}>An engineer will follow up with you shortly.</p>
                 </div>
               ) : (
@@ -107,15 +110,17 @@ export default function Contact() {
                     <textarea required name="message" value={formData.message} onChange={handleChange} onFocus={() => setFocused('message')} onBlur={() => setFocused('')} placeholder="Tell us about your project, network scope, or requirements..." rows="3" style={{ ...inputStyle('message'), resize: 'vertical' }} />
                   </div>
 
-                  <button type="submit" className="btn-corp-primary" style={{ alignSelf: 'flex-start', padding: '10px 24px', minHeight: '42px', fontSize: '13px', opacity: submitting ? 0.7 : 1, cursor: submitting ? 'wait' : 'pointer' }} disabled={submitting}>
-                    {submitting ? 'Sending...' : 'Send Message'}
-                  </button>
+                  <MagneticButton style={{ alignSelf: 'flex-start' }}>
+                    <button type="submit" className="btn-corp-primary" style={{ padding: '10px 24px', minHeight: '42px', fontSize: '13px', opacity: submitting ? 0.7 : 1, cursor: submitting ? 'wait' : 'pointer' }} disabled={submitting}>
+                      {submitting ? 'Sending...' : 'Send Message'}
+                    </button>
+                  </MagneticButton>
                 </form>
               )}
-            </div>
+            </SpotlightCard>
 
             {/* ── INFO CARDS PANEL ── */}
-            <div className="reveal-stagger corp-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
+            <SpotlightCard variant="light" className="reveal-stagger corp-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }}>
               <a href="https://maps.google.com/?q=Vishvin+Technologies+Pvt" target="_blank" rel="noopener noreferrer" style={{ display: 'block', height: '140px', position: 'relative', flexShrink: 0 }}>
                 <img src={mapImg} alt="Vishvin Technologies Map Location" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </a>
@@ -138,7 +143,7 @@ export default function Contact() {
                   </div>
                 ))}
               </div>
-            </div>
+            </SpotlightCard>
 
           </div>
         </div>
