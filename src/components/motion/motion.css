@@ -359,3 +359,145 @@
   outline: none !important;
 }
 
+/* ── 8. Career Vacancies Search & Filter Bar ── */
+.career-filter-bar {
+  background: var(--bg-alabaster);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.career-filter-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(200px, 0.7fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.career-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.career-search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted-light);
+  pointer-events: none;
+}
+
+.career-search-input {
+  width: 100%;
+  padding: 11px 38px 11px 40px;
+  border-radius: 10px;
+  background: var(--bg-surface-light);
+  color: var(--text-on-light);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.career-search-clear {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.career-search-clear:hover {
+  color: var(--text-on-light);
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.career-dept-select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--bg-surface-light);
+  color: var(--text-on-light);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.career-filter-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+.career-pathway-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.career-pathway-tab {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface-light);
+  color: var(--text-muted-light);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-precision);
+}
+
+.career-pathway-tab:hover {
+  border-color: rgba(37, 99, 235, 0.45);
+  color: #1d4ed8;
+}
+
+.career-pathway-tab.is-active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.career-filter-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted-light);
+}
+
+.career-filter-reset {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.career-filter-reset:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .career-filter-controls {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -14,11 +14,11 @@ import zeroTrustImg from '../assets/services/zero-trust-ztna.jpg';
 import aiMlSoftwareImg from '../assets/services/ai-ml-software.jpg';
 import droneGeospatialImg from '../assets/services/drone-geospatial.png';
 import digitalLibraryImg from '../assets/services/digital-library-new.jpg';
-import meterInstallationImg from '../assets/services/meter-installation.jpg';
+import wfmsPlatformImg from '../assets/services/wfms-platform.jpg';
 import meteringBillingHomeImg from '../assets/services/metering-billing-home.jpg';
 import amiNewImg from '../assets/services/ami-new.jpg';
 import networkRackImg from '../assets/services/network-integration-rack.jpg';
-import vmsImg from '../assets/services/vms.jpg';
+import ccpsPortalImg from '../assets/services/ccps-portal.jpg';
 
 // Import local partner logos
 import logoDell from '../assets/partners/DELL Tech.png';
@@ -102,7 +102,7 @@ const products = [
     title: 'Work Force Management System (WFMS)',     
     desc: 'Automated mobile workforce scheduling, real-time GPS roster tracking, task dispatching, and field maintenance audit verification for utility engineers and linemen.',              
     tag: 'Workforce Mobility',  
-    bg: meterInstallationImg,
+    bg: wfmsPlatformImg,
   },
   { 
     id: 'ccps',
@@ -110,7 +110,7 @@ const products = [
     title: 'Cyber Crime Police Station (CCPS) Application',  
     desc: 'Automated cyber fraud resolution platform for Bangalore District Police—featuring WhatsApp complaint intake, bank Excel parsing (10k+ rows in < 5 mins), automated FIR generation, and notice dispatch.',                  
     tag: 'Cyber Fraud & Police IT',  
-    bg: vmsImg,
+    bg: ccpsPortalImg,
   },
   { 
     id: 'rna-software',

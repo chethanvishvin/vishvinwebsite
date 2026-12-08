@@ -1,9 +1,10 @@
-import { cloneElement, useState, useEffect } from 'react';
-import { ArrowRight, Folder, MapPin, Zap, Briefcase, Users, GraduationCap, Rocket, Globe, TrendingUp, Handshake, ShieldCheck, Trophy } from 'lucide-react';
+import { cloneElement, useState, useEffect, useMemo } from 'react';
+import { ArrowRight, Folder, MapPin, Zap, Briefcase, Users, GraduationCap, Rocket, Globe, TrendingUp, Handshake, ShieldCheck, Trophy, Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import TelemetryGridCanvas from '../components/motion/TelemetryGridCanvas';
 import SpotlightCard from '../components/motion/SpotlightCard';
 import MagneticButton from '../components/motion/MagneticButton';
+import '../components/motion/motion.css';
 
 const PATHWAY_LABEL = { internship: 'Internship', graduate: 'Graduate', professional: 'Professional' };
 
@@ -24,6 +25,9 @@ export default function Career() {
     const stored = localStorage.getItem('posted_jobs');
     return stored ? JSON.parse(stored) : DEFAULT_JOBS;
   });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedDepartment, setSelectedDepartment] = useState('All');
+  const [selectedPathway, setSelectedPathway] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
   const jobsPerPage = 2;
 
@@ -32,6 +36,37 @@ export default function Career() {
       localStorage.setItem('posted_jobs', JSON.stringify(DEFAULT_JOBS));
     }
   }, []);
+
+  const departments = useMemo(() => {
+    const unique = Array.from(new Set(jobs.map((j) => j.department).filter(Boolean)));
+    return ['All', ...unique.sort()];
+  }, [jobs]);
+
+  const filteredJobs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return jobs.filter((job) => {
+      const matchesDept = selectedDepartment === 'All' || job.department === selectedDepartment;
+      const matchesPathway = selectedPathway === 'all' || job.pathway === selectedPathway;
+      const matchesQuery =
+        !q ||
+        job.title?.toLowerCase().includes(q) ||
+        job.department?.toLowerCase().includes(q) ||
+        job.location?.toLowerCase().includes(q) ||
+        job.description?.toLowerCase().includes(q) ||
+        job.requirements?.toLowerCase().includes(q);
+      return matchesDept && matchesPathway && matchesQuery;
+    });
+  }, [jobs, searchQuery, selectedDepartment, selectedPathway]);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' || selectedDepartment !== 'All' || selectedPathway !== 'all';
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedDepartment('All');
+    setSelectedPathway('all');
+    setCurrentPage(1);
+  };
 
   return (
     <div style={{ background: 'var(--bg-primary)' }}>
@@ -160,19 +195,114 @@ export default function Career() {
             </p>
           </div>
 
+          {/* Search, Department & Pathway Filters */}
+          <div className="career-filter-bar" role="region" aria-label="Filter active vacancies">
+            <div className="career-filter-controls">
+              <div className="career-search-wrap">
+                <Search size={16} className="career-search-icon" aria-hidden="true" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  placeholder="Search by role, skill, department, or location..."
+                  aria-label="Search job vacancies"
+                  className="precision-input career-search-input"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setCurrentPage(1);
+                    }}
+                    className="career-search-clear"
+                    aria-label="Clear search"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+
+              <select
+                value={selectedDepartment}
+                onChange={(e) => {
+                  setSelectedDepartment(e.target.value);
+                  setCurrentPage(1);
+                }}
+                aria-label="Filter by department"
+                className="precision-input career-dept-select"
+              >
+                {departments.map((dept) => (
+                  <option key={dept} value={dept}>
+                    {dept === 'All' ? 'All Departments' : dept}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="career-filter-bottom">
+              <div className="career-pathway-tabs" role="tablist" aria-label="Filter by career pathway">
+                {[
+                  { key: 'all', label: 'All Pathways' },
+                  { key: 'internship', label: 'Internship' },
+                  { key: 'graduate', label: 'Graduate' },
+                  { key: 'professional', label: 'Experienced' },
+                ].map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={selectedPathway === tab.key}
+                    onClick={() => {
+                      setSelectedPathway(tab.key);
+                      setCurrentPage(1);
+                    }}
+                    className={`career-pathway-tab${selectedPathway === tab.key ? ' is-active' : ''}`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="career-filter-meta">
+                <span>
+                  Showing {filteredJobs.length} of {jobs.length} {jobs.length === 1 ? 'role' : 'roles'}
+                </span>
+                {hasActiveFilters && (
+                  <button type="button" onClick={resetFilters} className="career-filter-reset">
+                    Reset filters
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            {jobs.length === 0 ? (
-              <div className="corp-card" style={{ padding: '64px', textAlign: 'center' }}>
-                <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '16px' }}>No current vacancies. Submit a pathway application above for future openings.</p>
+            {filteredJobs.length === 0 ? (
+              <div className="corp-card" style={{ padding: '56px 32px', textAlign: 'center' }}>
+                <p style={{ color: 'var(--text-secondary)', margin: '0 0 18px 0', fontSize: '16px' }}>
+                  {jobs.length === 0
+                    ? 'No current vacancies. Submit a pathway application above for future openings.'
+                    : 'No matching vacancies found for your current search or filters.'}
+                </p>
+                {hasActiveFilters && (
+                  <button type="button" onClick={resetFilters} className="btn-corp-outline">
+                    Clear All Filters
+                  </button>
+                )}
               </div>
             ) : (
               (() => {
-                const totalPages = Math.ceil(jobs.length / jobsPerPage);
-                const currentJobs = jobs.slice((currentPage - 1) * jobsPerPage, currentPage * jobsPerPage);
+                const totalPages = Math.ceil(filteredJobs.length / jobsPerPage);
+                const safePage = Math.min(currentPage, totalPages);
+                const currentJobs = filteredJobs.slice((safePage - 1) * jobsPerPage, safePage * jobsPerPage);
                 return (
                   <>
                     {currentJobs.map((job) => (
-                      <SpotlightCard key={job.id} variant="light" className="reveal-stagger corp-card" style={{ padding: '36px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
+                      <SpotlightCard key={job.id} variant="light" className="corp-card" style={{ padding: '36px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '32px' }}>
                         <div style={{ flex: 1, minWidth: 'min(300px, 100%)' }}>
                           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginBottom: '18px' }}>
                             <span style={{ fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -204,20 +334,20 @@ export default function Career() {
                       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '20px', marginTop: '40px', width: '100%' }}>
                         <button
                           onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                          disabled={currentPage === 1}
+                          disabled={safePage === 1}
                           className="btn-corp-outline"
-                          style={{ opacity: currentPage === 1 ? 0.4 : 1, pointerEvents: currentPage === 1 ? 'none' : 'auto', cursor: 'pointer' }}
+                          style={{ opacity: safePage === 1 ? 0.4 : 1, pointerEvents: safePage === 1 ? 'none' : 'auto', cursor: 'pointer' }}
                         >
                           Previous
                         </button>
                         <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.05em' }}>
-                          Page {currentPage} of {totalPages}
+                          Page {safePage} of {totalPages}
                         </div>
                         <button
                           onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                          disabled={currentPage === totalPages}
+                          disabled={safePage === totalPages}
                           className="btn-corp-outline"
-                          style={{ opacity: currentPage === totalPages ? 0.4 : 1, pointerEvents: currentPage === totalPages ? 'none' : 'auto', cursor: 'pointer' }}
+                          style={{ opacity: safePage === totalPages ? 0.4 : 1, pointerEvents: safePage === totalPages ? 'none' : 'auto', cursor: 'pointer' }}
                         >
                           Next
                         </button>

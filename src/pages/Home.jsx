@@ -8,7 +8,7 @@ import ServiceSchematicIcon from '../components/motion/ServiceSchematicIcon';
 
 // Import local assets
 import heroVideo from '../assets/Video Project 2.mp4';
-import datacenterImg from '../assets/datacenter-server.jpg';
+import itInfraCapacityImg from '../assets/services/it-infra.jpg';
 import expertiseInfraImg from '../assets/expertise-infrastructure.jpg';
 import itOtSocImg from '../assets/services/it-ot-soc.jpg';
 import zeroTrustImg from '../assets/services/zero-trust-ztna.jpg';
@@ -16,9 +16,9 @@ import aiMlSoftwareImg from '../assets/services/ai-ml-software.jpg';
 import droneGeospatialImg from '../assets/services/drone-geospatial.png';
 import meteringBillingHomeImg from '../assets/services/metering-billing-home.jpg';
 import digitalLibraryImg from '../assets/services/digital-library-new.jpg';
-import meterInstallationImg from '../assets/services/meter-installation.jpg';
+import wfmsPlatformImg from '../assets/services/wfms-platform.jpg';
 import networkRackImg from '../assets/services/network-integration-rack.jpg';
-import vmsImg from '../assets/services/vms.jpg';
+import ccpsPortalImg from '../assets/services/ccps-portal.jpg';
 import logoKreis from '../assets/services/07 KREIS.avif';
 import logoGok from '../assets/services/08 GOK.avif';
 import logoTribal from '../assets/services/09 Department of tribal welfare.avif';
@@ -134,7 +134,7 @@ export default function Home() {
           Intelligent field mobility and workforce dispatching platform pairing a centralized web management console with an <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>offline-first mobile application for utility linemen and engineers</strong>. Features automated ticket dispatching, live GPS roster tracking, digital Permit-to-Work (PTW) safety sign-offs, and geo-fenced on-site audit verification.
         </>
       ),
-      bg: meterInstallationImg
+      bg: wfmsPlatformImg
     },
     {
       id: 'ccps',
@@ -144,7 +144,7 @@ export default function Home() {
           Streamlining innocent victim cyber fraud resolution workflows for Bangalore District Police in line with Karnataka Police IT standards. Features <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>automated WhatsApp complaint intake, high-speed bank Excel parsing (10k+ rows in &lt; 5 mins), intelligent data matching, automated FIR drafting</strong>, and bank/court notice dispatch on secure police infrastructure.
         </>
       ),
-      bg: vmsImg
+      bg: ccpsPortalImg
     },
     {
       id: 'rna-software',
@@ -420,7 +420,7 @@ export default function Home() {
         <div className="wrap">
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'center' }}>
             <div className="reveal-left">
-              <img src={datacenterImg} alt="Engineering Capacity at Scale" style={{ width: '100%', borderRadius: '12px', boxShadow: 'var(--shadow-md)' }} />
+              <img src={itInfraCapacityImg} alt="Engineering Capacity at Scale" style={{ width: '100%', display: 'block', borderRadius: '12px', boxShadow: 'var(--shadow-md)' }} />
             </div>
             <div className="reveal-right">
               <div className="kicker" style={{ marginBottom: '12px' }}>PERFORMANCE METRICS</div>

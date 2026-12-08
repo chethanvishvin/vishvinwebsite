@@ -36,7 +36,7 @@ import amiDiagramImg from '../assets/services/ami-diagram.jpg';
 import digitalLibraryImg from '../assets/services/digital-library-new.jpg';
 import itInfraImg from '../assets/services/it-infra.jpg';
 import homeItInfraImg from '../assets/services/home-it-infra.jpg';
-import vmsImg from '../assets/services/vms.jpg';
+import ccpsPortalImg from '../assets/services/ccps-portal.jpg';
 import smartPolesImg from '../assets/services/smart-poles-new-1.jpg';
 import cloudIotImg from '../assets/services/home-cloud-iot.jpg';
 import networkRackImg from '../assets/services/network-integration-rack.jpg';
@@ -112,7 +112,7 @@ const SHOWCASE_ITEMS = [
     location: 'Police Commissionerate, Bengaluru',
     date: 'Oct 2026',
     desc: 'Operational review and deployment presentation of the specialized CCPS cyber fraud platform aligned with Karnataka Police IT standards. Features automated WhatsApp victim complaint intake, high-speed bank Excel parsing (10k+ rows in <5 min), and Section 91 CrPC notice dispatch.',
-    images: [vmsImg, datacenterServerImg, homeItInfraImg],
+    images: [ccpsPortalImg, datacenterServerImg, homeItInfraImg],
     tags: ['Bangalore Police IT', 'WhatsApp Intake', 'Automated FIR', 'Section 91 CrPC']
   },
   {

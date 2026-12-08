@@ -18,8 +18,8 @@ import droneWindmillImg from '../assets/services/drone-windmill.jpg';
 import droneSolarImg from '../assets/services/drone-solar.jpg';
 import aiMlSoftwareImg from '../assets/services/ai-ml-software.jpg';
 import digitalLibraryNewImg from '../assets/services/digital-library-new.jpg';
-import vmsImg from '../assets/services/vms.jpg';
-import meterInstallationImg from '../assets/services/meter-installation.jpg';
+import ccpsPortalImg from '../assets/services/ccps-portal.jpg';
+import wfmsPlatformImg from '../assets/services/wfms-platform.jpg';
 import meteringBillingHomeImg from '../assets/services/metering-billing-home.jpg';
 import networkRackImg from '../assets/services/network-integration-rack.jpg';
 
@@ -935,7 +935,7 @@ const WFMS = () => (
     currentId="wfms"
     title="Work Force Management System (WFMS)" 
     tag="WORKFORCE MOBILITY" 
-    image={meterInstallationImg}
+    image={wfmsPlatformImg}
     rightTitle="Intelligent Dispatch, Mobile Field Auditing & SLA Verification"
     rightSubtitle="End-to-end mobile and cloud platform automating field crew scheduling, live GPS roster tracking, digital work permits, and on-site maintenance verification for utility engineers and linemen."
     specs={[
@@ -973,7 +973,7 @@ const CCPS = () => (
     currentId="ccps"
     title="Cyber Crime Police Station (CCPS) Application" 
     tag="CYBER FRAUD RESOLUTION" 
-    image={vmsImg}
+    image={ccpsPortalImg}
     rightTitle="Automated Innocent Victim Resolution Platform for Bangalore District Police"
     rightSubtitle="A specialized digital platform designed in line with the Bangalore District Police’s digitization objectives and Karnataka Police IT standards to streamline the innocent victim resolution workflow—from complaint intake through WhatsApp integration and Excel file processing to automated FIR generation and notice dispatch."
     specs={[
